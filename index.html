@@ -28,8 +28,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <!-- Main Stylesheet. ?v= busts browser caches after each deploy: bump it whenever css/js change -->
-  <link rel="stylesheet" href="css/styles.css?v=202611270900-merge">
-  <link rel="stylesheet" href="css/editor.css?v=202611270900-merge">
+  <link rel="stylesheet" href="css/styles.css?v=202611301800-embarque">
+  <link rel="stylesheet" href="css/editor.css?v=202611301800-embarque">
 
   <!-- The envelope is the first thing on screen, so fetch its two images early -->
   <link rel="preload" as="image" href="assets/sobre.jpg?v=20261110v">
@@ -38,8 +38,8 @@
 <body>
   <!--
     Photo credits (Unsplash licence, free to use), placeholders until the couple's own photos arrive:
-    assets/hero-desktop.jpg   the couple's own photo (wide screens)
-    assets/hero-mobile.jpg    the couple's own photo, Granada (phones)
+    assets/hero-mobile.jpg    the couple's own photo, the hero on every screen
+    assets/hero-desktop.jpg   the dance photo, now only the farewell photo in the footer
     assets/eucalyptus.jpg     Iain Robertson    https://unsplash.com/photos/whLbVUIw7JE
     assets/olive.jpg          Sixteen Miles Out https://unsplash.com/photos/IVCI2rmcJE8
     assets/foto-envio.jpg     the couple's own photo (shown on the RSVP sending card)
@@ -57,10 +57,9 @@
   <!-- The envelope is a photo (assets/sobre.jpg, 9:16) sliced   -->
   <!-- into layers with clip-path so the top flap can rotate.    -->
   <!-- Geometry (percent of the 1440×1776 image): flap base y   -->
-  <!-- 13.9%, flap tip (50%, 62.6%), side flaps meet at          -->
-  <!-- (50%, 14%), side/flap edges cross at (20.3%, 33.7%) and   -->
-  <!-- (80%, 34.3%); the right flap edge ends at (100%, 15.5%) so -->
-  <!-- the flap's cast shadow lifts with it.                     -->
+  <!-- 13.9%, flap tip (50%, 62.6%); the right flap edge ends at -->
+  <!-- (100%, 15.5%) so the flap's cast shadow lifts with it.    -->
+  <!-- No side flaps under it: the opening is a plain V.         -->
   <!-- seal centre (50%, 53.2%), image width 36%. sello.png has -->
   <!-- no fold slivers of its own; the photo's fold lines were  -->
   <!-- extended to meet the wax at this size (2026-11-03).      -->
@@ -95,8 +94,6 @@
       </div>
 
       <div class="envelope-front" aria-hidden="true"></div>
-      <div class="envelope-side envelope-side-left" aria-hidden="true"></div>
-      <div class="envelope-side envelope-side-right" aria-hidden="true"></div>
       <div class="envelope-flap-top" id="envelope-flap" aria-hidden="true"></div>
 
       <button type="button" class="wax-seal" id="wax-seal" aria-label="Abrir la invitación" data-i18n-aria="env.sealAria">
@@ -150,8 +147,7 @@
     <header class="hero-section" id="hero">
       <div class="hero-stage">
         <picture class="hero-photo" aria-hidden="true">
-          <source media="(max-width: 768px), (orientation: portrait)" srcset="assets/hero-mobile.jpg?v=20261120a">
-          <img src="assets/hero-desktop.jpg" alt="" loading="eager" decoding="async">
+          <img src="assets/hero-mobile.jpg?v=20261120a" alt="" loading="eager" decoding="async">
         </picture>
 
         <div class="hero-veil" id="hero-veil">
@@ -594,8 +590,7 @@
 
           <div class="embarque paper-panel" id="embarque">
             <div class="embarque-cuerpo">
-              <p class="embarque-cabecera"><span data-i18n="gifts.pass">Tarjeta de embarque</span><span data-i18n="gifts.trip">Luna de miel</span></p>
-              <p class="embarque-trayecto"><span data-i18n="gifts.from">Madrid</span><i aria-hidden="true"></i><span data-i18n="gifts.to">Tailandia</span></p>
+              <p class="embarque-cabecera"><span data-i18n="gifts.pass">Tarjeta de embarque</span></p>
               <dl class="embarque-datos">
                 <div><dt data-i18n="gifts.passengers">Pasajeros</dt><dd>Pablo Atienza &amp; María de los Ángeles Quijano</dd></div>              </dl>
             </div>
@@ -627,6 +622,8 @@
 
     <!-- EXTRA 1 (added with the site editor) -->
     <section class="section extra-section" id="extra-1">
+      <!-- wide screens: the blurred sides of the hero photo go on here (css/styles.css, "Frase") -->
+      <div class="frase-lados" aria-hidden="true"></div>
       <div class="container narrow text-center">
         <h2 class="h-script" data-i18n="extra1.title">Frase</h2>
         <p class="section-lead" data-i18n="extra1.text">Por encima de todo esto, revestíos de amor,<br>que es el vínculo de la perfección.<br><span class="frase-cita">- Colosenses 3:14 -</span></p>
@@ -647,13 +644,13 @@
 
   </main>
 
-  <script src="js/i18n.js?v=202611270900-merge"></script>
-  <script src="js/rsvp-config.js?v=202611270900-merge"></script>
-  <script src="js/script.js?v=202611270900-merge"></script>
-  <script src="js/playlist-config.js?v=202611270900-merge"></script>
-  <script src="js/playlist.js?v=202611270900-merge"></script>
-  <script src="js/mapa.js?v=202611270900-merge"></script>
-  <script src="js/flores-layout.js?v=202611270900-merge"></script>
-  <script src="js/flores.js?v=202611270900-merge"></script>
+  <script src="js/i18n.js?v=202611301800-embarque"></script>
+  <script src="js/rsvp-config.js?v=202611301800-embarque"></script>
+  <script src="js/script.js?v=202611301800-embarque"></script>
+  <script src="js/playlist-config.js?v=202611301800-embarque"></script>
+  <script src="js/playlist.js?v=202611301800-embarque"></script>
+  <script src="js/mapa.js?v=202611301800-embarque"></script>
+  <script src="js/flores-layout.js?v=202611301800-embarque"></script>
+  <script src="js/flores.js?v=202611301800-embarque"></script>
 </body>
 </html>
