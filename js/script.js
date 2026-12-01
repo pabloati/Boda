@@ -1425,8 +1425,8 @@
     if ('ResizeObserver' in window) new ResizeObserver(rainResized).observe(rainHost);
     else window.addEventListener('resize', rainResized);
   };
-  // «Nuestra historia» and «Dónde y cuándo»
-  const rainSections = ['intro', 'locations'];
+  // «Dónde y cuándo» (add 'intro' here to have it in «Nuestra historia» too)
+  const rainSections = ['locations'];
   rainSections.forEach(function (id) {
     const el = document.getElementById(id);
     if (el) flowerRain(el);
