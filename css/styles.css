@@ -605,15 +605,16 @@ button {
   background: url('../assets/sobre.jpg?v=20261103') 0 0 / 100% 100% no-repeat;
 }
 
-/* The envelope in the green of the sections (--olive): the photo keeps its light and
-   texture (luminosity), the colour comes from the token, and the brightness lifts the
-   sage photo up to the token's lightness. */
+/* The envelope in a sandy yellow, #fde6ab (2026-12-01; before, the sections' green --olive):
+   the photo keeps its light and texture (luminosity), the colour comes from --sobre, and the
+   brightness lifts the sage photo up to that colour's lightness. */
+.envelope-overlay { --sobre: #fde6ab; }
 .envelope-front,
 .envelope-flap-top,
 .envelope-back {
-  background-color: var(--olive);
+  background-color: var(--sobre);
   background-blend-mode: luminosity;
-  filter: brightness(1.19) saturate(0.75);   /* halfway between the sage photo and the token's light green */
+  filter: brightness(1.25);
 }
 
 /* z1 — pocket interior, visible once the flap is up: plain paper shifted up and darkened */
@@ -622,8 +623,8 @@ button {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(55, 58, 38, 0.4) 0%, rgba(55, 58, 38, 0.24) 60%),
-    url('../assets/sobre-papel.jpg') center / cover no-repeat var(--olive);
+    linear-gradient(180deg, rgba(74, 56, 30, 0.4) 0%, rgba(74, 56, 30, 0.24) 60%),
+    url('../assets/sobre-papel.jpg') center / cover no-repeat var(--sobre);
   background-blend-mode: normal, luminosity;   /* the shade on top as is, the paper tinted (see above) */
   box-shadow: 0 30px 60px -22px rgba(59, 56, 47, 0.5);
 }
