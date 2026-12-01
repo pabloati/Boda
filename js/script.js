@@ -1238,4 +1238,182 @@
     else window.addEventListener('resize', resized);
   }
 
+  // --- 14. «NUESTRA HISTORIA»: FALLING FLOWERS ---
+  // Small white flowers (like the ones on the vine) drift down the section, three or four
+  // at a time at different heights, slowly, rocking and swaying from side to side as they
+  // fall, and pile up at the bottom like the sand of an hourglass. Where a flower lands it
+  // rests on the ones already there (a height per 4px column); once the pile is as high as
+  // it may be, new flowers settle on it for a moment and fade. A <canvas> behind the content
+  // (css/styles.css), running only while the section is on screen.
+  const rainHost = document.getElementById('intro');
+  const rainCanvas = rainHost ? document.createElement('canvas') : null;
+  const rainCtx = rainCanvas && rainCanvas.getContext ? rainCanvas.getContext('2d') : null;
+  if (rainHost && rainCtx) {
+    rainCanvas.className = 'arena-canvas flores-lluvia';
+    rainCanvas.setAttribute('aria-hidden', 'true');
+    rainHost.insertBefore(rainCanvas, rainHost.firstChild);
+
+    // one flower drawn once, then stamped: five round white petals with a cream edge,
+    // a golden centre and a faint shadow
+    const SPRITE = 64;
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = SPRITE;
+    const sc = sprite.getContext('2d');
+    if (sc) {
+      sc.translate(SPRITE / 2, SPRITE / 2);
+      sc.shadowColor = 'rgba(40, 52, 28, 0.25)';
+      sc.shadowBlur = 3;
+      sc.shadowOffsetY = 1.5;
+      for (let i = 0; i < 5; i++) {
+        sc.save();
+        sc.rotate(i * Math.PI * 2 / 5);
+        const g = sc.createRadialGradient(0, -10, 1, 0, -11, 11);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.75, '#fcf8ef');
+        g.addColorStop(1, '#eee5d1');
+        sc.fillStyle = g;
+        sc.beginPath();
+        sc.ellipse(0, -11, 8, 11, 0, 0, Math.PI * 2);
+        sc.fill();
+        sc.restore();
+      }
+      sc.shadowColor = 'transparent';
+      const h = sc.createRadialGradient(-1.5, -1.5, 0.5, 0, 0, 5.5);
+      h.addColorStop(0, '#fbe08a');
+      h.addColorStop(1, '#c9922e');
+      sc.fillStyle = h;
+      sc.beginPath();
+      sc.arc(0, 0, 5, 0, Math.PI * 2);
+      sc.fill();
+    }
+
+    const COL = 4;            // px per column of the pile
+    const AT_ONCE = 4;        // flowers in the air at most
+    let RW = 0, RH = 0, rcols = 0, pile = null, capPx = 0;
+    let falling = [], landed = [], rainRunning = false, rainLast = 0, nextIn = 0, clock = 0;
+
+    const rainSetup = function () {
+      const r = rainHost.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      RW = Math.max(1, Math.round(r.width));
+      RH = Math.max(1, Math.round(r.height));
+      rainCanvas.width = RW * dpr;
+      rainCanvas.height = RH * dpr;
+      rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rcols = Math.ceil(RW / COL) + 1;
+      pile = new Float32Array(rcols);
+      capPx = Math.min(80, RH * 0.1);
+      falling = [];
+      landed = [];
+      nextIn = 0;
+    };
+
+    const spawn = function () {
+      const size = 13 + Math.random() * 9;
+      falling.push({
+        bx: RW * (0.06 + Math.random() * 0.88),   // the line it sways around
+        x: 0, y: -size,
+        s: size,
+        vy: 20 + Math.random() * 14,              // slow
+        amp: 10 + Math.random() * 18,             // how far it sways
+        w: 0.7 + Math.random() * 0.6,             // how fast it sways
+        ph: Math.random() * Math.PI * 2,
+        r0: Math.random() * Math.PI * 2,
+        rot: 0
+      });
+    };
+
+    // the top of the pile under a flower of size s at x
+    const groundAt = function (x, s) {
+      const c0 = Math.max(0, Math.floor((x - s * 0.4) / COL));
+      const c1 = Math.min(rcols - 1, Math.floor((x + s * 0.4) / COL));
+      let m = 0;
+      for (let c = c0; c <= c1; c++) if (pile[c] > m) m = pile[c];
+      return RH - m;
+    };
+
+    const stamp = function (f, alpha) {
+      rainCtx.save();
+      rainCtx.globalAlpha = alpha;
+      rainCtx.translate(f.x, f.y);
+      rainCtx.rotate(f.rot);
+      rainCtx.drawImage(sprite, -f.s / 2, -f.s / 2, f.s, f.s);
+      rainCtx.restore();
+    };
+
+    const rainStep = function (t) {
+      if (!rainRunning) return;
+      const dt = Math.min(0.05, rainLast ? (t - rainLast) / 1000 : 0.016);
+      rainLast = t;
+      clock += dt;
+      // a new one now and then, so three or four are on their way at different heights
+      nextIn -= dt;
+      if (nextIn <= 0 && falling.length < AT_ONCE) {
+        spawn();
+        nextIn = 2.5 + Math.random() * 3.5;
+      }
+      const still = [];
+      for (let i = 0; i < falling.length; i++) {
+        const f = falling[i];
+        f.y += f.vy * dt;
+        const sway = Math.sin(clock * f.w + f.ph);
+        f.x = f.bx + f.amp * sway;
+        f.rot = f.r0 + 0.55 * Math.sin(clock * f.w + f.ph + 0.6);   // rocking as it swings
+        const g = groundAt(f.x, f.s);
+        if (f.y + f.s * 0.3 >= g) {
+          f.y = g - f.s * 0.3;
+          const full = RH - g >= capPx;
+          landed.push({ x: f.x, y: f.y, s: f.s, rot: f.rot, fade: full ? 1 : 0 });
+          if (!full) {
+            const c0 = Math.max(0, Math.floor((f.x - f.s * 0.45) / COL));
+            const c1 = Math.min(rcols - 1, Math.floor((f.x + f.s * 0.45) / COL));
+            const top = RH - (f.y - f.s * 0.12);
+            for (let c = c0; c <= c1; c++) if (pile[c] < top) pile[c] = top;
+          }
+        } else still.push(f);
+      }
+      falling = still;
+      rainCtx.clearRect(0, 0, RW, RH);
+      const kept = [];
+      for (let i = 0; i < landed.length; i++) {
+        const l = landed[i];
+        if (l.fade) {
+          l.fade += dt;                     // a flower that found the pile full fades in 2.5s
+          if (l.fade > 3.5) continue;
+          stamp(l, Math.max(0, 1 - (l.fade - 1) / 2.5));
+        } else stamp(l, 1);
+        kept.push(l);
+      }
+      landed = kept;
+      for (let i = 0; i < falling.length; i++) stamp(falling[i], 1);
+      requestAnimationFrame(rainStep);
+    };
+
+    const rainStart = function () {
+      if (rainRunning) return;
+      rainRunning = true;
+      rainLast = 0;
+      requestAnimationFrame(rainStep);
+    };
+
+    rainSetup();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) rainStart(); else rainRunning = false;
+      }, { threshold: 0 }).observe(rainHost);
+    } else rainStart();
+
+    let rainResize = 0;
+    const rainResized = function () {
+      clearTimeout(rainResize);
+      rainResize = setTimeout(function () {
+        const r = rainHost.getBoundingClientRect();
+        if (Math.round(r.width) === RW && Math.round(r.height) === RH) return;
+        rainSetup();
+      }, 200);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(rainResized).observe(rainHost);
+    else window.addEventListener('resize', rainResized);
+  }
+
 })();

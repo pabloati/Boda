@@ -1208,6 +1208,7 @@ button {
      two stay the same if the palette changes). The strata of assets/patron-historia.svg
      and their river movement are no longer used. */
   background: var(--paper-deep);
+  isolation: isolate;   /* the falling flowers (js/script.js 14, a canvas) sit over this colour and under the prints */
 }
 
 
