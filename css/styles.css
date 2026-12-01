@@ -905,8 +905,8 @@ button {
 ======================================================== */
 .hero-section {
   position: relative;
-  height: 145vh;     /* one screen to look at + under half a screen of scroll that lifts the veil */
-  height: 145svh;
+  height: 125vh;     /* one screen to look at + a quarter of a screen of scroll that lifts the veil */
+  height: 125svh;
   background: var(--paper);
 }
 

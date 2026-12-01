@@ -805,7 +805,7 @@
   }
 
   // --- 11. HERO VEIL ---
-  // The hero stage is sticky inside a section 1.45 screens tall. Over the first
+  // The hero stage is sticky inside a section 1.25 screens tall. Over the first
   // 80% of that extra scroll the veil (names, date, gold wavy line) slides up
   // off the photo; then the photo holds a moment and the page moves on.
   const heroSection = document.getElementById('hero');
