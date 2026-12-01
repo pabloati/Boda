@@ -671,16 +671,16 @@
   const paseo = document.getElementById('paseo');
   const paseoFig = paseo ? paseo.querySelector('.paseo-fig') : null;
   if (paseo && paseoFig && !lessMotion && 'IntersectionObserver' in window) {
-    let paseoTotal = 10.8;
+    let paseoTotal = 9;
     const paseoMeasure = function () {
       const half = paseo.clientWidth / 2;
       paseo.style.setProperty('--from', (-half) + 'px');
-      // the dance (css/styles.css, «Paseo») takes 9.2 s on phones and 10.8 s on wider screens,
-      // where the way is longer; the step cycles are about 0.6 s each (1.2 times the first speed)
+      // the dance (css/styles.css, «Paseo») takes 7.7 s on phones and 9 s on wider screens,
+      // where the way is longer; the step cycles are about 0.5 s each (1.44 times the first speed)
       const phone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-      const total = phone ? 9.2 : 10.8;
+      const total = phone ? 7.7 : 9;
       paseoTotal = total;
-      const n = Math.max(3, Math.round(total / 0.6));
+      const n = Math.max(3, Math.round(total / 0.5));
       paseo.style.setProperty('--n', String(n));
       paseo.style.setProperty('--ciclo', (total / n).toFixed(3) + 's');
     };
@@ -963,5 +963,233 @@
     window.addEventListener('resize', queueVeil);
     placeVeil();
   }
+
+  // --- 12. «FRASE»: A SHADE BEHIND THE LETTERS OVER THE LIGHTEST SAND ---
+  // css/styles.css draws, behind the quote, a copy of its words (::before, content from
+  // data-shade) with a dark glow, masked to the lightest bands of the sand. Here: the
+  // words of the quote (before the reference line), one line per <br>, and where the
+  // quote starts inside the section (--lead-top), so the mask lines up with the bands
+  // on any screen. Run again on resize, on a language change and when the text changes.
+  const fraseSection = document.getElementById('extra-1');
+  const frase = fraseSection ? fraseSection.querySelector('.section-lead') : null;
+  if (frase) {
+    const syncShade = function () {
+      let txt = '';
+      for (let n = frase.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 1 && n.classList.contains('frase-cita')) break;
+        if (n.nodeName === 'BR') {
+          // a break the CSS hides (desktop: the quote on one line) is no break in the copy either
+          if (getComputedStyle(n).display !== 'none') txt += '\n';
+        } else txt += n.textContent;
+      }
+      txt = txt.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\s+$/, '');
+      if (frase.getAttribute('data-shade') !== txt) frase.setAttribute('data-shade', txt);
+      const top = frase.getBoundingClientRect().top - fraseSection.getBoundingClientRect().top;
+      frase.style.setProperty('--lead-top', top.toFixed(1) + 'px');
+    };
+    let shadeQueued = false;
+    const queueShade = function () {
+      if (!shadeQueued) { shadeQueued = true; requestAnimationFrame(function () { shadeQueued = false; syncShade(); }); }
+    };
+    syncShade();
+    window.addEventListener('load', queueShade);
+    window.addEventListener('resize', queueShade);
+    document.addEventListener('langchange', queueShade);
+    if (window.MutationObserver) new MutationObserver(queueShade).observe(frase, { childList: true, characterData: true, subtree: true });
+  }
+
+  // --- 13. «DÓNDE Y CUÁNDO»: FALLING FLOWERS ---
+  // Small white flowers drift down the section, three or four
+  // at a time at different heights, slowly, rocking and swaying from side to side as they
+  // fall, and pile up at the bottom like the sand of an hourglass. Where a flower lands it
+  // rests on the ones already there (a height per 4px column); once the pile is as high as
+  // it may be, new flowers settle on it for a moment and fade. A <canvas> behind the content
+  // (css/styles.css), running only while the section is on screen.
+  // The same rain runs, on its own, in each section listed at the end (rainSections).
+  const flowerRain = function (rainHost) {
+    const rainCanvas = document.createElement('canvas');
+    const rainCtx = rainCanvas.getContext ? rainCanvas.getContext('2d') : null;
+    if (!rainCtx) return;
+    rainCanvas.className = 'arena-canvas flores-lluvia';
+    rainCanvas.setAttribute('aria-hidden', 'true');
+    rainHost.insertBefore(rainCanvas, rainHost.firstChild);
+
+    // one flower drawn once, then stamped: five round white petals with a cream edge,
+    // a golden centre and a faint shadow
+    const SPRITE = 64;
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = SPRITE;
+    const sc = sprite.getContext('2d');
+    if (sc) {
+      sc.translate(SPRITE / 2, SPRITE / 2);
+      sc.shadowColor = 'rgba(40, 52, 28, 0.25)';
+      sc.shadowBlur = 3;
+      sc.shadowOffsetY = 1.5;
+      for (let i = 0; i < 5; i++) {
+        sc.save();
+        sc.rotate(i * Math.PI * 2 / 5);
+        const g = sc.createRadialGradient(0, -10, 1, 0, -11, 11);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.75, '#fcf8ef');
+        g.addColorStop(1, '#eee5d1');
+        sc.fillStyle = g;
+        sc.beginPath();
+        sc.ellipse(0, -11, 8, 11, 0, 0, Math.PI * 2);
+        sc.fill();
+        sc.restore();
+      }
+      sc.shadowColor = 'transparent';
+      const h = sc.createRadialGradient(-1.5, -1.5, 0.5, 0, 0, 5.5);
+      h.addColorStop(0, '#fbe08a');
+      h.addColorStop(1, '#c9922e');
+      sc.fillStyle = h;
+      sc.beginPath();
+      sc.arc(0, 0, 5, 0, Math.PI * 2);
+      sc.fill();
+    }
+
+    const COL = 4;            // px per column of the pile
+    // three or four in the air within each screenful of the section (it is taller than
+    // the screen), so the guest always sees a few on their way
+    let AT_ONCE = 4, GAP_S = 3;
+    let RW = 0, RH = 0, rcols = 0, pile = null, capPx = 0;
+    let falling = [], landed = [], rainRunning = false, rainLast = 0, nextIn = 0, clock = 0;
+
+    const rainSetup = function () {
+      const r = rainHost.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      RW = Math.max(1, Math.round(r.width));
+      RH = Math.max(1, Math.round(r.height));
+      rainCanvas.width = RW * dpr;
+      rainCanvas.height = RH * dpr;
+      rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rcols = Math.ceil(RW / COL) + 1;
+      pile = new Float32Array(rcols);
+      capPx = Math.min(80, RH * 0.1);
+      AT_ONCE = Math.max(4, Math.round(3.5 * RH / Math.max(300, window.innerHeight)));
+      GAP_S = (RH / 34) / AT_ONCE;   // fall time (about 34 px/s) shared out between them
+      falling = [];
+      landed = [];
+      nextIn = 0;
+      // start with the section already sprinkled: one flower at each height on the way down
+      for (let i = 0; i < AT_ONCE; i++) {
+        spawn();
+        falling[falling.length - 1].y = RH * (i + Math.random() * 0.6) / AT_ONCE;
+      }
+    };
+
+    const spawn = function () {
+      const size = 17 + Math.random() * 10;
+      falling.push({
+        bx: RW * (0.06 + Math.random() * 0.88),   // the line it sways around
+        x: 0, y: -size,
+        s: size,
+        vy: 26 + Math.random() * 16,              // slow, but not too slow
+        amp: 10 + Math.random() * 18,             // how far it sways
+        w: 0.7 + Math.random() * 0.6,             // how fast it sways
+        ph: Math.random() * Math.PI * 2,
+        r0: Math.random() * Math.PI * 2,
+        rot: 0
+      });
+    };
+
+    // the top of the pile under a flower of size s at x
+    const groundAt = function (x, s) {
+      const c0 = Math.max(0, Math.floor((x - s * 0.4) / COL));
+      const c1 = Math.min(rcols - 1, Math.floor((x + s * 0.4) / COL));
+      let m = 0;
+      for (let c = c0; c <= c1; c++) if (pile[c] > m) m = pile[c];
+      return RH - m;
+    };
+
+    const stamp = function (f, alpha) {
+      rainCtx.save();
+      rainCtx.globalAlpha = alpha;
+      rainCtx.translate(f.x, f.y);
+      rainCtx.rotate(f.rot);
+      rainCtx.drawImage(sprite, -f.s / 2, -f.s / 2, f.s, f.s);
+      rainCtx.restore();
+    };
+
+    const rainStep = function (t) {
+      if (!rainRunning) return;
+      const dt = Math.min(0.05, rainLast ? (t - rainLast) / 1000 : 0.016);
+      rainLast = t;
+      clock += dt;
+      // a new one now and then, so three or four are on their way at different heights
+      nextIn -= dt;
+      if (nextIn <= 0 && falling.length < AT_ONCE) {
+        spawn();
+        nextIn = GAP_S * (0.6 + Math.random() * 0.8);
+      }
+      const still = [];
+      for (let i = 0; i < falling.length; i++) {
+        const f = falling[i];
+        f.y += f.vy * dt;
+        const sway = Math.sin(clock * f.w + f.ph);
+        f.x = f.bx + f.amp * sway;
+        f.rot = f.r0 + 0.55 * Math.sin(clock * f.w + f.ph + 0.6);   // rocking as it swings
+        const g = groundAt(f.x, f.s);
+        if (f.y + f.s * 0.3 >= g) {
+          f.y = g - f.s * 0.3;
+          const full = RH - g >= capPx;
+          landed.push({ x: f.x, y: f.y, s: f.s, rot: f.rot, fade: full ? 1 : 0 });
+          if (!full) {
+            const c0 = Math.max(0, Math.floor((f.x - f.s * 0.45) / COL));
+            const c1 = Math.min(rcols - 1, Math.floor((f.x + f.s * 0.45) / COL));
+            const top = RH - (f.y - f.s * 0.12);
+            for (let c = c0; c <= c1; c++) if (pile[c] < top) pile[c] = top;
+          }
+        } else still.push(f);
+      }
+      falling = still;
+      rainCtx.clearRect(0, 0, RW, RH);
+      const kept = [];
+      for (let i = 0; i < landed.length; i++) {
+        const l = landed[i];
+        if (l.fade) {
+          l.fade += dt;                     // a flower that found the pile full fades in 2.5s
+          if (l.fade > 3.5) continue;
+          stamp(l, Math.max(0, 1 - (l.fade - 1) / 2.5));
+        } else stamp(l, 1);
+        kept.push(l);
+      }
+      landed = kept;
+      for (let i = 0; i < falling.length; i++) stamp(falling[i], 1);
+      requestAnimationFrame(rainStep);
+    };
+
+    const rainStart = function () {
+      if (rainRunning) return;
+      rainRunning = true;
+      rainLast = 0;
+      requestAnimationFrame(rainStep);
+    };
+
+    rainSetup();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) rainStart(); else rainRunning = false;
+      }, { threshold: 0 }).observe(rainHost);
+    } else rainStart();
+
+    let rainResize = 0;
+    const rainResized = function () {
+      clearTimeout(rainResize);
+      rainResize = setTimeout(function () {
+        const r = rainHost.getBoundingClientRect();
+        if (Math.round(r.width) === RW && Math.round(r.height) === RH) return;
+        rainSetup();
+      }, 200);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(rainResized).observe(rainHost);
+    else window.addEventListener('resize', rainResized);
+  };
+  // «Dónde y cuándo» (add 'intro' here to have it in «Nuestra historia» too)
+  const rainSections = ['locations'];
+  rainSections.forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) flowerRain(el);
+  });
 
 })();
