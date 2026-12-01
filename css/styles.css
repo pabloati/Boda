@@ -1431,7 +1431,7 @@ button {
 #main-content #countdown {
   /* a yellowish cream (decided 2026-12-01), with the paper texture of the other sections; the
      green strata of assets/patron-cuenta.svg were drawn for the old green and are left out */
-  background-color: #fdf3c2;
+  background-color: #fef9c2;
   color: var(--ink);
   background-image: url('../assets/papel.webp?v=20261124b') !important;
   background-repeat: repeat !important;
