@@ -537,20 +537,18 @@ button {
   height: min(66vh, 620px);
   aspect-ratio: 1440 / 1776;
   border-radius: 3px;
-  container-type: inline-size;   /* cqw units for .envelope-side */
+  container-type: inline-size;   /* keeps the layers in one stacking group, so the lifted flap goes behind the card */
   /* no transform-style: preserve-3d here: flat stacking lets z-index put the card above the opened flap */
 }
 
 /* Phase 2: every part of the envelope falls off the screen; the card (detached, fixed) stays */
 .envelope-back,
-.envelope-front,
-.envelope-side {
+.envelope-front {
   transition: transform 0.9s cubic-bezier(0.55, 0, 1, 0.45);
 }
 
 .envelope-overlay.drop .envelope-back,
-.envelope-overlay.drop .envelope-front,
-.envelope-overlay.drop .envelope-side {
+.envelope-overlay.drop .envelope-front {
   transform: translateY(130vh);
 }
 
@@ -562,11 +560,21 @@ button {
 
 /* Every layer is the same photo stretched to the container, so the clip-path percentages line up */
 .envelope-front,
-.envelope-flap-top,
-.envelope-side {
+.envelope-flap-top {
   position: absolute;
   inset: 0;
   background: url('../assets/sobre.jpg?v=20261103') 0 0 / 100% 100% no-repeat;
+}
+
+/* The envelope in the green of the sections (--olive): the photo keeps its light and
+   texture (luminosity), the colour comes from the token, and the brightness lifts the
+   sage photo up to the token's lightness. */
+.envelope-front,
+.envelope-flap-top,
+.envelope-back {
+  background-color: var(--olive);
+  background-blend-mode: luminosity;
+  filter: brightness(1.19) saturate(0.75);   /* halfway between the sage photo and the token's light green */
 }
 
 /* z1 — pocket interior, visible once the flap is up: plain paper shifted up and darkened */
@@ -576,7 +584,8 @@ button {
   z-index: 1;
   background:
     linear-gradient(180deg, rgba(55, 58, 38, 0.4) 0%, rgba(55, 58, 38, 0.24) 60%),
-    url('../assets/sobre-papel.jpg') center / cover no-repeat;
+    url('../assets/sobre-papel.jpg') center / cover no-repeat var(--olive);
+  background-blend-mode: normal, luminosity;   /* the shade on top as is, the paper tinted (see above) */
   box-shadow: 0 30px 60px -22px rgba(59, 56, 47, 0.5);
 }
 
@@ -700,26 +709,14 @@ button {
 /* z3 — the body of the envelope: the photo minus the flap triangle */
 .envelope-front {
   z-index: 3;
-  clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 0, 100% 15.5%, 50% 62.6%, 0 13.9%);
+  /* a mask and not a clip-path: with clip-path and the tint filter on the same layer,
+     Chromium painted the whole photo once the flap was up and covered the opening */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 139L500 626L1000 155V1000H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 139L500 626L1000 155V1000H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
 
-/* z3 — the side flaps continue under the top flap. The photo has nothing to
-   show there, so the same photo is sampled 33% of its height lower (sharp,
-   lineless bottom-flap paper of the same tone): 0.33 × 1776/1440 = 40.7cqw.
-   Paper from the flap itself was out of focus and showed a ghost V. */
-.envelope-side {
-  z-index: 3;
-  background-position: 0 -40.7cqw;
-  filter: brightness(1.012);   /* that paper is ~1% darker than the paper beside it */
-}
-
-.envelope-side-left {
-  clip-path: polygon(20.3% 33.7%, 50% 14%, 50% 62.6%);
-}
-
-.envelope-side-right {
-  clip-path: polygon(80% 34.3%, 50% 14%, 50% 62.6%);
-}
+/* No side flaps under the top flap: once it lifts, the opening is the plain inverted
+   triangle of the flap, with the pocket and the card behind it. */
 
 /* z5 — the flap: the photo above the diagonals, hinged on the top edge */
 .envelope-flap-top {

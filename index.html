@@ -57,10 +57,9 @@
   <!-- The envelope is a photo (assets/sobre.jpg, 9:16) sliced   -->
   <!-- into layers with clip-path so the top flap can rotate.    -->
   <!-- Geometry (percent of the 1440×1776 image): flap base y   -->
-  <!-- 13.9%, flap tip (50%, 62.6%), side flaps meet at          -->
-  <!-- (50%, 14%), side/flap edges cross at (20.3%, 33.7%) and   -->
-  <!-- (80%, 34.3%); the right flap edge ends at (100%, 15.5%) so -->
-  <!-- the flap's cast shadow lifts with it.                     -->
+  <!-- 13.9%, flap tip (50%, 62.6%); the right flap edge ends at -->
+  <!-- (100%, 15.5%) so the flap's cast shadow lifts with it.    -->
+  <!-- No side flaps under it: the opening is a plain V.         -->
   <!-- seal centre (50%, 53.2%), image width 36%. sello.png has -->
   <!-- no fold slivers of its own; the photo's fold lines were  -->
   <!-- extended to meet the wax at this size (2026-11-03).      -->
@@ -95,8 +94,6 @@
       </div>
 
       <div class="envelope-front" aria-hidden="true"></div>
-      <div class="envelope-side envelope-side-left" aria-hidden="true"></div>
-      <div class="envelope-side envelope-side-right" aria-hidden="true"></div>
       <div class="envelope-flap-top" id="envelope-flap" aria-hidden="true"></div>
 
       <button type="button" class="wax-seal" id="wax-seal" aria-label="Abrir la invitación" data-i18n-aria="env.sealAria">
