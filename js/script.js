@@ -667,23 +667,17 @@
 
   // --- 10e. COUNTDOWN: the two little figures walk in and kiss ---
   // css/styles.css («Paseo») draws the kiss by default; here they wait off screen and start
-  // walking the first time the bottom of the countdown is seen. The number of step cycles
-  // follows the distance, so the feet keep pace with the ground on any width.
+  // dancing the first time the bottom of the countdown is seen.
   const paseo = document.getElementById('paseo');
   const paseoFig = paseo ? paseo.querySelector('.paseo-fig') : null;
   if (paseo && paseoFig && !lessMotion && 'IntersectionObserver' in window) {
     const paseoMeasure = function () {
       const half = paseo.clientWidth / 2;
-      const figW = paseoFig.offsetWidth || 50;
-      const figH = paseoFig.offsetHeight || 100;
       paseo.style.setProperty('--from', (-half) + 'px');
-      // at the base pace one cycle (two steps, 0.84 s) covers about 0.62 of the figure's height;
-      // the way takes 2 s less than that, and then 40% more so the
-      // dance is not rushed, never under 17 s (on phones the steps get shorter instead)
-      const steps = Math.max(3, Math.round((half + figW * 0.25) / (figH * 0.62)));
-      // phones dance a shorter routine (css/styles.css, «Paseo» on phones) and meet sooner
+      // the dance (css/styles.css, «Paseo») takes 11 s on phones and 13 s on wider screens,
+      // where the way is longer; the step cycles are about 0.72 s each
       const phone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-      const total = phone ? 11 : Math.max(17, (steps * 0.84 - 2) * 1.4);
+      const total = phone ? 11 : 13;
       const n = Math.max(3, Math.round(total / 0.72));
       paseo.style.setProperty('--n', String(n));
       paseo.style.setProperty('--ciclo', (total / n).toFixed(3) + 's');

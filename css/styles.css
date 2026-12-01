@@ -1534,17 +1534,14 @@ button {
   --t: calc(var(--n) * var(--ciclo));   /* walking time */
   --k: calc(var(--t) - 0.5s);           /* the kiss starts during the last step, so they never stop */
 }
-/* they come dancing disco all the way, both doing the same routine, in this order (shares of
-   the way); the point move (one arm up high, then down across, the other hand on the hip) is
-   never done more than twice in a row:
-   the turned-round moves go between moves in profile, going towards the middle:
-   profile: point x2 with the near arm 0-10%, rolling the forearms 10-17%, a twirl with the
-   arms out 17-22% that ends facing us (20.75%) · FRONT: point x2 22-31% (the right arm up to
-   the side and down across, the other hand on the hip) · profile (32%): the thumb swing
-   (hitchhike) 32-42% · FRONT (43%): both arms up, swaying from side to side twice · profile
-   (53%): point x2 with the far arm 53-62% · BACK (63%): swaying twice more · profile (73%):
-   a twirl with the arms out 74-79%, point x2 with the near arm 79-89%, arms up 89-100%, and
-   into the kiss.
+/* they come dancing disco all the way, both doing the same routine; the turned-round moves go
+   between moves in profile, going towards the middle. Shares of the way:
+   profile: rolling the forearms 0-8%, a twirl with the arms out 8-14% that ends facing us
+   (12.5%) · FRONT: the point move x2 14-28% (the right arm up to the side and down across,
+   the other hand on the hip) · profile (29%): the thumb swing (hitchhike) 29-43% · FRONT
+   (44%): both arms up, swaying from side to side twice · profile (59%): both arms up, waving ·
+   BACK (67%): swaying twice more · profile (82%): a twirl with the arms out 83-88%, arms up
+   88-100%, and into the kiss.
    Profile, front and back are three drawings in each figure (.salto, .frente, .espalda); the
    figure narrows for a moment when one is swapped for the other, so it reads as a turn.
    All the way: little hops, knees up, the body rocking to the beat. */
@@ -1614,31 +1611,9 @@ button {
   animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.6s ease-out calc(var(--t) + 0.4s) forwards;
 }
 
-/* «Paseo» on phones: a shorter routine (11 s, js/script.js 10e) without the point move in
-   profile. Shares of the way:
-   profile: rolling the forearms 0-8%, a twirl with the arms out 8-14% that ends facing us
-   (12.5%) · FRONT: point x2 14-28% · profile (29%): the thumb swing 29-43% · FRONT (44%):
-   arms up swaying twice · profile (59%): both arms up, waving · BACK (67%): swaying twice ·
-   profile (82%): a twirl with the arms out 83-88%, arms up 88-100%, and into the kiss. */
-@media (max-width: 768px) {
-  .paseo.is-on .paseo-novio svg { animation-name: pz-vueltas-novio-m; }
-  .paseo.is-on .paseo-novia svg { animation-name: pz-vueltas-novia-m; }
-  .paseo.is-on .salto { animation-name: pz-ver-perfil-m; }
-  .paseo.is-on .frente { animation-name: pz-ver-frente-m; }
-  .paseo.is-on .espalda { animation-name: pz-ver-espalda-m; }
-  .paseo.is-on .fb-brazo-i { animation-name: pz-fb-i-m; }
-  .paseo.is-on .fb-brazo-d { animation-name: pz-fb-d-m; }
-  .paseo.is-on .fb-cuerpo { animation-name: pz-fb-cadera-m; }
-  .paseo.is-on .paseo-novio .brazo-a,
-  .paseo.is-on .paseo-novia .brazo-a { animation-name: pz-brazo-a-m, pz-hacia; }
-  .paseo.is-on .paseo-novio .brazo-b,
-  .paseo.is-on .paseo-novia .brazo-b { animation-name: pz-brazo-b-m, pz-hacia; }
-  .paseo.is-on .paseo-novio .brazo-a .antebrazo,
-  .paseo.is-on .paseo-novia .brazo-a .antebrazo { animation-name: pz-ante-a-m, pz-hacia; }
-  .paseo.is-on .paseo-novio .brazo-b .antebrazo,
-  .paseo.is-on .paseo-novia .brazo-b .antebrazo { animation-name: pz-ante-b-m, pz-hacia; }
-}
-@keyframes pz-vueltas-novio-m {
+/* the two twirls (8-14%, which swaps to the front view at 12.5% when the figure is narrowest,
+   and 83-88%) and the narrowings where the drawing is swapped (29, 44, 59, 67, 82%) */
+@keyframes pz-vueltas-novio {
   0%, 8% { transform: scaleX(1); } 11% { transform: scaleX(-1); } 14% { transform: scaleX(1); }
   28.25% { transform: scaleX(1); } 29% { transform: scaleX(0.1); } 29.75% { transform: scaleX(1); }
   43.25% { transform: scaleX(1); } 44% { transform: scaleX(0.1); } 44.75% { transform: scaleX(1); }
@@ -1647,7 +1622,7 @@ button {
   81.25% { transform: scaleX(1); } 82% { transform: scaleX(0.1); } 82.75%, 83% { transform: scaleX(1); }
   85.5% { transform: scaleX(-1); } 88%, 100% { transform: scaleX(1); }
 }
-@keyframes pz-vueltas-novia-m {
+@keyframes pz-vueltas-novia {
   0%, 8% { transform: scaleX(-1); } 11% { transform: scaleX(1); } 14% { transform: scaleX(-1); }
   28.25% { transform: scaleX(-1); } 29% { transform: scaleX(-0.1); } 29.75% { transform: scaleX(-1); }
   43.25% { transform: scaleX(-1); } 44% { transform: scaleX(-0.1); } 44.75% { transform: scaleX(-1); }
@@ -1656,23 +1631,27 @@ button {
   81.25% { transform: scaleX(-1); } 82% { transform: scaleX(-0.1); } 82.75%, 83% { transform: scaleX(-1); }
   85.5% { transform: scaleX(1); } 88%, 100% { transform: scaleX(-1); }
 }
-@keyframes pz-ver-perfil-m {
+@keyframes pz-ver-perfil {
   0%, 12.45% { opacity: 1; } 12.5%, 28.95% { opacity: 0; } 29%, 43.95% { opacity: 1; }
   44%, 58.95% { opacity: 0; } 59%, 66.95% { opacity: 1; } 67%, 81.95% { opacity: 0; } 82%, 100% { opacity: 1; }
 }
-@keyframes pz-ver-frente-m {
+@keyframes pz-ver-frente {
   0%, 12.45% { opacity: 0; } 12.5%, 28.95% { opacity: 1; } 29%, 43.95% { opacity: 0; }
   44%, 58.95% { opacity: 1; } 59%, 100% { opacity: 0; }
 }
-@keyframes pz-ver-espalda-m { 0%, 66.95% { opacity: 0; } 67%, 81.95% { opacity: 1; } 82%, 100% { opacity: 0; } }
-@keyframes pz-fb-i-m {
+@keyframes pz-ver-espalda { 0%, 66.95% { opacity: 0; } 67%, 81.95% { opacity: 1; } 82%, 100% { opacity: 0; } }
+/* front and back: the point move facing us (fb-brazo-d up to the side at -135 and down across
+   at 30, fb-brazo-i out at the hip at 25), and later both arms up, swaying together from one
+   side to the other, the hips answering (165 / -165 = up in a narrow V; +30 = leaning to the
+   right) */
+@keyframes pz-fb-i {
   0%, 13.5% { transform: rotate(165deg); } 14%, 24.5% { transform: rotate(25deg); } 28%, 45% { transform: rotate(165deg); }
   47.5% { transform: rotate(195deg); } 50.5% { transform: rotate(135deg); } 53.5% { transform: rotate(195deg); } 56.5% { transform: rotate(135deg); }
   58%, 67% { transform: rotate(165deg); }
   69.5% { transform: rotate(195deg); } 72.5% { transform: rotate(135deg); } 75.5% { transform: rotate(195deg); } 78.5% { transform: rotate(135deg); }
   81%, 100% { transform: rotate(165deg); }
 }
-@keyframes pz-fb-d-m {
+@keyframes pz-fb-d {
   0%, 13.5% { transform: rotate(-165deg); }
   14% { transform: rotate(-135deg); } 17.5% { transform: rotate(30deg); } 21% { transform: rotate(-135deg); } 24.5% { transform: rotate(30deg); }
   28%, 45% { transform: rotate(-165deg); }
@@ -1681,7 +1660,7 @@ button {
   69.5% { transform: rotate(-135deg); } 72.5% { transform: rotate(-195deg); } 75.5% { transform: rotate(-135deg); } 78.5% { transform: rotate(-195deg); }
   81%, 100% { transform: rotate(-165deg); }
 }
-@keyframes pz-fb-cadera-m {
+@keyframes pz-fb-cadera {
   0%, 13.5% { transform: rotate(0deg); }
   14% { transform: rotate(3deg); } 17.5% { transform: rotate(-3deg); } 21% { transform: rotate(3deg); } 24.5% { transform: rotate(-3deg); }
   28%, 45% { transform: rotate(0deg); }
@@ -1690,7 +1669,12 @@ button {
   69.5% { transform: rotate(-3deg); } 72.5% { transform: rotate(3deg); } 75.5% { transform: rotate(-3deg); } 78.5% { transform: rotate(3deg); }
   81%, 100% { transform: rotate(0deg); }
 }
-@keyframes pz-brazo-a-m {
+/* the arms in profile (hidden while they face us or turn their backs). Negative = forward and
+   up; brazo-a is the near arm, brazo-b the far one. Roll: forearms going round in front of
+   the chest, in turn. Hitchhike: the near arm swings ahead and back with the thumb out, the
+   other hand on the hip (35, forearm -110). Twirls: arms out, one ahead and the other behind,
+   nearly straight. */
+@keyframes pz-brazo-a {
   0% { transform: rotate(-60deg); } 2.7% { transform: rotate(-50deg); } 5.4% { transform: rotate(-60deg); }
   8% { transform: rotate(-90deg); } 10% { transform: rotate(-85deg); } 12.5% { transform: rotate(-90deg); }
   14%, 28% { transform: rotate(-80deg); }
@@ -1700,7 +1684,7 @@ button {
   67%, 83% { transform: rotate(-90deg); } 85.5% { transform: rotate(-85deg); } 87% { transform: rotate(-90deg); }
   88% { transform: rotate(-140deg); } 92% { transform: rotate(-115deg); } 96% { transform: rotate(-140deg); } 100% { transform: rotate(-115deg); }
 }
-@keyframes pz-brazo-b-m {
+@keyframes pz-brazo-b {
   0% { transform: rotate(-65deg); } 2.7% { transform: rotate(-55deg); } 5.4% { transform: rotate(-65deg); }
   8% { transform: rotate(85deg); } 10% { transform: rotate(95deg); } 12.5% { transform: rotate(85deg); }
   14%, 43% { transform: rotate(35deg); }
@@ -1709,7 +1693,7 @@ button {
   67%, 83% { transform: rotate(85deg); } 85.5% { transform: rotate(95deg); } 87% { transform: rotate(85deg); }
   88% { transform: rotate(-110deg); } 92% { transform: rotate(-140deg); } 96% { transform: rotate(-110deg); } 100% { transform: rotate(-140deg); }
 }
-@keyframes pz-ante-a-m {
+@keyframes pz-ante-a {
   0% { transform: rotate(-80deg); } 1% { transform: rotate(-120deg); } 2% { transform: rotate(-80deg); } 3% { transform: rotate(-120deg); }
   4% { transform: rotate(-80deg); } 5% { transform: rotate(-120deg); } 6% { transform: rotate(-80deg); } 7% { transform: rotate(-120deg); }
   8%, 12.5% { transform: rotate(-6deg); }
@@ -1718,7 +1702,7 @@ button {
   67%, 87% { transform: rotate(-6deg); }
   88% { transform: rotate(-20deg); } 92% { transform: rotate(-45deg); } 96% { transform: rotate(-20deg); } 100% { transform: rotate(-45deg); }
 }
-@keyframes pz-ante-b-m {
+@keyframes pz-ante-b {
   0% { transform: rotate(-120deg); } 1% { transform: rotate(-80deg); } 2% { transform: rotate(-120deg); } 3% { transform: rotate(-80deg); }
   4% { transform: rotate(-120deg); } 5% { transform: rotate(-80deg); } 6% { transform: rotate(-120deg); } 7% { transform: rotate(-80deg); }
   8%, 12.5% { transform: rotate(-6deg); }
@@ -1732,64 +1716,6 @@ button {
 @keyframes pz-novia { from { transform: translateX(calc(var(--from) * -1)); } to { transform: translateX(-25%); } }
 @keyframes pz-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }   /* a hop on every step */
 @keyframes pz-baile { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(6deg); } 75% { transform: rotate(-6deg); } }
-/* the two twirls (17-22%, which swaps to the front view at 20.75% when the figure is
-   narrowest, and 74-79%) and the narrowings where the drawing is swapped (32, 43, 53, 63, 73%) */
-@keyframes pz-vueltas-novio {
-  0%, 17% { transform: scaleX(1); } 19.5% { transform: scaleX(-1); } 22% { transform: scaleX(1); }
-  31.25% { transform: scaleX(1); } 32% { transform: scaleX(0.1); } 32.75% { transform: scaleX(1); }
-  42.25% { transform: scaleX(1); } 43% { transform: scaleX(0.1); } 43.75% { transform: scaleX(1); }
-  52.25% { transform: scaleX(1); } 53% { transform: scaleX(0.1); } 53.75% { transform: scaleX(1); }
-  62.25% { transform: scaleX(1); } 63% { transform: scaleX(0.1); } 63.75% { transform: scaleX(1); }
-  72.25% { transform: scaleX(1); } 73% { transform: scaleX(0.1); } 73.75%, 74% { transform: scaleX(1); }
-  76.5% { transform: scaleX(-1); } 79%, 100% { transform: scaleX(1); }
-}
-@keyframes pz-vueltas-novia {
-  0%, 17% { transform: scaleX(-1); } 19.5% { transform: scaleX(1); } 22% { transform: scaleX(-1); }
-  31.25% { transform: scaleX(-1); } 32% { transform: scaleX(-0.1); } 32.75% { transform: scaleX(-1); }
-  42.25% { transform: scaleX(-1); } 43% { transform: scaleX(-0.1); } 43.75% { transform: scaleX(-1); }
-  52.25% { transform: scaleX(-1); } 53% { transform: scaleX(-0.1); } 53.75% { transform: scaleX(-1); }
-  62.25% { transform: scaleX(-1); } 63% { transform: scaleX(-0.1); } 63.75% { transform: scaleX(-1); }
-  72.25% { transform: scaleX(-1); } 73% { transform: scaleX(-0.1); } 73.75%, 74% { transform: scaleX(-1); }
-  76.5% { transform: scaleX(1); } 79%, 100% { transform: scaleX(-1); }
-}
-@keyframes pz-ver-perfil {
-  0%, 20.7% { opacity: 1; } 20.75%, 31.95% { opacity: 0; } 32%, 42.95% { opacity: 1; }
-  43%, 52.95% { opacity: 0; } 53%, 62.95% { opacity: 1; } 63%, 72.95% { opacity: 0; } 73%, 100% { opacity: 1; }
-}
-@keyframes pz-ver-frente {
-  0%, 20.7% { opacity: 0; } 20.75%, 31.95% { opacity: 1; } 32%, 42.95% { opacity: 0; }
-  43%, 52.95% { opacity: 1; } 53%, 100% { opacity: 0; }
-}
-@keyframes pz-ver-espalda { 0%, 62.95% { opacity: 0; } 63%, 72.95% { opacity: 1; } 73%, 100% { opacity: 0; } }
-/* front and back: the point move facing us (fb-brazo-d up to the side at -135 and down across
-   at 30, fb-brazo-i out at the hip at 25), and later both arms up, swaying together from one
-   side to the other, the hips answering (165 / -165 = up in a narrow V; +30 = leaning to the
-   right) */
-@keyframes pz-fb-i {
-  0%, 21.5% { transform: rotate(165deg); } 22%, 28.75% { transform: rotate(25deg); } 31%, 44% { transform: rotate(165deg); }
-  46% { transform: rotate(195deg); } 48% { transform: rotate(135deg); } 50% { transform: rotate(195deg); } 52% { transform: rotate(135deg); }
-  53%, 64% { transform: rotate(165deg); }
-  66% { transform: rotate(195deg); } 68% { transform: rotate(135deg); } 70% { transform: rotate(195deg); } 72% { transform: rotate(135deg); }
-  73%, 100% { transform: rotate(165deg); }
-}
-@keyframes pz-fb-d {
-  0%, 21.5% { transform: rotate(-165deg); }
-  22% { transform: rotate(-135deg); } 24.25% { transform: rotate(30deg); } 26.5% { transform: rotate(-135deg); } 28.75% { transform: rotate(30deg); }
-  31%, 44% { transform: rotate(-165deg); }
-  46% { transform: rotate(-135deg); } 48% { transform: rotate(-195deg); } 50% { transform: rotate(-135deg); } 52% { transform: rotate(-195deg); }
-  53%, 64% { transform: rotate(-165deg); }
-  66% { transform: rotate(-135deg); } 68% { transform: rotate(-195deg); } 70% { transform: rotate(-135deg); } 72% { transform: rotate(-195deg); }
-  73%, 100% { transform: rotate(-165deg); }
-}
-@keyframes pz-fb-cadera {
-  0%, 21.5% { transform: rotate(0deg); }
-  22% { transform: rotate(3deg); } 24.25% { transform: rotate(-3deg); } 26.5% { transform: rotate(3deg); } 28.75% { transform: rotate(-3deg); }
-  31%, 44% { transform: rotate(0deg); }
-  46% { transform: rotate(-3deg); } 48% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } 52% { transform: rotate(3deg); }
-  53%, 64% { transform: rotate(0deg); }
-  66% { transform: rotate(-3deg); } 68% { transform: rotate(3deg); } 70% { transform: rotate(-3deg); } 72% { transform: rotate(3deg); }
-  73%, 100% { transform: rotate(0deg); }
-}
 @keyframes pz-falda { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
 @keyframes pz-velo { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-8deg); } }
 @keyframes pz-muslo-a {
@@ -1819,62 +1745,6 @@ button {
   50% { transform: rotate(0deg); }
   90% { transform: rotate(4deg); }
   100% { transform: rotate(10deg); }
-}
-/* the arms through the routine (same shares as above). Negative = forward and up; brazo-a is
-   the near arm, brazo-b the far one. Point: up -150 / down across 20, forearm straight; hand on
-   the hip: 35 with the forearm at -110. Roll: forearms going round in front of the chest, in
-   turn. Hitchhike: the near arm swings ahead and back with the thumb out. Twirls: arms out,
-   one ahead and the other behind, nearly straight. */
-@keyframes pz-brazo-a {
-  0% { transform: rotate(-150deg); } 2.5% { transform: rotate(20deg); } 5% { transform: rotate(-150deg); } 7.5% { transform: rotate(20deg); }
-  10% { transform: rotate(-60deg); } 12.3% { transform: rotate(-50deg); } 14.6% { transform: rotate(-60deg); }
-  17% { transform: rotate(-90deg); } 19% { transform: rotate(-85deg); } 20.75% { transform: rotate(-90deg); }
-  22%, 31% { transform: rotate(-140deg); }   /* hidden: facing us */
-  32% { transform: rotate(-80deg); } 34.5% { transform: rotate(50deg); } 37% { transform: rotate(-80deg); } 39.5% { transform: rotate(50deg); } 42% { transform: rotate(-80deg); }
-  43%, 59.75% { transform: rotate(35deg); }   /* hidden, then the hand on the hip */
-  62% { transform: rotate(-140deg); }
-  63%, 72% { transform: rotate(-90deg); }      /* hidden: back to us */
-  73% { transform: rotate(-90deg); } 75% { transform: rotate(-85deg); } 77% { transform: rotate(-90deg); }
-  79% { transform: rotate(-150deg); } 81.5% { transform: rotate(20deg); } 84% { transform: rotate(-150deg); } 86.5% { transform: rotate(20deg); }
-  89% { transform: rotate(-140deg); } 93% { transform: rotate(-115deg); } 96.5% { transform: rotate(-140deg); } 100% { transform: rotate(-115deg); }
-}
-@keyframes pz-brazo-b {
-  0%, 7.5% { transform: rotate(35deg); } 10% { transform: rotate(-60deg); }
-  12.3% { transform: rotate(-65deg); } 14.6% { transform: rotate(-55deg); }
-  17% { transform: rotate(85deg); } 19% { transform: rotate(95deg); } 20.75% { transform: rotate(85deg); }
-  22%, 42% { transform: rotate(35deg); }
-  43%, 52% { transform: rotate(-150deg); }
-  53% { transform: rotate(-150deg); } 55.25% { transform: rotate(20deg); } 57.5% { transform: rotate(-150deg); } 59.75% { transform: rotate(20deg); }
-  62% { transform: rotate(-140deg); }
-  63%, 72% { transform: rotate(85deg); }
-  73% { transform: rotate(85deg); } 75% { transform: rotate(95deg); } 77% { transform: rotate(85deg); }
-  79%, 86.5% { transform: rotate(35deg); }
-  89% { transform: rotate(-110deg); } 93% { transform: rotate(-140deg); } 96.5% { transform: rotate(-110deg); } 100% { transform: rotate(-140deg); }
-}
-@keyframes pz-ante-a {
-  0%, 7.5% { transform: rotate(0deg); } 10% { transform: rotate(-80deg); }
-  10.9% { transform: rotate(-120deg); } 11.75% { transform: rotate(-80deg); } 12.6% { transform: rotate(-120deg); } 13.5% { transform: rotate(-80deg); }
-  14.4% { transform: rotate(-120deg); } 15.25% { transform: rotate(-80deg); } 16.1% { transform: rotate(-120deg); }
-  17%, 20.75% { transform: rotate(-6deg); }
-  22%, 31% { transform: rotate(-20deg); }
-  32%, 42% { transform: rotate(-30deg); }
-  43%, 59.75% { transform: rotate(-110deg); }
-  62% { transform: rotate(-20deg); }
-  63%, 77% { transform: rotate(-6deg); }
-  79%, 86.5% { transform: rotate(0deg); }
-  89% { transform: rotate(-20deg); } 93% { transform: rotate(-45deg); } 96.5% { transform: rotate(-20deg); } 100% { transform: rotate(-45deg); }
-}
-@keyframes pz-ante-b {
-  0%, 7.5% { transform: rotate(-110deg); } 10% { transform: rotate(-120deg); }
-  10.9% { transform: rotate(-80deg); } 11.75% { transform: rotate(-120deg); } 12.6% { transform: rotate(-80deg); } 13.5% { transform: rotate(-120deg); }
-  14.4% { transform: rotate(-80deg); } 15.25% { transform: rotate(-120deg); } 16.1% { transform: rotate(-80deg); }
-  17%, 20.75% { transform: rotate(-6deg); }
-  22%, 42% { transform: rotate(-110deg); }
-  43%, 59.75% { transform: rotate(0deg); }
-  62% { transform: rotate(-20deg); }
-  63%, 77% { transform: rotate(-6deg); }
-  79%, 86.5% { transform: rotate(-110deg); }
-  89% { transform: rotate(-40deg); } 93% { transform: rotate(-20deg); } 96.5% { transform: rotate(-45deg); } 100% { transform: rotate(-20deg); }
 }
 @keyframes pz-reposo { from { transform: rotate(var(--r0, 0deg)); } to { transform: rotate(var(--r1, 0deg)); } }
 @keyframes pz-beso { from { transform: rotate(var(--b0, 0deg)); } to { transform: rotate(var(--b1, 0deg)); } }
