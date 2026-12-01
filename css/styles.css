@@ -1429,13 +1429,10 @@ button {
 /* The countdown has its own colour here, which wins over the one chosen in the editor's
    «Secciones» tab (hence the #main-content and the !important). */
 #main-content #countdown {
-  /* a yellowish cream (decided 2026-12-01), with the paper texture of the other sections; the
-     green strata of assets/patron-cuenta.svg were drawn for the old green and are left out */
+  /* a light yellowish cream, flat: no paper texture and no strata (decided 2026-12-01) */
   background-color: #fef9c2;
   color: var(--ink);
-  background-image: url('../assets/papel.webp?v=20261124b') !important;
-  background-repeat: repeat !important;
-  background-size: 320px 320px !important;
+  background-image: none !important;
 }
 /* on this light green the texts are dark, like on the paper sections (instead of the
    cream the editor gives green bands); "Añadir al calendario" stays terracotta */
