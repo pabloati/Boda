@@ -864,8 +864,8 @@
   }
 
   // --- 13. COUNTDOWN: FALLING SAND ---
-  // A thin stream of sand falls from the top of the countdown, near its right edge (clear
-  // of the numbers and the calendar link), and piles up at the bottom into a little
+  // A thin stream of sand falls from the top of the countdown, in the middle (behind the
+  // title, the numbers and the calendar link), and piles up at the bottom into a little
   // mound. The mound is a height per column of 2px; a grain that lands slides down to a
   // lower neighbour while there is one more than a cell lower, which makes a cone. Once the
   // mound reaches its height the stream goes on and the new grains just sink into it.
@@ -895,7 +895,7 @@
       cols = Math.ceil(W / CELL);
       heights = new Float32Array(cols);
       capCells = Math.max(6, Math.round(Math.min(H * 0.22, 110) / CELL));   // the mound's top
-      srcX = Math.round(W * (W < 600 ? 0.84 : 0.8));
+      srcX = Math.round(W / 2);   // in the middle, behind the numbers and the texts
       grains = [];
     };
 
