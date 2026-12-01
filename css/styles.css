@@ -2803,6 +2803,15 @@ html.rsvp-modal-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: 4px;
+  /* the voted songs sit on a white sheet inside the green box (2026-12-02) */
+  background: #fff;
+  border: 1px solid var(--paper-line);
+  border-radius: 3px;
+  padding: 6px 12px;
+}
+
+.playlist-ranking:empty {
+  display: none;
 }
 
 .pl-row {
