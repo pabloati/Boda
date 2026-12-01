@@ -979,15 +979,22 @@
     // one figure, feet at (x, H): dir 1 faces right, -1 left; phase drives the walk
     // (one stride per 2π), amp how far the legs and arms swing (0 standing), lean tilts
     // it forward from the feet, hug brings the front arm round the other one
-    const drawFigure = function (x, dir, phase, amp, lean, hug, woman) {
+    // d (dancing): dance 0..1 how much of a dance, beat the music's count (one per beat),
+    // spin the width while turning round (1 facing, -1 the other way), flare how much the
+    // skirt opens in a turn
+    const drawFigure = function (x, dir, phase, amp, lean, hug, woman, d) {
       const h = woman ? figH * 0.93 : figH;
       const c = sandCtx;
       const walk = amp > 0 ? amp / 0.5 : 0;   // 0..1, how much of a walk
+      const dance = d ? d.dance : 0;
+      const beat = d ? d.beat : 0;
       c.save();
       c.translate(x, H);
-      // a little forward when walking, more in the kiss; up and down twice a stride
-      c.rotate((lean + 0.035 * walk) * dir);
-      c.translate(0, -h * 0.014 * walk * (0.5 + 0.5 * Math.cos(phase * 2)));
+      if (d && d.spin !== 1) c.scale(d.spin, 1);   // a turn on the spot
+      // a little forward when walking, more in the kiss; dancing, the body sways to the
+      // beat; up and down with the steps (and a bounce on each beat when dancing)
+      c.rotate((lean + 0.035 * walk * (1 - dance)) * dir + dance * 0.09 * Math.sin(beat * Math.PI));
+      c.translate(0, -h * (0.014 * walk * (1 - dance) * (0.5 + 0.5 * Math.cos(phase * 2)) + 0.045 * dance * Math.abs(Math.sin(beat * Math.PI))));
       c.fillStyle = ink;
       c.strokeStyle = ink;
       c.lineCap = 'round';
@@ -1040,7 +1047,7 @@
         });
         // a wedding dress down to the floor: fitted to the waist, then a full skirt with a
         // short train behind; the front of the hem moves with each step
-        const kick = 0.035 * walk * Math.sin(phase);
+        const kick = 0.035 * walk * Math.sin(phase) + (d ? d.flare : 0);
         c.beginPath();
         c.moveTo(X(0.035), Y(0.765));
         c.bezierCurveTo(X(0.1), Y(0.77), X(0.115), Y(0.72), X(0.1), Y(0.67));
@@ -1064,6 +1071,13 @@
         const p = phase + off - 0.3;
         let a1 = -amp * 0.95 * Math.sin(p);
         let a2 = a1 + 0.3 + walk * (0.15 + 0.5 * Math.max(0, -Math.sin(p)));
+        if (dance) {
+          // dancing: arms up, waving to the beat, one up while the other comes down
+          const da1 = 2.45 + 0.4 * Math.sin(beat * Math.PI + off);
+          const da2 = da1 + 0.55 + 0.25 * Math.sin(beat * Math.PI * 2 + off);
+          a1 = a1 * (1 - dance) + da1 * dance;
+          a2 = a2 * (1 - dance) + da2 * dance;
+        }
         if (i === 0) { a1 = a1 * (1 - hug) + 0.95 * hug; a2 = a2 * (1 - hug) + 1.7 * hug; }
         const hand = limb(c, dir, dir * h * 0.01, -shY + h * 0.035, a1, up, a2, fore, armW);
         // the hand: a little oval along the forearm, just wider than the wrist
@@ -1089,7 +1103,7 @@
         c.beginPath();
         c.arc(X(-0.075), headY - r * 0.35, r * 0.48, 0, Math.PI * 2);   // the bun
         c.fill();
-        const flow = 0.02 * walk * Math.sin(phase * 0.5);
+        const flow = 0.02 * walk * Math.sin(phase * 0.5) + 0.04 * dance * Math.abs(Math.sin(beat * Math.PI)) + (d ? d.flare * 0.6 : 0);
         c.save();
         c.globalAlpha = 0.5;
         c.beginPath();
@@ -1112,19 +1126,33 @@
       walkT += dt;
       const meetGap = figH * 0.19;                       // each one's distance from the middle when they meet
       const k = Math.min(1, walkT / WALK_S);
-      // an even pace, slowing down only in the last steps
-      const ease = k >= 1 ? 1 : (k < 0.85 ? k / 0.85 * 0.92 : 0.92 + 0.08 * (1 - Math.pow(1 - (k - 0.85) / 0.15, 2)));
+      const walking = k < 1;
+      // they come in dancing, to a beat of half a second: a step on each beat (they move
+      // in little pushes, gliding at the start of the beat and settling at its end), the
+      // body bouncing and swaying, the arms up; each one turns round on the spot once
+      // on the way. The last steps slow down, the dance fades and they kiss.
+      const BEAT = 0.5;
+      const bt = Math.min(walkT, WALK_S) / BEAT;
+      const nb = WALK_S / BEAT;
+      const fr = bt - Math.floor(bt);
+      const stepped = (Math.floor(bt) + fr * fr * (3 - 2 * fr)) / nb;
+      const ease = k >= 1 ? 1 : (stepped < 0.85 ? stepped / 0.85 * 0.92 : 0.92 + 0.08 * (1 - Math.pow(1 - Math.min(1, (stepped - 0.85) / 0.15), 2)));
       const startOff = W / 2 + figH * 0.4;                // they start just off the edges
       const off = startOff + (meetGap - startOff) * ease;
-      const walking = k < 1;
-      // a calm pace of about one stride a second, whatever the width they have to cross
-      // (on a wide screen the steps glide a little more, but the legs never rush)
-      const phase = Math.min(walkT, WALK_S) * Math.PI * 2 * 1.05;
-      const amp = walking ? 0.5 * Math.min(1, (1 - k) / 0.1) : 0;
+      const phase = bt * Math.PI;                          // one leg per beat
+      const amp = walking ? 0.45 * Math.min(1, (1 - k) / 0.1) : 0;
+      const dance = walking ? Math.min(1, (1 - k) / 0.08, walkT / 0.4) : 0;
       const kiss = walking ? 0 : Math.min(1, (walkT - WALK_S) / LEAN_S);
       const lean = kiss * 0.13;
-      drawFigure(W / 2 - off, 1, phase, amp, lean, kiss, false);
-      drawFigure(W / 2 + off, -1, phase + 1.9, amp, lean, kiss, true);
+      // a turn: over two beats from `from`, the figure's width goes 1 → -1 → 1
+      const turn = function (from) {
+        const u = (bt - from) / 2;
+        if (!walking || u <= 0 || u >= 1) return { spin: 1, flare: 0 };
+        return { spin: Math.cos(u * Math.PI * 2), flare: 0.08 * Math.sin(u * Math.PI) };
+      };
+      const hisTurn = turn(nb * 0.45), herTurn = turn(nb * 0.3);
+      drawFigure(W / 2 - off, 1, phase, amp, lean, kiss, false, { dance: dance, beat: bt, spin: hisTurn.spin, flare: 0 });
+      drawFigure(W / 2 + off, -1, phase + 1.9, amp, lean, kiss, true, { dance: dance, beat: bt + 0.5, spin: herTurn.spin, flare: herTurn.flare });
     };
 
     let lastDt = 0;
