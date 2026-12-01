@@ -960,8 +960,8 @@ button {
   /* "Desliza" at the bottom of the screen, centred, as on phones and wide screens (in
      the flow it fell under the date, over the faces). The veil is --veil-h (64%) of
      the stage, hence the division. */
-  .hero-content,
-  .card-back-content { position: static; }
+  .veil-sheet .hero-content,
+  .veil-sheet .card-back-content { position: static; }   /* .veil-sheet: the plain .hero-content rule comes later in this file */
   .veil-sheet .scroll-indicator {
     position: absolute;
     left: 50%;
@@ -992,8 +992,8 @@ button {
   .hero-photo img { object-position: 50% 88%; object-position: 50% calc(100svh - 124.8cqw); }   /* 0.936 x 133.33cqw */
   .card-back { background-position: 50% 88%; }
   /* "Desliza" at the bottom of the screen, centred; it fades as the page moves on */
-  .hero-content,
-  .card-back-content { position: static; }
+  .veil-sheet .hero-content,
+  .veil-sheet .card-back-content { position: static; }   /* .veil-sheet: the plain .hero-content rule comes later in this file */
   .veil-sheet .scroll-indicator {
     position: absolute;
     left: 50%;
