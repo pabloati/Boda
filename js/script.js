@@ -718,7 +718,7 @@
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
     ctx.scale(dpr, dpr);
-    const COLORS = ['#e0503c', '#f2a531', '#f3c93f', '#5bb36a', '#3f8fd2', '#9b5fc0', '#e5679a', '#c66b4e'];
+    const COLORS = ['#e0503c', '#f2a531', '#d9a21c', '#5bb36a', '#3f8fd2', '#9b5fc0', '#e5679a', '#c66b4e'];
     const pick = function () { return COLORS[Math.floor(Math.random() * COLORS.length)]; };
     const size = Math.max(0.7, Math.min(W, H) / 420);
     const LAUNCH_MS = 4500;
@@ -769,7 +769,7 @@
         r.y = H + (r.ty - H) * e;
         ctx.globalAlpha = 0.9;
         ctx.strokeStyle = r.color;
-        ctx.lineWidth = 2 * size;
+        ctx.lineWidth = 3.6 * size;
         ctx.beginPath();
         ctx.moveTo(px, py + 6 * size);
         ctx.lineTo(r.x, r.y);
@@ -786,7 +786,8 @@
         if (s.life <= 0) { sparks.splice(i, 1); continue; }
         ctx.globalAlpha = Math.max(0, s.life) * (0.75 + Math.random() * 0.25);   // a little twinkle
         ctx.strokeStyle = s.color;
-        ctx.lineWidth = 1.8 * size;
+        ctx.lineWidth = 3.4 * size;
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(s.x - s.vx * 2.2, s.y - s.vy * 2.2);
         ctx.lineTo(s.x, s.y);

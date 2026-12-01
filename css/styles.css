@@ -1399,9 +1399,9 @@ button {
 /* The countdown has its own colour here, which wins over the one chosen in the editor's
    «Secciones» tab (hence the #main-content and the !important). */
 #main-content #countdown {
-  /* eggshell white (decided 2026-12-01), with the paper texture of the other sections; the
+  /* a yellowish cream (decided 2026-12-01), with the paper texture of the other sections; the
      green strata of assets/patron-cuenta.svg were drawn for the old green and are left out */
-  background-color: #f4eee0;
+  background-color: #f7eac0;
   color: var(--ink);
   background-image: url('../assets/papel.webp?v=20261124b') !important;
   background-repeat: repeat !important;
