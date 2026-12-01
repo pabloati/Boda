@@ -898,6 +898,7 @@
       capCells = Math.max(6, Math.round(Math.min(H * 0.22, 110) / CELL));   // the mound's top
       srcX = Math.round(W / 2);   // in the middle, behind the numbers and the texts
       grains = [];
+      measureCouple();
       // the mound starts already a little made: the sand of about 15 seconds of stream on
       // phones, 22 on desktop (wider screens, wider mound)
       const preSeconds = window.matchMedia && window.matchMedia('(min-width: 769px)').matches ? 22 : 15;
@@ -943,6 +944,108 @@
       sandCtx.fill();
     };
 
+    // --- the couple: two plain dark silhouettes (the colour of the section's letters) that
+    // walk in from the sides, he from the left and she from the right, meet in the middle
+    // and kiss, then stay so. As tall as from the bottom of the section to the top of the
+    // calendar link. Measured in setup(); `walkT` counts from the first frame on screen.
+    const calBtn = document.getElementById('btn-add-calendar');
+    const inkEl = sandHost.querySelector('.h-script') || sandHost;
+    let figH = 60, ink = '#2a2a24', walkT = -1;
+    const WALK_S = 4.6;     // seconds to reach the middle
+    const LEAN_S = 0.7;     // seconds to lean into the kiss
+
+    const measureCouple = function () {
+      const hostTop = sandHost.getBoundingClientRect().top;
+      figH = calBtn ? H - (calBtn.getBoundingClientRect().top - hostTop) : H * 0.2;
+      figH = Math.max(40, Math.min(figH, H * 0.6));
+      ink = getComputedStyle(inkEl).color || ink;
+    };
+
+    // one figure, feet at (x, H): dir 1 faces right, -1 left; phase drives the walk,
+    // amp is how far the limbs swing (0 standing), lean tilts it forward from the feet,
+    // hug lifts the front arm towards the other one
+    const drawFigure = function (x, dir, phase, amp, lean, hug, woman) {
+      const h = woman ? figH * 0.93 : figH;
+      const c = sandCtx;
+      c.save();
+      c.translate(x, H);
+      c.rotate(lean * dir);
+      c.translate(0, -Math.abs(Math.sin(phase)) * h * 0.012 * (amp > 0 ? 1 : 0));
+      c.fillStyle = ink;
+      c.strokeStyle = ink;
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      const hipY = woman ? h * 0.44 : h * 0.47;
+      const shY = woman ? h * 0.76 : h * 0.8;
+      // legs
+      c.lineWidth = h * (woman ? 0.05 : 0.07);
+      [1, -1].forEach(function (s) {
+        const a = s * amp * Math.sin(phase);
+        c.beginPath();
+        c.moveTo(0, -hipY);
+        c.lineTo(Math.sin(a) * hipY, -hipY + Math.cos(a) * hipY);
+        c.stroke();
+      });
+      // body: a jacket for him, a dress for her
+      c.beginPath();
+      if (woman) {
+        c.moveTo(-h * 0.08, -shY);
+        c.lineTo(h * 0.08, -shY);
+        c.lineTo(h * 0.17, -h * 0.3);
+        c.lineTo(-h * 0.17, -h * 0.3);
+      } else {
+        c.moveTo(-h * 0.11, -shY);
+        c.lineTo(h * 0.11, -shY);
+        c.lineTo(h * 0.085, -hipY);
+        c.lineTo(-h * 0.085, -hipY);
+      }
+      c.closePath();
+      c.lineWidth = h * 0.03;
+      c.fill();
+      c.stroke();
+      // arms: swinging against the legs; in the kiss the front one reaches out
+      c.lineWidth = h * (woman ? 0.04 : 0.05);
+      const armLen = h * 0.33;
+      [1, -1].forEach(function (s) {
+        let a = -s * amp * 0.8 * Math.sin(phase);
+        if (s === 1) a = a * (1 - hug) + 1.05 * hug;   // front arm up and forward
+        c.beginPath();
+        c.moveTo(0, -shY + h * 0.02);
+        c.lineTo(dir * Math.sin(a) * armLen, -shY + h * 0.02 + Math.cos(a) * armLen);
+        c.stroke();
+      });
+      // head (and her hair, falling behind)
+      const headY = woman ? -h * 0.865 : -h * 0.895;
+      const r = h * (woman ? 0.07 : 0.075);
+      c.beginPath();
+      c.arc(0, headY, r, 0, Math.PI * 2);
+      c.fill();
+      if (woman) {
+        c.beginPath();
+        c.ellipse(-dir * h * 0.035, headY + h * 0.07, h * 0.055, h * 0.12, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.restore();
+    };
+
+    const drawCouple = function (dt) {
+      if (walkT < 0) return;
+      walkT += dt;
+      const meetGap = figH * 0.16;                       // each one's distance from the middle when they meet
+      const k = Math.min(1, walkT / WALK_S);
+      const ease = k < 1 ? 1 - Math.pow(1 - k, 1.6) : 1;  // slowing down a little at the end
+      const startOff = W / 2 + figH * 0.4;                // they start just off the edges
+      const off = startOff + (meetGap - startOff) * ease;
+      const walking = k < 1;
+      const phase = (startOff - off) / (figH * 0.16);     // steps follow the distance walked
+      const amp = walking ? 0.42 * Math.min(1, (1 - k) * 6) : 0;
+      const kiss = walking ? 0 : Math.min(1, (walkT - WALK_S) / LEAN_S);
+      const lean = kiss * 0.11;
+      drawFigure(W / 2 - off, 1, phase, amp, lean, kiss, false);
+      drawFigure(W / 2 + off, -1, phase + 1.3, amp, lean, kiss, true);
+    };
+
+    let lastDt = 0;
     const draw = function () {
       sandCtx.clearRect(0, 0, W, H);
       drawMound();
@@ -951,6 +1054,8 @@
         sandCtx.fillStyle = g.col;
         sandCtx.fillRect(g.x, g.y, 1.6, 1.6);
       }
+      drawCouple(lastDt);
+      lastDt = 0;
     };
 
     const step = function (t) {
@@ -979,6 +1084,7 @@
         else keep.push(g);
       }
       grains = keep;
+      lastDt = dt;
       draw();
       requestAnimationFrame(step);
     };
@@ -987,6 +1093,7 @@
       if (running) return;
       running = true;
       lastT = 0;
+      if (walkT < 0) walkT = 0;   // the couple sets off the first time the section is seen
       requestAnimationFrame(step);
     };
     const stop = function () { running = false; };
