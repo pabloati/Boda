@@ -1475,21 +1475,10 @@ button {
   padding: 68px 0 64px;
 }
 
-/* The countdown has its own colour here, which wins over the one chosen in the editor's
-   «Secciones» tab (hence the #main-content and the !important). */
+/* The countdown is flat: no paper texture and no strata (decided 2026-12-01). Its colour is
+   the one chosen in the editor's «Secciones» tab (css/editor.css), like any other section. */
 #main-content #countdown {
-  /* a light yellowish cream, flat: no paper texture and no strata (decided 2026-12-01) */
-  background-color: #fef9c2;
-  color: var(--ink);
   background-image: none !important;
-}
-/* on this light green the texts are dark, like on the paper sections (instead of the
-   cream the editor gives green bands); "Añadir al calendario" stays terracotta */
-#main-content #countdown :is(p, h1, h2, h3, h4, li, .h-script, .section-note, .countdown-number, .countdown-label) {
-  color: var(--ink);
-}
-#main-content #countdown .h-script::before {
-  background: radial-gradient(ellipse at 50% 60%, var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%);
 }
 
 .countdown-grid {
