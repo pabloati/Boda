@@ -1555,17 +1555,17 @@ button {
 }
 .paseo.is-on .brazo-a {
   --r0: -140deg;
-  animation: pz-brazo-a var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
+  animation: pz-brazo-a calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
 }
-.paseo.is-on .brazo-a .antebrazo { animation: pz-ante-a var(--ciclo) ease-in-out var(--n) forwards; }
+.paseo.is-on .brazo-a .antebrazo { animation: pz-ante-a calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards; }
 .paseo.is-on .brazo-b {
   --r0: -100deg;
-  animation: pz-brazo-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
+  animation: pz-brazo-b calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
 }
 .paseo.is-on .brazo-b .antebrazo {
   --r0: -45deg;
   --r1: -12deg;
-  animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
+  animation: pz-ante-b calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
 }
 
 /* the kiss, in one go with the walk: the arms reach out during the last step (pz-hacia starts
@@ -1579,19 +1579,19 @@ button {
 .paseo.is-on .paseo-novia .cabeza { --b1: -6deg; }
 .paseo.is-on .paseo-novio .brazo-a {
   --b1: -42deg;
-  animation: pz-brazo-a var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
+  animation: pz-brazo-a calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novio .brazo-a .antebrazo {
   --b1: -39deg;
-  animation: pz-ante-a var(--ciclo) ease-in-out var(--n) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
+  animation: pz-ante-a calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .brazo-b {
   --b1: -63deg;
-  animation: pz-brazo-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
+  animation: pz-brazo-b calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .brazo-b .antebrazo {
   --b1: -63deg;
-  animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
+  animation: pz-ante-b calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .pierna-b .muslo {
   --b1: 8deg;
@@ -1651,11 +1651,30 @@ button {
   90% { transform: rotate(4deg); }
   100% { transform: rotate(10deg); }
 }
-/* arms up in the air, waving in turn (negative = forward and up) */
-@keyframes pz-brazo-a { 0%, 100% { transform: rotate(-140deg); } 50% { transform: rotate(-100deg); } }
-@keyframes pz-brazo-b { 0%, 100% { transform: rotate(-100deg); } 50% { transform: rotate(-140deg); } }
-@keyframes pz-ante-a { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(-45deg); } }
-@keyframes pz-ante-b { 0%, 100% { transform: rotate(-45deg); } 50% { transform: rotate(-20deg); } }
+/* the arms take two steps: one waving up in the air, one opened out to the sides (one arm
+   ahead, the other behind, nearly straight). Negative = forward and up. Each runs for
+   2 cycles, n / 2 times; the value at 50% is the same as at 0% and 100%, so an odd n still
+   ends where pz-reposo expects. */
+@keyframes pz-brazo-a {
+  0% { transform: rotate(-140deg); } 25% { transform: rotate(-100deg); } 50% { transform: rotate(-140deg); }
+  62% { transform: rotate(-95deg); } 75% { transform: rotate(-85deg); } 88% { transform: rotate(-95deg); }
+  100% { transform: rotate(-140deg); }
+}
+@keyframes pz-brazo-b {
+  0% { transform: rotate(-100deg); } 25% { transform: rotate(-140deg); } 50% { transform: rotate(-100deg); }
+  62% { transform: rotate(80deg); } 75% { transform: rotate(95deg); } 88% { transform: rotate(80deg); }
+  100% { transform: rotate(-100deg); }
+}
+@keyframes pz-ante-a {
+  0% { transform: rotate(-20deg); } 25% { transform: rotate(-45deg); } 50% { transform: rotate(-20deg); }
+  62% { transform: rotate(-8deg); } 75% { transform: rotate(-4deg); } 88% { transform: rotate(-8deg); }
+  100% { transform: rotate(-20deg); }
+}
+@keyframes pz-ante-b {
+  0% { transform: rotate(-45deg); } 25% { transform: rotate(-20deg); } 50% { transform: rotate(-45deg); }
+  62% { transform: rotate(-8deg); } 75% { transform: rotate(-4deg); } 88% { transform: rotate(-8deg); }
+  100% { transform: rotate(-45deg); }
+}
 @keyframes pz-reposo { from { transform: rotate(var(--r0, 0deg)); } to { transform: rotate(var(--r1, 0deg)); } }
 @keyframes pz-beso { from { transform: rotate(var(--b0, 0deg)); } to { transform: rotate(var(--b1, 0deg)); } }
 @keyframes pz-hacia { to { transform: rotate(var(--b1, 0deg)); } }   /* no start: it blends from the swing */
