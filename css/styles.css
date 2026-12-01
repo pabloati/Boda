@@ -547,8 +547,10 @@ button {
   position: fixed;
   inset: 0;
   z-index: 9999;
+  /* the sandy yellow #fde6ab over the olive drawing, with the sections' paper texture on top */
   background:
-    linear-gradient(180deg, rgba(243, 238, 227, 0.88) 0%, rgba(233, 226, 209, 0.94) 100%),
+    url('../assets/papel.webp?v=20261124b') 0 0 / 320px 320px repeat,
+    linear-gradient(180deg, rgba(253, 230, 171, 0.88) 0%, rgba(253, 230, 171, 0.94) 100%),
     url('../assets/olive.jpg') center / cover no-repeat;
   display: flex;
   align-items: center;
@@ -609,21 +611,21 @@ button {
   background: url('../assets/sobre.jpg?v=20261103') 0 0 / 100% 100% no-repeat;
 }
 
-/* The envelope in a sandy yellow, #fde6ab, as a section of that colour is seen: with the
-   paper texture (assets/papel.webp) over it, which darkens it a little (2026-12-02).
+/* The envelope is white as a white section is seen: with the paper texture
+   (assets/papel.webp) over it, which darkens it a little (2026-12-02; the sandy yellow
+   #fde6ab it had before is now the colour of the background behind it, .envelope-overlay).
    The photo keeps its light and folds (luminosity) and the colour comes from --sobre-tinta.
-   --sobre-tinta is not #fde6ab itself: the photo is darker than that colour, and the
-   luminosity blend plus the brightness that lifts it back up made the yellow come out
-   mustard. The tint and the brightness are set so that the envelope's face measures, on
-   screenshots, what a #fde6ab section measures (about #f1daa0). To change the colour, set
-   --sobre, and move --sobre-tinta until the two match again. */
-.envelope-overlay { --sobre: #fde6ab; --sobre-tinta: #e3d2a8; }
+   --sobre-tinta is not the wanted colour itself: the photo is darker than it, so the tint
+   and the brightness are set until the envelope's face measures, on screenshots, what a
+   section of the wanted colour (--sobre) measures (white: about #f3f2ef). To change the
+   colour, set --sobre and move --sobre-tinta and the brightness until the two match again. */
+.envelope-overlay { --sobre: #ffffff; --sobre-tinta: #d3d3d3; }
 .envelope-front,
 .envelope-flap-top,
 .envelope-back {
   background-color: var(--sobre-tinta);
   background-blend-mode: luminosity;
-  filter: brightness(1.37);
+  filter: brightness(1.51);
 }
 
 .envelope-front,
