@@ -1306,7 +1306,7 @@
       pile = new Float32Array(rcols);
       capPx = Math.min(80, RH * 0.1);
       AT_ONCE = Math.max(4, Math.round(3.5 * RH / Math.max(300, window.innerHeight)));
-      GAP_S = (RH / 27) / AT_ONCE;   // fall time (about 27 px/s) shared out between them
+      GAP_S = (RH / 34) / AT_ONCE;   // fall time (about 34 px/s) shared out between them
       falling = [];
       landed = [];
       nextIn = 0;
@@ -1318,12 +1318,12 @@
     };
 
     const spawn = function () {
-      const size = 13 + Math.random() * 9;
+      const size = 17 + Math.random() * 10;
       falling.push({
         bx: RW * (0.06 + Math.random() * 0.88),   // the line it sways around
         x: 0, y: -size,
         s: size,
-        vy: 20 + Math.random() * 14,              // slow
+        vy: 26 + Math.random() * 16,              // slow, but not too slow
         amp: 10 + Math.random() * 18,             // how far it sways
         w: 0.7 + Math.random() * 0.6,             // how fast it sways
         ph: Math.random() * Math.PI * 2,
