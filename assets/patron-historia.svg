@@ -31,11 +31,19 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.005" numOctaves="2" seed="21" stitchTiles="stitch"/>
       <feColorMatrix values="0 0 0 0 0.34  0 0 0 0 0.50  0 0 0 0 0.72  -1.4 0 0 0 0.70"/>
     </filter>
-    <!-- a faint brown showing through here and there, like the rock under clear water -->
-    <filter id="rock" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.005" numOctaves="3" seed="31" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 0.60  0 0 0 0 0.41  0 0 0 0 0.25  2.0 0 0 0 -0.88"/>
+    <!-- the brown of the rock under clear water shows only along the strata, in patches:
+         the brown bands below are masked by a stitched noise (white where they show),
+         repeated as a 400 x 200 pattern so it carries on across the tile edges -->
+    <filter id="rockMask" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.01" numOctaves="3" seed="31" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 0 0 0 -0.95"/>
     </filter>
+    <pattern id="rockNoise" patternUnits="userSpaceOnUse" width="400" height="200">
+      <rect width="400" height="200" filter="url(#rockMask)"/>
+    </pattern>
+    <mask id="patchy" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-600" y="-600" width="1800" height="1600">
+      <rect x="-600" y="-600" width="1800" height="1600" fill="url(#rockNoise)"/>
+    </mask>
     <!-- sand grain -->
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch"/>
@@ -50,7 +58,6 @@
 
   <rect width="400" height="200" fill="#9fc6ec"/>
   <rect width="400" height="200" filter="url(#shade)"/>
-  <rect width="400" height="200" filter="url(#rock)"/>
   <rect width="400" height="200" filter="url(#glow)"/>
 
   <!-- strata every 10 px, from 300 px above the tile to 290 px below its top, enough
@@ -59,14 +66,22 @@
     <g fill="none" stroke-linecap="round" transform="translate(0 -300)">
       <!-- broad blurred shadow bands that follow the strata, like the rounded folds
            of the rock (one wide and one narrow every 100 px) -->
-      <!-- a few soft brown bands along the strata, the rock seen through the water -->
-      <g stroke="#9a6a44" filter="url(#soft)">
-        <use xlink:href="#a" href="#a" y="60"  stroke-width="22" opacity="0.22"/>
-        <use xlink:href="#b" href="#b" y="160" stroke-width="12" opacity="0.14"/>
-        <use xlink:href="#a" href="#a" y="260" stroke-width="22" opacity="0.22"/>
-        <use xlink:href="#b" href="#b" y="360" stroke-width="12" opacity="0.14"/>
-        <use xlink:href="#a" href="#a" y="460" stroke-width="22" opacity="0.22"/>
-        <use xlink:href="#b" href="#b" y="560" stroke-width="12" opacity="0.14"/>
+      <!-- soft brown bands along the strata, the rock seen through the water, showing
+           only in patches (mask) so they come and go along each band -->
+      <g mask="url(#patchy)">
+        <g stroke="#9a6a44" filter="url(#soft)">
+          <use xlink:href="#a" href="#a" y="60"  stroke-width="24" opacity="0.4"/>
+          <use xlink:href="#b" href="#b" y="110" stroke-width="10" opacity="0.25"/>
+          <use xlink:href="#a" href="#a" y="160" stroke-width="16" opacity="0.3"/>
+          <use xlink:href="#b" href="#b" y="210" stroke-width="10" opacity="0.25"/>
+          <use xlink:href="#a" href="#a" y="260" stroke-width="24" opacity="0.4"/>
+          <use xlink:href="#b" href="#b" y="310" stroke-width="10" opacity="0.25"/>
+          <use xlink:href="#a" href="#a" y="360" stroke-width="16" opacity="0.3"/>
+          <use xlink:href="#b" href="#b" y="410" stroke-width="10" opacity="0.25"/>
+          <use xlink:href="#a" href="#a" y="460" stroke-width="24" opacity="0.4"/>
+          <use xlink:href="#b" href="#b" y="510" stroke-width="10" opacity="0.25"/>
+          <use xlink:href="#a" href="#a" y="560" stroke-width="16" opacity="0.3"/>
+        </g>
       </g>
       <g stroke="#4f7fb3" filter="url(#soft)">
         <use xlink:href="#a" href="#a" y="35"  stroke-width="26" opacity="0.16"/>
