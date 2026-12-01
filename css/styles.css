@@ -1396,22 +1396,16 @@ button {
   padding: 68px 0 64px;
 }
 
-/* The countdown keeps its colour (the green chosen in the editor's «Secciones» tab)
-   with the strata of "Nuestra historia" over it, mirrored (from the top right) and
-   in translucent sage greens and whites (assets/patron-cuenta.svg). It takes the place of the paper
-   texture every section gets (.section above, with !important), hence the
-   !important and the #main-content. */
+/* The countdown has its own colour here, which wins over the one chosen in the editor's
+   «Secciones» tab (hence the #main-content and the !important). */
 #main-content #countdown {
-  /* its own green, a little lighter and softer than the editor's «Verde»; the strata
-     in patron-cuenta.svg are drawn in greens that go with it */
-  background-color: #c3e3a8;
+  /* eggshell white (decided 2026-12-01), with the paper texture of the other sections; the
+     green strata of assets/patron-cuenta.svg were drawn for the old green and are left out */
+  background-color: #f4eee0;
   color: var(--ink);
-  /* the same light veil as «Nuestra historia», over the strata */
-  background-image:
-    linear-gradient(rgba(255, 251, 240, 0.4), rgba(255, 251, 240, 0.4)),
-    url('../assets/patron-cuenta.svg') !important;
-  background-repeat: no-repeat, repeat !important;
-  background-size: auto, 400px 200px !important;
+  background-image: url('../assets/papel.webp?v=20261124b') !important;
+  background-repeat: repeat !important;
+  background-size: 320px 320px !important;
 }
 /* on this light green the texts are dark, like on the paper sections (instead of the
    cream the editor gives green bands); "Añadir al calendario" stays terracotta */
