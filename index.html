@@ -28,8 +28,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <!-- Main Stylesheet. ?v= busts browser caches after each deploy: bump it whenever css/js change -->
-  <link rel="stylesheet" href="css/styles.css?v=202612011315-8f758db">
-  <link rel="stylesheet" href="css/editor.css?v=202612011315-8f758db">
+  <link rel="stylesheet" href="css/styles.css?v=202612011430-acuarela">
+  <link rel="stylesheet" href="css/editor.css?v=202612011430-acuarela">
 
   <!-- The envelope is the first thing on screen, so fetch its two images early -->
   <link rel="preload" as="image" href="assets/sobre.jpg?v=20261110v">
@@ -276,7 +276,7 @@
         <div class="locations-grid">
           <article class="location">
             <!-- Drawing of the church: drop the file in assets/ with this name and it appears -->
-            <img class="location-art" src="assets/dibujo-iglesia.png?v=20261105b" alt="" onerror="this.remove()">
+            <img class="location-art location-art-acuarela" src="assets/acuarela-iglesia.webp" alt="" onerror="this.remove()">
             <p class="hand-label" data-i18n="loc.ceremony">Ceremonia · 12:30</p>
             <h3 class="location-name">Parroquia de <span class="nowrap">San José</span></h3>
             <p class="location-address">C. Alcalá, 43<br>Madrid</p>
@@ -284,7 +284,7 @@
           </article>
 
           <article class="location">
-            <img class="location-art location-art-cover" src="assets/dibujo-convite.png?v=20261105b" alt="" onerror="this.remove()">
+            <img class="location-art location-art-acuarela" src="assets/acuarela-finca.webp" alt="" onerror="this.remove()">
             <p class="hand-label" data-i18n="loc.reception">Convite · 14:30</p>
             <h3 class="location-name">Complejo <span class="nowrap">La Cigüeña</span></h3>
             <p class="location-address">Ctra. Puente de Arganda a Chinchón, km&nbsp;2<br>Arganda del Rey</p>
@@ -301,12 +301,13 @@
 
         <!-- The day as a little route: stops alternate sides, a dashed path with
              an arrow runs from each drawing to the next. Drawings are
-             assets/ruta-<stop>.png in the style of the venue sketches; a stop
+             the watercolours assets/acuarela-*.webp (the pencil ones, ruta-<stop>.png,
+             are still in assets/ and on the bus map); a stop
              whose file is missing shows an empty frame (data-slot names it). -->
         <ol class="ruta">
           <li class="ruta-stop">
-            <div class="ruta-art" data-slot="ruta-ceremonia.png">
-              <img src="assets/ruta-ceremonia.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
+            <div class="ruta-art ruta-art-acuarela" data-slot="acuarela-iglesia.webp">
+              <img src="assets/acuarela-iglesia.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
             </div>
             <div class="ruta-text">
               <span class="ruta-time">12:30</span>
@@ -315,8 +316,8 @@
             </div>
           </li>
           <li class="ruta-stop">
-            <div class="ruta-art" data-slot="ruta-convite.png">
-              <img src="assets/ruta-convite.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
+            <div class="ruta-art ruta-art-acuarela" data-slot="acuarela-salon.webp">
+              <img src="assets/acuarela-salon.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
             </div>
             <div class="ruta-text">
               <span class="ruta-time">14:30</span>
@@ -325,8 +326,8 @@
             </div>
           </li>
           <li class="ruta-stop">
-            <div class="ruta-art" data-slot="ruta-fiesta.png">
-              <img src="assets/ruta-fiesta.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
+            <div class="ruta-art ruta-art-acuarela" data-slot="acuarela-baile.webp">
+              <img src="assets/acuarela-baile.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
             </div>
             <div class="ruta-text">
               <span class="ruta-time">19:00</span>
@@ -335,8 +336,8 @@
             </div>
           </li>
           <li class="ruta-stop">
-            <div class="ruta-art" data-slot="ruta-buses.png">
-              <img src="assets/ruta-buses.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
+            <div class="ruta-art ruta-art-acuarela" data-slot="acuarela-bus.webp">
+              <img src="assets/acuarela-bus.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
             </div>
             <div class="ruta-text">
               <span class="ruta-time">23:00</span>
@@ -587,13 +588,13 @@
 
   </main>
 
-  <script src="js/i18n.js?v=202612011315-8f758db"></script>
-  <script src="js/rsvp-config.js?v=202612011315-8f758db"></script>
-  <script src="js/script.js?v=202612011315-8f758db"></script>
-  <script src="js/playlist-config.js?v=202612011315-8f758db"></script>
-  <script src="js/playlist.js?v=202612011315-8f758db"></script>
-  <script src="js/mapa.js?v=202612011315-8f758db"></script>
-  <script src="js/flores-layout.js?v=202612011315-8f758db"></script>
-  <script src="js/flores.js?v=202612011315-8f758db"></script>
+  <script src="js/i18n.js?v=202612011430-acuarela"></script>
+  <script src="js/rsvp-config.js?v=202612011430-acuarela"></script>
+  <script src="js/script.js?v=202612011430-acuarela"></script>
+  <script src="js/playlist-config.js?v=202612011430-acuarela"></script>
+  <script src="js/playlist.js?v=202612011430-acuarela"></script>
+  <script src="js/mapa.js?v=202612011430-acuarela"></script>
+  <script src="js/flores-layout.js?v=202612011430-acuarela"></script>
+  <script src="js/flores.js?v=202612011430-acuarela"></script>
 </body>
 </html>

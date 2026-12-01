@@ -1495,7 +1495,7 @@ button {
    the outline of the building (wings, pediment and cross) with a small margin.
    Each x is the middle of the box plus a share of --h, so the cut follows the
    drawing at any width. */
-.location-art:not(.location-art-cover) {
+.location-art:not(.location-art-cover):not(.location-art-acuarela) {
   --h: clamp(150px, 40vw, 230px);
   background: rgba(255, 255, 255, 0.3);
   clip-path: polygon(
@@ -1526,6 +1526,12 @@ button {
   padding: 5px;
   background: rgba(255, 255, 255, 0.22);
   border-radius: 42%;
+}
+
+/* Watercolours (assets/acuarela-*.webp): they bring their own torn, painted edge,
+   so they are drawn whole, a little taller, with no sheet, rim or cut behind them */
+.location-art-acuarela {
+  height: clamp(170px, 46vw, 260px);
 }
 
 .location-name {
@@ -1603,6 +1609,12 @@ button {
 }
 .ruta-art[data-slot="ruta-ceremonia.png"] img { background: radial-gradient(ellipse 32% 50% at 50% 50%, var(--glow)); }
 .ruta-art[data-slot="ruta-fiesta.png"] img { background: radial-gradient(ellipse 50% 44% at 50% 50%, var(--glow)); }
+
+/* the watercolours need no glow, and a little more room than the pencil drawings */
+.ruta-art-acuarela img {
+  max-width: 260px;
+  background: none;
+}
 
 /* empty drawing slot: dashed frame named after the file it waits for */
 .ruta-art.is-empty {
