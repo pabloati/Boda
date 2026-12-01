@@ -282,7 +282,7 @@ button {
 @media (min-width: 769px) {
   #main-content #extra-1 { padding-top: 26px; }   /* a little less room on top than the editor's spacing gives */
   #extra-1 .container.narrow { max-width: 1040px; }
-  #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 28px); }
+  #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 31px); }
   #extra-1 .frase-cita { font-size: calc(1.2rem + 13px); }
   #extra-1 .section-lead br:first-of-type { display: none; }
 }
@@ -401,7 +401,7 @@ button {
   #main-content #extra-1 .section-lead,
   #main-content #extra-1 .section-lead * {
     color: #3a1c0f;   /* dark chocolate: the thin script letters read best dark on the light sand */
-    text-shadow: 0 0 2px rgba(255, 244, 228, 0.9), 0 0 6px rgba(255, 240, 220, 0.8), 0 0 14px rgba(255, 236, 210, 0.6), 0 0 28px rgba(255, 232, 205, 0.45);   /* a cream halo that lifts them off the grain */
+    text-shadow: 0 0 2px rgba(255, 244, 228, 0.8), 0 0 6px rgba(255, 240, 220, 0.68), 0 0 14px rgba(255, 236, 210, 0.48), 0 0 26px rgba(255, 232, 205, 0.32);   /* a cream halo that lifts them off the grain */
   }
 }
 
