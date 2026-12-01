@@ -944,85 +944,128 @@
       sandCtx.fill();
     };
 
-    // --- the couple: two plain dark silhouettes (the colour of the section's letters) that
-    // walk in from the sides, he from the left and she from the right, meet in the middle
-    // and kiss, then stay so. As tall as from the bottom of the section to the top of the
-    // calendar link. Measured in setup(); `walkT` counts from the first frame on screen.
+    // --- the couple: two plain dark-brown silhouettes, drawn round and soft (cartoon-like,
+    // with shoes) that walk in from the sides, he from the left and she from the right,
+    // meet in the middle and kiss, then stay so. As tall as from the bottom of the section
+    // to the top of the calendar link. Measured in setup(); `walkT` counts from the first
+    // frame on screen.
     const calBtn = document.getElementById('btn-add-calendar');
-    const inkEl = sandHost.querySelector('.h-script') || sandHost;
-    let figH = 60, ink = '#2a2a24', walkT = -1;
-    const WALK_S = 4.6;     // seconds to reach the middle
-    const LEAN_S = 0.7;     // seconds to lean into the kiss
+    const ink = '#3b2416';  // dark brown
+    let figH = 60, walkT = -1;
+    const WALK_S = 7.6;     // seconds to reach the middle
+    const LEAN_S = 0.8;     // seconds to lean into the kiss
 
     const measureCouple = function () {
       const hostTop = sandHost.getBoundingClientRect().top;
       figH = calBtn ? H - (calBtn.getBoundingClientRect().top - hostTop) : H * 0.2;
       figH = Math.max(40, Math.min(figH, H * 0.6));
-      ink = getComputedStyle(inkEl).color || ink;
     };
 
-    // one figure, feet at (x, H): dir 1 faces right, -1 left; phase drives the walk,
-    // amp is how far the limbs swing (0 standing), lean tilts it forward from the feet,
-    // hug lifts the front arm towards the other one
+    // a limb in two pieces (thigh and shin, or upper arm and forearm) as one thick stroke
+    // with round ends and a round bend: start point, then each piece's angle from straight
+    // down (positive = towards where the figure faces)
+    const limb = function (c, dir, x0, y0, a1, l1, a2, l2, w) {
+      const x1 = x0 + dir * Math.sin(a1) * l1, y1 = y0 + Math.cos(a1) * l1;
+      const x2 = x1 + dir * Math.sin(a2) * l2, y2 = y1 + Math.cos(a2) * l2;
+      c.lineWidth = w;
+      c.beginPath();
+      c.moveTo(x0, y0);
+      c.quadraticCurveTo(x1, y1, x2, y2);   // a soft knee or elbow rather than a corner
+      c.stroke();
+      return { x: x2, y: y2, a: a2 };
+    };
+
+    // one figure, feet at (x, H): dir 1 faces right, -1 left; phase drives the walk
+    // (one stride per 2π), amp how far the legs and arms swing (0 standing), lean tilts
+    // it forward from the feet, hug brings the front arm round the other one
     const drawFigure = function (x, dir, phase, amp, lean, hug, woman) {
       const h = woman ? figH * 0.93 : figH;
       const c = sandCtx;
+      const walk = amp > 0 ? amp / 0.5 : 0;   // 0..1, how much of a walk
       c.save();
       c.translate(x, H);
-      c.rotate(lean * dir);
-      c.translate(0, -Math.abs(Math.sin(phase)) * h * 0.012 * (amp > 0 ? 1 : 0));
+      // a little forward when walking, more in the kiss; up and down twice a stride
+      c.rotate((lean + 0.035 * walk) * dir);
+      c.translate(0, -h * 0.014 * walk * (0.5 + 0.5 * Math.cos(phase * 2)));
       c.fillStyle = ink;
       c.strokeStyle = ink;
       c.lineCap = 'round';
       c.lineJoin = 'round';
-      const hipY = woman ? h * 0.44 : h * 0.47;
-      const shY = woman ? h * 0.76 : h * 0.8;
-      // legs
-      c.lineWidth = h * (woman ? 0.05 : 0.07);
-      [1, -1].forEach(function (s) {
-        const a = s * amp * Math.sin(phase);
+
+      const hipY = woman ? h * 0.46 : h * 0.48;
+      const shY = woman ? h * 0.77 : h * 0.8;
+      const legW = h * (woman ? 0.055 : 0.075);
+      const half = hipY * 0.52;   // thigh and shin
+      // legs: the thigh swings; the knee bends as the leg comes forward; each foot ends in a shoe
+      [0, Math.PI].forEach(function (off) {
+        const p = phase + off;
+        const thigh = amp * Math.sin(p);
+        const knee = walk * 0.55 * Math.max(0, Math.cos(p));
+        const foot = limb(c, dir, 0, -hipY, thigh, half, thigh - knee, half, legW);
         c.beginPath();
-        c.moveTo(0, -hipY);
-        c.lineTo(Math.sin(a) * hipY, -hipY + Math.cos(a) * hipY);
-        c.stroke();
+        c.ellipse(foot.x + dir * h * 0.03, Math.min(foot.y, 0) - h * 0.018, h * 0.05, h * 0.026, dir * (foot.a * 0.4), 0, Math.PI * 2);
+        c.fill();
       });
-      // body: a jacket for him, a dress for her
+
+      // body: a rounded jacket for him, a dress for her that flares and sways a little
       c.beginPath();
       if (woman) {
-        c.moveTo(-h * 0.08, -shY);
-        c.lineTo(h * 0.08, -shY);
-        c.lineTo(h * 0.17, -h * 0.3);
-        c.lineTo(-h * 0.17, -h * 0.3);
+        const sway = h * 0.02 * walk * Math.sin(phase);
+        c.moveTo(-h * 0.04, -shY - h * 0.012);
+        c.quadraticCurveTo(-h * 0.105, -shY - h * 0.005, -h * 0.098, -shY + h * 0.07);
+        c.quadraticCurveTo(-h * 0.065, -h * 0.58, -h * 0.07, -h * 0.53);
+        c.quadraticCurveTo(-h * 0.15 + sway, -h * 0.42, -h * 0.19 + sway, -h * 0.3);
+        c.quadraticCurveTo(sway, -h * 0.255, h * 0.19 + sway, -h * 0.3);
+        c.quadraticCurveTo(h * 0.15 + sway, -h * 0.42, h * 0.07, -h * 0.53);
+        c.quadraticCurveTo(h * 0.065, -h * 0.58, h * 0.098, -shY + h * 0.07);
+        c.quadraticCurveTo(h * 0.105, -shY - h * 0.005, h * 0.04, -shY - h * 0.012);
       } else {
-        c.moveTo(-h * 0.11, -shY);
-        c.lineTo(h * 0.11, -shY);
-        c.lineTo(h * 0.085, -hipY);
-        c.lineTo(-h * 0.085, -hipY);
+        c.moveTo(-h * 0.05, -shY - h * 0.015);
+        c.quadraticCurveTo(-h * 0.135, -shY - h * 0.01, -h * 0.128, -shY + h * 0.065);
+        c.quadraticCurveTo(-h * 0.115, -hipY + h * 0.07, -h * 0.095, -hipY + h * 0.005);
+        c.quadraticCurveTo(0, -hipY - h * 0.03, h * 0.095, -hipY + h * 0.005);
+        c.quadraticCurveTo(h * 0.115, -hipY + h * 0.07, h * 0.128, -shY + h * 0.065);
+        c.quadraticCurveTo(h * 0.135, -shY - h * 0.01, h * 0.05, -shY - h * 0.015);
       }
       c.closePath();
-      c.lineWidth = h * 0.03;
       c.fill();
-      c.stroke();
-      // arms: swinging against the legs; in the kiss the front one reaches out
-      c.lineWidth = h * (woman ? 0.04 : 0.05);
-      const armLen = h * 0.33;
-      [1, -1].forEach(function (s) {
-        let a = -s * amp * 0.8 * Math.sin(phase);
-        if (s === 1) a = a * (1 - hug) + 1.05 * hug;   // front arm up and forward
-        c.beginPath();
-        c.moveTo(0, -shY + h * 0.02);
-        c.lineTo(dir * Math.sin(a) * armLen, -shY + h * 0.02 + Math.cos(a) * armLen);
-        c.stroke();
+
+      // arms: swinging against the legs with a soft elbow; in the kiss the front one goes
+      // forward round the other's waist
+      const armW = h * (woman ? 0.042 : 0.055);
+      const up = h * 0.15, fore = h * 0.15;
+      [0, Math.PI].forEach(function (off, i) {
+        const p = phase + off;
+        let a1 = -amp * 0.75 * Math.sin(p);
+        let a2 = a1 + 0.25 + walk * 0.25 * Math.max(0, -Math.sin(p));
+        if (i === 0) { a1 = a1 * (1 - hug) + 0.95 * hug; a2 = a2 * (1 - hug) + 1.7 * hug; }
+        limb(c, dir, dir * h * 0.01, -shY + h * 0.035, a1, up, a2, fore, armW);
       });
-      // head (and her hair, falling behind)
-      const headY = woman ? -h * 0.865 : -h * 0.895;
-      const r = h * (woman ? 0.07 : 0.075);
+
+      // neck and head (with a little hair for him, long hair falling behind for her)
+      const headY = woman ? -h * 0.875 : -h * 0.9;
+      const r = h * (woman ? 0.072 : 0.078);
+      c.lineWidth = h * 0.05;
       c.beginPath();
-      c.arc(0, headY, r, 0, Math.PI * 2);
+      c.moveTo(0, -shY);
+      c.lineTo(dir * h * 0.008, headY + r * 0.5);
+      c.stroke();
+      c.beginPath();
+      c.ellipse(dir * h * 0.006, headY, r * 0.95, r, 0, 0, Math.PI * 2);
       c.fill();
       if (woman) {
         c.beginPath();
-        c.ellipse(-dir * h * 0.035, headY + h * 0.07, h * 0.055, h * 0.12, 0, 0, Math.PI * 2);
+        c.ellipse(-dir * h * 0.02, headY - r * 0.15, r * 1.12, r * 1.08, 0, 0, Math.PI * 2);   // the top of the hair, a little fuller than the head
+        c.fill();
+        c.beginPath();
+        c.moveTo(-dir * h * 0.02, headY - r * 0.4);
+        c.quadraticCurveTo(-dir * h * 0.12, headY + h * 0.02, -dir * h * 0.09 - dir * h * 0.015 * walk * Math.sin(phase), headY + h * 0.17);
+        c.quadraticCurveTo(-dir * h * 0.04, headY + h * 0.12, -dir * h * 0.01, headY + r * 0.6);
+        c.closePath();
+        c.fill();
+      } else {
+        c.beginPath();
+        c.ellipse(-dir * h * 0.008, headY - r * 0.35, r * 1.02, r * 0.72, -dir * 0.15, Math.PI, Math.PI * 2);
         c.fill();
       }
       c.restore();
@@ -1031,18 +1074,21 @@
     const drawCouple = function (dt) {
       if (walkT < 0) return;
       walkT += dt;
-      const meetGap = figH * 0.16;                       // each one's distance from the middle when they meet
+      const meetGap = figH * 0.155;                      // each one's distance from the middle when they meet
       const k = Math.min(1, walkT / WALK_S);
-      const ease = k < 1 ? 1 - Math.pow(1 - k, 1.6) : 1;  // slowing down a little at the end
+      // an even pace, slowing down only in the last steps
+      const ease = k >= 1 ? 1 : (k < 0.85 ? k / 0.85 * 0.92 : 0.92 + 0.08 * (1 - Math.pow(1 - (k - 0.85) / 0.15, 2)));
       const startOff = W / 2 + figH * 0.4;                // they start just off the edges
       const off = startOff + (meetGap - startOff) * ease;
       const walking = k < 1;
-      const phase = (startOff - off) / (figH * 0.16);     // steps follow the distance walked
-      const amp = walking ? 0.42 * Math.min(1, (1 - k) * 6) : 0;
+      // a calm pace of about one stride a second, whatever the width they have to cross
+      // (on a wide screen the steps glide a little more, but the legs never rush)
+      const phase = Math.min(walkT, WALK_S) * Math.PI * 2 * 1.05;
+      const amp = walking ? 0.5 * Math.min(1, (1 - k) / 0.1) : 0;
       const kiss = walking ? 0 : Math.min(1, (walkT - WALK_S) / LEAN_S);
       const lean = kiss * 0.11;
       drawFigure(W / 2 - off, 1, phase, amp, lean, kiss, false);
-      drawFigure(W / 2 + off, -1, phase + 1.3, amp, lean, kiss, true);
+      drawFigure(W / 2 + off, -1, phase + 1.9, amp, lean, kiss, true);
     };
 
     let lastDt = 0;
