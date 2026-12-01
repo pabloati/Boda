@@ -818,29 +818,40 @@
     paseoWatcher.observe(paseo);
   }
 
-  // --- 10f. DÓNDE Y CUÁNDO: the groom walks to the church door and goes in ---
+  // --- 10f. DÓNDE Y CUÁNDO: the groom, then the bride, walk to the church door and go in ---
   // A copy of the countdown's groom figure goes into #entra (css/styles.css «Entrada»). The
   // first time the foot of the church is seen he walks in from the left, turns and steps inside.
   const entra = document.getElementById('entra');
-  const entraSrc = document.querySelector('#paseo .paseo-novio svg');
   const entraArt = entra && entra.parentNode ? entra.parentNode.querySelector('.location-art-acuarela') : null;
-  if (entra && entraSrc && entraArt && !lessMotion && 'IntersectionObserver' in window) {
-    const entraFig = document.createElement('div');
-    entraFig.className = 'entra-fig';
-    entraFig.appendChild(entraSrc.cloneNode(true));
-    entra.appendChild(entraFig);
+  if (entra && entraArt && !lessMotion && 'IntersectionObserver' in window) {
+    // [the box, the figure to copy, the side it comes from, seconds it waits]
+    const entraQuien = [
+      [entra, document.querySelector('#paseo .paseo-novio svg'), -1, 0],
+      [document.getElementById('entra-novia'), document.querySelector('#paseo .paseo-novia svg'), 1, 1]
+    ].filter(function (q) { return q[0] && q[1]; });
+    entraQuien.forEach(function (q) {
+      const fig = document.createElement('div');
+      fig.className = 'entra-fig';
+      fig.appendChild(q[1].cloneNode(true));
+      q[0].appendChild(fig);
+    });
     const entraWatcher = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         entraWatcher.disconnect();
-        // from the left edge of the screen, or from 340 px away on wide screens; one step
-        // cycle covers about 0.9 of his height, so the feet do not slide
-        const box = entra.getBoundingClientRect();
-        const way = Math.min(box.left + box.width + 4, 340);
-        const n = Math.max(3, Math.round(way / (box.height * 0.9)));
-        entra.style.setProperty('--from', (-way) + 'px');
-        entra.style.setProperty('--n', String(n));
-        entra.classList.add('is-on');
+        entraQuien.forEach(function (q) {
+          window.setTimeout(function () {
+            // from the edge of the screen on that side, or from 340 px away on wide screens;
+            // one step cycle covers about 0.9 of the figure's height, so the feet do not slide
+            const box = q[0].getBoundingClientRect();
+            const room = q[2] < 0 ? box.right : document.documentElement.clientWidth - box.left;
+            const way = Math.min(room + 4, 340);
+            const n = Math.max(3, Math.round(way / (box.height * 0.9)));
+            q[0].style.setProperty('--from', (q[2] * way) + 'px');
+            q[0].style.setProperty('--n', String(n));
+            q[0].classList.add('is-on');
+          }, q[3] * 1000);
+        });
       });
     }, { threshold: 1 });
     entraWatcher.observe(entra);

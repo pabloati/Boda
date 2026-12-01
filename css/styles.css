@@ -1985,6 +1985,18 @@ button {
   65% { opacity: 1; }
   100% { transform: translateY(-16%) scale(0.78); opacity: 0; }
 }
+/* the bride comes from the right a second later (the script starts her): the same drawing
+   faces +x, so hers is mirrored all the way */
+.entra-novia svg { transform: scaleX(-1); }
+.entra-novia.is-on svg { animation: en-giro-novia 0.3s ease-in-out var(--t), en-entrar-novia 1s ease-in calc(var(--t) + 0.4s) forwards; }
+.entra.is-on .falda { animation: pz-falda var(--ciclo) ease-in-out var(--n); }
+.entra.is-on .velo { animation: pz-velo calc(var(--ciclo) / 2) ease-in-out calc(var(--n) * 2); }
+@keyframes en-giro-novia { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-0.1); } }
+@keyframes en-entrar-novia {
+  0% { transform: translateY(0) scale(-1, 1); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translateY(-16%) scale(-0.78, 0.78); opacity: 0; }
+}
 @keyframes en-ocultar { to { opacity: 0; } }
 @keyframes en-mostrar { to { opacity: 1; } }
 @keyframes en-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
