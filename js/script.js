@@ -1144,13 +1144,17 @@
       const dance = walking ? Math.min(1, (1 - k) / 0.08, walkT / 0.4) : 0;
       const kiss = walking ? 0 : Math.min(1, (walkT - WALK_S) / LEAN_S);
       const lean = kiss * 0.13;
-      // a turn: over two beats from `from`, the figure's width goes 1 → -1 → 1
+      // a turn: over three beats from `from`, a full turn round on the spot: the figure's
+      // width goes 1 → 0 → -1 (seen from the back) → 0 → 1, eased so it speeds up and
+      // slows down like a real twirl; the skirt and the veil fly out while it lasts
+      const TURN_BEATS = 3;
       const turn = function (from) {
-        const u = (bt - from) / 2;
-        if (!walking || u <= 0 || u >= 1) return { spin: 1, flare: 0 };
-        return { spin: Math.cos(u * Math.PI * 2), flare: 0.08 * Math.sin(u * Math.PI) };
+        const u = (bt - from) / TURN_BEATS;
+        if (!walking || u <= 0 || u >= 1) return { spin: 1, flare: 0, on: 0 };
+        const e = u * u * (3 - 2 * u);
+        return { spin: Math.cos(e * Math.PI * 2), flare: 0.15 * Math.sin(u * Math.PI), on: Math.sin(u * Math.PI) };
       };
-      const hisTurn = turn(nb * 0.45), herTurn = turn(nb * 0.3);
+      const herTurn = turn(nb * 0.22), hisTurn = turn(nb * 0.5);
       drawFigure(W / 2 - off, 1, phase, amp, lean, kiss, false, { dance: dance, beat: bt, spin: hisTurn.spin, flare: 0 });
       drawFigure(W / 2 + off, -1, phase + 1.9, amp, lean, kiss, true, { dance: dance, beat: bt + 0.5, spin: herTurn.spin, flare: herTurn.flare });
     };
