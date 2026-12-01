@@ -1481,15 +1481,15 @@ button {
   margin-top: 8px;
 }
 
-/* «Paseo»: two little figures walk along the bottom of the countdown, the groom from the left
-   and the bride from the right, and kiss in the middle (index.html #paseo, js/script.js 10e).
+/* «Paseo»: two little figures, Pablo and Meri, walk along the bottom of the countdown, the groom
+   from the left and the bride from the right, and kiss in the middle (index.html #paseo, js/script.js 10e).
    The rules without .is-waiting / .is-on are the final pose (the kiss), so guests without
    JavaScript or with reduced motion see them already together. While waiting they stand off
    screen; .is-on plays the walk: --n steps cycles of --ciclo (set by the script from the width,
    so the feet do not slide), then the legs settle and they lean in.
    The bottom padding makes room for them (it beats the editor's spacing for this section). */
 #main-content #countdown {
-  --paseo-h: clamp(44px, 11vw, 59px);
+  --paseo-h: clamp(57px, 14.3vw, 77px);   /* 1.3 times the first size */
   padding-bottom: calc(var(--paseo-h) + 40px);
 }
 .paseo {
@@ -1500,7 +1500,7 @@ button {
   left: 0;
   right: 0;
   bottom: 13px;
-  height: calc(var(--paseo-h, 100px) + 6px);
+  height: calc(var(--paseo-h, 100px) + 8px);
   overflow: hidden;
   pointer-events: none;
 }
