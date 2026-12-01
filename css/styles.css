@@ -1478,8 +1478,9 @@ button {
 /* The countdown has its own colour here, which wins over the one chosen in the editor's
    «Secciones» tab (hence the #main-content and the !important). */
 #main-content #countdown {
-  /* a flat yellow, no paper texture and no strata (trying it out, 2026-12-01; before: #fef9c2) */
-  background-color: #fae76f;
+  /* a flat light yellow, no paper texture and no strata (trying it out, 2026-12-01; tried
+     before: #fef9c2, #fae76f) */
+  background-color: #fdf4ba;
   color: var(--ink);
   background-image: none !important;
 }
