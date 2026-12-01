@@ -820,7 +820,7 @@
 
   // --- 10f. DÓNDE Y CUÁNDO: the groom, then the bride, walk to the church door and go in ---
   // A copy of the countdown's groom figure goes into #entra (css/styles.css «Entrada»). The
-  // first time the foot of the church is seen he walks in from the left, turns and steps inside.
+  // When the foot of the church comes into view he walks in from the left, turns and steps inside.
   const entra = document.getElementById('entra');
   const entraArt = entra && entra.parentNode ? entra.parentNode.querySelector('.location-art-acuarela') : null;
   if (entra && entraArt && !lessMotion && 'IntersectionObserver' in window) {
@@ -835,26 +835,41 @@
       fig.appendChild(q[1].cloneNode(true));
       q[0].appendChild(fig);
     });
-    const entraWatcher = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        entraWatcher.disconnect();
-        entraQuien.forEach(function (q) {
-          window.setTimeout(function () {
-            // from the edge of the screen on that side, or from 340 px away on wide screens;
-            // one step cycle covers about 0.9 of the figure's height, so the feet do not slide
-            const box = q[0].getBoundingClientRect();
-            const room = q[2] < 0 ? box.right : document.documentElement.clientWidth - box.left;
-            const way = Math.min(room + 4, 340);
-            const n = Math.max(3, Math.round(way / (box.height * 0.9)));
-            q[0].style.setProperty('--from', (q[2] * way) + 'px');
-            q[0].style.setProperty('--n', String(n));
-            q[0].classList.add('is-on');
-          }, q[3] * 1000);
-        });
+    // It plays every time the foot of the church comes back into view, not only the first
+    // time: played once, a guest (or the site editor, which reloads the page where it was)
+    // could have it run while the church was not really being looked at and never see it.
+    // The watcher starts once the page has loaded, so a layout still settling does not set it off.
+    let entraBusy = false;
+    const entraPlay = function () {
+      if (entraBusy) return;
+      entraBusy = true;
+      let longest = 0;
+      entraQuien.forEach(function (q) {
+        q[0].classList.remove('is-on');
+        window.setTimeout(function () {
+          // from the edge of the screen on that side, or from 340 px away on wide screens;
+          // one step cycle covers about 0.9 of the figure's height, so the feet do not slide
+          const box = q[0].getBoundingClientRect();
+          const room = q[2] < 0 ? box.right : document.documentElement.clientWidth - box.left;
+          const way = Math.min(room + 4, 340);
+          const n = Math.max(3, Math.round(way / (box.height * 0.9)));
+          q[0].style.setProperty('--from', (q[2] * way) + 'px');
+          q[0].style.setProperty('--n', String(n));
+          void q[0].offsetWidth;   // so the animations start again from the beginning
+          q[0].classList.add('is-on');
+        }, q[3] * 1000 + 50);
+        longest = Math.max(longest, q[3] + 5.5 * 0.62 + 2);
       });
-    }, { threshold: 1 });
-    entraWatcher.observe(entra);
+      // free again when both are inside (the walk is at most 9 cycles of 0.62 s, then 1.4 s)
+      window.setTimeout(function () { entraBusy = false; }, (longest + 4) * 1000);
+    };
+    const entraWatch = function () {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) entraPlay(); });
+      }, { threshold: 0.6 }).observe(entra);
+    };
+    if (document.readyState === 'complete') entraWatch();
+    else window.addEventListener('load', function () { window.setTimeout(entraWatch, 300); });
   }
 
   // Fireworks over the whole countdown section: a canvas laid over it (css .fuegos) for about

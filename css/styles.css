@@ -2077,7 +2077,7 @@ button {
 /* «Entrada»: the groom of the countdown («Paseo»), small, walks in from the left along the
    foot of the church watercolour, turns his back to us at the door and takes a step inside,
    where he fades (index.html #entra, js/script.js 10f, which copies the figure in, sets --from,
-   --n and --ciclo and adds .is-on the first time the foot of the church is seen).
+   --n and adds .is-on each time the foot of the church comes into view).
    The watercolour is 700 x 922 and rests on the bottom of its box of height --H: the ground
    is at 88.5% of it, the door at 49.3% of its width, and the door is about 15% of it tall. */
 .location { position: relative; }
