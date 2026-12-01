@@ -863,4 +863,152 @@
     if (window.MutationObserver) new MutationObserver(queueShade).observe(frase, { childList: true, characterData: true, subtree: true });
   }
 
+  // --- 13. COUNTDOWN: FALLING SAND ---
+  // A thin stream of sand falls from the top of the countdown, near its right edge (clear
+  // of the numbers and the calendar link), and piles up at the bottom into a little
+  // mound. The mound is a height per column of 2px; a grain that lands slides down to a
+  // lower neighbour while there is one more than a cell lower, which makes a cone. Once the
+  // mound reaches its height the stream goes on and the new grains just sink into it.
+  // Drawn on a <canvas> behind the text (css/styles.css); it only runs while the section
+  // is on screen. With reduced motion, the mound is drawn already made and nothing falls.
+  const sandHost = document.getElementById('countdown');
+  const sandCanvas = sandHost ? document.createElement('canvas') : null;
+  const sandCtx = sandCanvas && sandCanvas.getContext ? sandCanvas.getContext('2d') : null;
+  if (sandHost && sandCtx) {
+    sandCanvas.className = 'arena-canvas';
+    sandCanvas.setAttribute('aria-hidden', 'true');
+    sandHost.insertBefore(sandCanvas, sandHost.firstChild);
+
+    const CELL = 2;                       // px per column of the mound
+    const GRAIN_COLOURS = ['#c98a48', '#dba05f', '#b9783a', '#e6b877'];
+    let W = 0, H = 0, cols = 0, heights = null, capCells = 0, srcX = 0;
+    let grains = [], running = false, lastT = 0, spawnAcc = 0;
+
+    const setup = function () {
+      const r = sandHost.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      sandCanvas.width = W * dpr;
+      sandCanvas.height = H * dpr;
+      sandCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / CELL);
+      heights = new Float32Array(cols);
+      capCells = Math.max(6, Math.round(Math.min(H * 0.22, 110) / CELL));   // the mound's top
+      srcX = Math.round(W * (W < 600 ? 0.84 : 0.8));
+      grains = [];
+    };
+
+    // where a grain landing on column c comes to rest
+    const settle = function (c) {
+      for (let guard = 0; guard < cols; guard++) {
+        const l = c > 0 ? heights[c - 1] : Infinity;
+        const rr = c < cols - 1 ? heights[c + 1] : Infinity;
+        const here = heights[c];
+        const canL = here - l > 1, canR = here - rr > 1;
+        if (canL && canR) c += Math.random() < 0.5 ? -1 : 1;
+        else if (canL) c -= 1;
+        else if (canR) c += 1;
+        else break;
+      }
+      return c;
+    };
+
+    const addGrainToMound = function (c) {
+      c = settle(c);
+      if (heights[c] < capCells) heights[c] += 1;
+    };
+
+    const drawMound = function () {
+      const top = H - capCells * CELL;
+      const grad = sandCtx.createLinearGradient(0, top, 0, H);
+      grad.addColorStop(0, '#e2b06a');
+      grad.addColorStop(1, '#c98d4c');
+      sandCtx.fillStyle = grad;
+      sandCtx.beginPath();
+      sandCtx.moveTo(0, H);
+      for (let c = 0; c < cols; c++) sandCtx.lineTo(c * CELL + CELL / 2, H - heights[c] * CELL);
+      sandCtx.lineTo(W, H);
+      sandCtx.closePath();
+      sandCtx.fill();
+    };
+
+    const draw = function () {
+      sandCtx.clearRect(0, 0, W, H);
+      drawMound();
+      for (let i = 0; i < grains.length; i++) {
+        const g = grains[i];
+        sandCtx.fillStyle = g.col;
+        sandCtx.fillRect(g.x, g.y, 1.6, 1.6);
+      }
+    };
+
+    const step = function (t) {
+      if (!running) return;
+      const dt = Math.min(0.05, lastT ? (t - lastT) / 1000 : 0.016);
+      lastT = t;
+      // a thin stream: about 140 grains a second, a few px wide
+      spawnAcc += dt * 140;
+      while (spawnAcc >= 1) {
+        spawnAcc -= 1;
+        grains.push({
+          x: srcX + (Math.random() - 0.5) * 5,
+          y: -2 - Math.random() * 6,
+          vy: 30 + Math.random() * 40,
+          col: GRAIN_COLOURS[(Math.random() * GRAIN_COLOURS.length) | 0]
+        });
+      }
+      const keep = [];
+      for (let i = 0; i < grains.length; i++) {
+        const g = grains[i];
+        g.vy = Math.min(g.vy + 900 * dt, 520);
+        g.y += g.vy * dt;
+        g.x += (Math.random() - 0.5) * 0.6;
+        const c = Math.max(0, Math.min(cols - 1, Math.floor(g.x / CELL)));
+        if (g.y >= H - heights[c] * CELL - 1) addGrainToMound(c);
+        else keep.push(g);
+      }
+      grains = keep;
+      draw();
+      requestAnimationFrame(step);
+    };
+
+    const start = function () {
+      if (running) return;
+      running = true;
+      lastT = 0;
+      requestAnimationFrame(step);
+    };
+    const stop = function () { running = false; };
+
+    // the finished mound, at once (reduced motion)
+    const buildMound = function () {
+      const c0 = Math.max(0, Math.min(cols - 1, Math.floor(srcX / CELL)));
+      for (let i = 0; i < cols * capCells && heights[c0] < capCells; i++) addGrainToMound(c0);
+      draw();
+    };
+
+    setup();
+    if (lessMotion) buildMound();
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) start(); else stop();
+      }, { threshold: 0 }).observe(sandHost);
+    } else start();
+
+    // a new size (rotation, fonts arriving, texts edited): start again on the new box
+    let sandResize = 0;
+    const resized = function () {
+      clearTimeout(sandResize);
+      sandResize = setTimeout(function () {
+        const r = sandHost.getBoundingClientRect();
+        if (Math.round(r.width) === W && Math.round(r.height) === H) return;   // phones fire resize on scroll
+        setup();
+        if (lessMotion) buildMound(); else draw();
+      }, 200);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(resized).observe(sandHost);
+    else window.addEventListener('resize', resized);
+  }
+
 })();
