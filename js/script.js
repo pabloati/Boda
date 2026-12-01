@@ -665,6 +665,35 @@
     }
   }
 
+  // --- 10e. COUNTDOWN: the two little figures walk in and kiss ---
+  // css/styles.css («Paseo») draws the kiss by default; here they wait off screen and start
+  // walking the first time the bottom of the countdown is seen. The number of step cycles
+  // follows the distance, so the feet keep pace with the ground on any width.
+  const paseo = document.getElementById('paseo');
+  const paseoFig = paseo ? paseo.querySelector('.paseo-fig') : null;
+  if (paseo && paseoFig && !lessMotion && 'IntersectionObserver' in window) {
+    const paseoMeasure = function () {
+      const half = paseo.clientWidth / 2;
+      const figW = paseoFig.offsetWidth || 50;
+      const figH = paseoFig.offsetHeight || 100;
+      paseo.style.setProperty('--from', (-half) + 'px');
+      // one cycle (two steps) covers about 0.62 of the figure's height
+      paseo.style.setProperty('--n', String(Math.max(3, Math.round((half + figW * 0.2) / (figH * 0.62)))));
+    };
+    paseoMeasure();
+    paseo.classList.add('is-waiting');
+    const paseoWatcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        paseoWatcher.disconnect();
+        paseoMeasure();
+        paseo.classList.remove('is-waiting');
+        paseo.classList.add('is-on');
+      });
+    }, { threshold: 0.9 });
+    paseoWatcher.observe(paseo);
+  }
+
   // --- 10c. OUR STORY: the three prints turn over ---
   // Each .hfoto-card has the photo on the front and its text on the back. A tap moves the card to
   // a fixed layer over the page (so no section can clip it or paint over it), where it flies to

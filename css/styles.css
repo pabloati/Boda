@@ -1457,6 +1457,177 @@ button {
   margin-top: 8px;
 }
 
+/* «Paseo»: two little figures walk along the bottom of the countdown, the groom from the left
+   and the bride from the right, and kiss in the middle (index.html #paseo, js/script.js 10e).
+   The rules without .is-waiting / .is-on are the final pose (the kiss), so guests without
+   JavaScript or with reduced motion see them already together. While waiting they stand off
+   screen; .is-on plays the walk: --n steps cycles of --ciclo (set by the script from the width,
+   so the feet do not slide), then the legs settle and they lean in.
+   The bottom padding makes room for them (it beats the editor's spacing for this section). */
+#main-content #countdown {
+  --paseo-h: clamp(88px, 22vw, 118px);
+  padding-bottom: calc(var(--paseo-h) + 40px);
+}
+.paseo {
+  --ciclo: 0.84s;
+  --n: 6;
+  --from: -50vw;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13px;
+  height: calc(var(--paseo-h, 100px) + 6px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.paseo-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.paseo-fig {
+  position: absolute;
+  bottom: 0;
+  width: calc(var(--paseo-h, 100px) / 2);
+  height: var(--paseo-h, 100px);
+}
+.paseo-fig svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(40, 46, 20, 0.22));
+}
+.paseo-sombra { fill: rgba(45, 55, 25, 0.22); }
+.paseo-novio { right: 50%; transform: translateX(20%); }
+.paseo-novia { left: 50%; transform: translateX(-20%); }
+.paseo-novia svg { transform: scaleX(-1); }   /* the same drawing faces +x; she walks the other way */
+
+/* the kiss, as it stays */
+.paseo-novio .torso { transform: rotate(9deg); }
+.paseo-novio .brazo-a { transform: rotate(-55deg); }
+.paseo-novio .brazo-a .antebrazo { transform: rotate(-35deg); }
+.paseo-novio .brazo-b .antebrazo,
+.paseo-novia .brazo-a .antebrazo { transform: rotate(-12deg); }
+.paseo-novia .torso { transform: rotate(7deg); }
+.paseo-novia .brazo-b { transform: rotate(-75deg); }
+.paseo-novia .brazo-b .antebrazo { transform: rotate(-25deg); }
+.paseo-novia .pierna-b .muslo { transform: rotate(12deg); }
+.paseo-novia .pierna-b .espinilla { transform: rotate(80deg); }   /* the foot up behind her */
+
+/* waiting off screen, standing straight */
+.paseo.is-waiting .paseo-novio { transform: translateX(var(--from)); }
+.paseo.is-waiting .paseo-novia { transform: translateX(calc(var(--from) * -1)); }
+.paseo.is-waiting .torso,
+.paseo.is-waiting .brazo-a,
+.paseo.is-waiting .brazo-b,
+.paseo.is-waiting .antebrazo,
+.paseo.is-waiting .muslo,
+.paseo.is-waiting .espinilla { transform: none; }
+
+/* the walk: pierna-a / brazo-b go together, half a cycle away from pierna-b / brazo-a */
+.paseo.is-on {
+  --t: calc(var(--n) * var(--ciclo));   /* walking time */
+  --k: calc(var(--t) + 0.3s);           /* the kiss starts */
+}
+.paseo.is-on .paseo-novio { animation: pz-novio var(--t) linear both; }
+.paseo.is-on .paseo-novia { animation: pz-novia var(--t) linear both; }
+.paseo.is-on .cuerpo { animation: pz-bote calc(var(--ciclo) / 2) ease-in-out calc(var(--n) * 2); }
+.paseo.is-on .falda { animation: pz-falda var(--ciclo) ease-in-out var(--n); }
+.paseo.is-on .velo { animation: pz-velo calc(var(--ciclo) / 2) ease-in-out calc(var(--n) * 2); }
+.paseo.is-on .pierna-a .muslo {
+  --r0: -22deg;
+  animation: pz-muslo-a var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+.paseo.is-on .pierna-a .espinilla { animation: pz-espinilla-a var(--ciclo) linear var(--n) forwards; }
+.paseo.is-on .pierna-b .muslo {
+  --r0: 20deg;
+  animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+.paseo.is-on .pierna-b .espinilla {
+  --r0: 10deg;
+  animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+.paseo.is-on .brazo-a {
+  --r0: 18deg;
+  animation: pz-brazo-a var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+.paseo.is-on .brazo-a .antebrazo { animation: pz-ante-a var(--ciclo) ease-in-out var(--n) forwards; }
+.paseo.is-on .brazo-b {
+  --r0: -18deg;
+  animation: pz-brazo-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+.paseo.is-on .brazo-b .antebrazo {
+  --r0: -32deg;
+  --r1: -12deg;
+  animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+
+/* then they lean in: he puts an arm round her, she reaches for him and lifts a foot */
+.paseo.is-on .torso { --b0: 0deg; animation: pz-beso 0.7s ease-out var(--k) both; }
+.paseo.is-on .paseo-novio .torso { --b1: 9deg; }
+.paseo.is-on .paseo-novia .torso { --b1: 7deg; }
+.paseo.is-on .paseo-novio .brazo-a {
+  --b0: 0deg; --b1: -55deg;
+  animation: pz-brazo-a var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+}
+.paseo.is-on .paseo-novio .brazo-a .antebrazo {
+  --b0: -12deg; --b1: -35deg;
+  animation: pz-ante-a var(--ciclo) ease-in-out var(--n) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+}
+.paseo.is-on .paseo-novia .brazo-b {
+  --b0: 0deg; --b1: -75deg;
+  animation: pz-brazo-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+}
+.paseo.is-on .paseo-novia .brazo-b .antebrazo {
+  --b0: -12deg; --b1: -25deg;
+  animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+}
+.paseo.is-on .paseo-novia .pierna-b .muslo {
+  --b0: 0deg; --b1: 12deg;
+  animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+}
+.paseo.is-on .paseo-novia .pierna-b .espinilla {
+  --b0: 0deg; --b1: 80deg;
+  animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+}
+
+@keyframes pz-novio { from { transform: translateX(var(--from)); } to { transform: translateX(20%); } }
+@keyframes pz-novia { from { transform: translateX(calc(var(--from) * -1)); } to { transform: translateX(-20%); } }
+@keyframes pz-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+@keyframes pz-falda { 0%, 100% { transform: rotate(2.5deg); } 50% { transform: rotate(-2.5deg); } }
+@keyframes pz-velo { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
+@keyframes pz-muslo-a {
+  0% { transform: rotate(-22deg); }
+  50% { transform: rotate(20deg); }
+  75% { transform: rotate(-4deg); }
+  100% { transform: rotate(-22deg); }
+}
+@keyframes pz-muslo-b {
+  0% { transform: rotate(20deg); }
+  25% { transform: rotate(-4deg); }
+  50% { transform: rotate(-22deg); }
+  100% { transform: rotate(20deg); }
+}
+@keyframes pz-espinilla-a {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(4deg); }
+  50% { transform: rotate(10deg); }
+  70% { transform: rotate(48deg); }
+  86% { transform: rotate(14deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pz-espinilla-b {
+  0% { transform: rotate(10deg); }
+  20% { transform: rotate(48deg); }
+  36% { transform: rotate(14deg); }
+  50% { transform: rotate(0deg); }
+  90% { transform: rotate(4deg); }
+  100% { transform: rotate(10deg); }
+}
+@keyframes pz-brazo-a { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+@keyframes pz-brazo-b { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes pz-ante-a { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(-32deg); } }
+@keyframes pz-ante-b { 0%, 100% { transform: rotate(-32deg); } 50% { transform: rotate(-12deg); } }
+@keyframes pz-reposo { from { transform: rotate(var(--r0, 0deg)); } to { transform: rotate(var(--r1, 0deg)); } }
+@keyframes pz-beso { from { transform: rotate(var(--b0, 0deg)); } to { transform: rotate(var(--b1, 0deg)); } }
+
 /* ========================================================
    WHERE & WHEN
 ======================================================== */
