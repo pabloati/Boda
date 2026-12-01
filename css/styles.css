@@ -287,22 +287,11 @@ button {
   #extra-1 .section-lead br:first-of-type { display: none; }
 }
 
-/* Phones and portrait screens (where the hero shows hero-mobile.jpg): the
-   "Frase" section continues the canyon floor at the bottom of that photo, as if
-   the photo went on. Same width and horizontal place as the hero photo (cover on
-   a 100svh stage, 3:4 photo, object-position 40%), unstretched.
-   The bottom strip of the photo (--sh: its last 5.6%, the sand below the feet)
-   is laid in bands of its own height, alternately upside down and upright, so
-   every join meets the same row of pixels on both sides and no seam shows:
-   band 0 starts with the photo's last row (continuing the hero), band 1 is the
-   strip upright, band 2 upside down again, and so on (8 bands).
-   ::before paints the upside-down bands (the whole layer is flipped), ::after the
-   upright ones, masked to the odd bands. In both, each band is a copy of the whole
-   photo whose bottom edge sits at the band's end; the copies are stacked so each
-   band shows only its own strip (the copy ending highest is on top).
-   Dark text on the sand. #main-content so it wins over the editor's background.
-   On every screen now: the hero shows the canyon photo everywhere. On wide screens it
-   fills the width and a little of its foot is cut off (--d, set further down). */
+/* "Frase" continues the canyon floor at the bottom of the hero photo (hero-mobile.jpg,
+   on every screen): the photo's bottom strip (--sh, the sand below the shoes) at the
+   same width and horizontal place as in the hero (--fw, --fx), melting into a plain
+   sand ground. Light text with a shadow. #main-content so it wins over the editor's
+   background. */
 @media all {
   #main-content #extra-1 {
     --fw: max(100cqw, 75svh);           /* width of the hero photo on screen (cqw: the section's real width, like the hero's) */
@@ -315,6 +304,16 @@ button {
     isolation: isolate;
     background: #cd8a4e;   /* the sand's own colour: it only shows in the torn edge over the next section */
   }
+  /* No more copies in bands: every join between copies showed. Now the photo goes on
+     only as far as it really goes, and then melts into a plain sand ground:
+     ::before is that ground, the section's sand colour with a fine grain (on top of
+     the paper tile rule, hence the !important);
+     ::after is the bottom strip of the photo (--sh) at the top of the section, fading
+     out over its lower half. On phones and portrait screens the hero shows the photo's
+     very last row, so the strip comes upside down (its first row is that same last row);
+     on wide screens the hero stops just below the shoes and the strip is simply the rest
+     of the photo, upright (see the media query below). */
+  #main-content #extra-1 { --sand: #d1915e; background: var(--sand); }
   #main-content #extra-1::before,
   #main-content #extra-1::after {
     content: "";
@@ -322,57 +321,25 @@ button {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg');
-    background-repeat: no-repeat;
-    background-size: var(--fw) var(--fh);
-  }
-  /* bands 0, 2, 4, 6 (upside down): inside the flipped layer they are counted from its bottom */
-  #main-content #extra-1::before {
-    transform: scaleY(-1);
-    background-position:
-      left 0 bottom var(--sh),
-      left var(--fx) bottom calc(var(--sh) * 6 - var(--d)),
-      left var(--fx) bottom calc(var(--sh) * 4 - var(--d)),
-      left var(--fx) bottom calc(var(--sh) * 2 - var(--d)),
-      left var(--fx) bottom calc(0px - var(--d));
-  }
-  /* bands 1, 3, 5, 7 (upright): each copy ends at the bottom of its band */
-  #main-content #extra-1::after {
-    background-position:
-      left 0 top var(--sh),
-      left var(--fx) top calc(var(--sh) * 2 - var(--fh) + var(--d)),
-      left var(--fx) top calc(var(--sh) * 4 - var(--fh) + var(--d)),
-      left var(--fx) top calc(var(--sh) * 6 - var(--fh) + var(--d)),
-      left var(--fx) top calc(var(--sh) * 8 - var(--fh) + var(--d));
-    -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
-    mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
-  }
-  /* the sand needs both pseudo-elements whole: no paper tile and no torn edge on them.
-     On top of the copies, a soft sandy haze over every join between bands (not over the
-     join with the hero, which is the photo itself), so the mirror lines do not show:
-     it starts one band down and repeats every band ("to top" in the flipped layer, so
-     its bands line up from the same edge). */
-  #main-content #extra-1 { --fog: rgba(214, 146, 98, 0.42); --fog0: rgba(214, 146, 98, 0); }
-  #main-content #extra-1::before,
-  #main-content #extra-1::after {
-    background-repeat: no-repeat !important;
-    background-size: 100% calc(100% - var(--sh)), var(--fw) var(--fh), var(--fw) var(--fh), var(--fw) var(--fh), var(--fw) var(--fh) !important;
     background-color: transparent;
-  }
-  #main-content #extra-1::before {
-    background-image:
-      repeating-linear-gradient(to top, var(--fog) 0, var(--fog0) 14px, var(--fog0) calc(var(--sh) - 14px), var(--fog) var(--sh)),
-      url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg') !important;
-  }
-  #main-content #extra-1::after {
-    background-image:
-      repeating-linear-gradient(to bottom, var(--fog) 0, var(--fog0) 14px, var(--fog0) calc(var(--sh) - 14px), var(--fog) var(--sh)),
-      url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg') !important;
   }
   #main-content #extra-1::before {
     height: auto;
     -webkit-mask: none;
     mask: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.24 0 0 0 0 0.12 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") !important;
+    background-repeat: repeat !important;
+    background-size: 220px 220px !important;
+  }
+  #main-content #extra-1::after {
+    background-image: url('../assets/hero-mobile.jpg') !important;
+    background-repeat: no-repeat !important;
+    background-size: var(--fw) var(--fh) !important;
+    /* upside down: the photo's last row on top, the strip going up the photo from there */
+    transform: scaleY(-1);
+    background-position: left var(--fx) bottom calc(0px - var(--d));
+    -webkit-mask-image: linear-gradient(to top, #000 0, #000 calc(var(--sh) * 0.45), transparent var(--sh));
+    mask-image: linear-gradient(to top, #000 0, #000 calc(var(--sh) * 0.45), transparent var(--sh));
   }
   #main-content #extra-1.has-edge { box-shadow: none; }
   /* its bottom edge is torn out of the sand itself (see .is-torn-below above) */
@@ -383,35 +350,19 @@ button {
     mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
   }
   #main-content .has-edge[data-edge-from="extra-1"]::before { display: none; }
-  /* wide screens: the hero photo fills the width and ends at 94% of its height, just
-     below the lowest shoe (see "Wide screens" below). So here the photo simply goes on:
-     band 0 is the rest of the photo upright (its last 6%, from that cut to its foot,
-     only sand), band 1 the same strip upside down, band 2 upright again, and so on.
-     The first join is the photo itself and the others meet the same row on both sides. */
+  /* wide screens: the hero ends at 93.6% of the photo, just below the shoes (see "Wide
+     screens" below), so the strip is the rest of the photo, from that cut to its foot,
+     upright: the first row of the section is the row after the hero's last one */
   @media (min-width: 769px) and (orientation: landscape) {
     #main-content #extra-1 {
       --fx: 50%;
-      --sh: calc(var(--fh) * 0.064);   /* from the hero's cut (93.6%) to the photo's foot */
+      --sh: calc(var(--fh) * 0.064);
     }
-    /* upside-down copies, bands 1, 3, 5, 7 */
-    #main-content #extra-1::before {
-      background-position:
-        left 0 bottom var(--sh),
-        left var(--fx) bottom calc(var(--sh) * 7),
-        left var(--fx) bottom calc(var(--sh) * 5),
-        left var(--fx) bottom calc(var(--sh) * 3),
-        left var(--fx) bottom var(--sh);
-    }
-    /* upright copies, bands 0, 2, 4, 6, over the others */
     #main-content #extra-1::after {
-      background-position:
-        left 0 top var(--sh),
-        left var(--fx) top calc(var(--sh) * 1 - var(--fh)),
-        left var(--fx) top calc(var(--sh) * 3 - var(--fh)),
-        left var(--fx) top calc(var(--sh) * 5 - var(--fh)),
-        left var(--fx) top calc(var(--sh) * 7 - var(--fh));
-      -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0, #000 var(--sh), transparent var(--sh), transparent calc(var(--sh) * 2));
-      mask-image: repeating-linear-gradient(to bottom, #000 0, #000 var(--sh), transparent var(--sh), transparent calc(var(--sh) * 2));
+      transform: none;
+      background-position: left var(--fx) top calc(var(--sh) - var(--fh));
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--sh) * 0.45), transparent var(--sh));
+      mask-image: linear-gradient(to bottom, #000 0, #000 calc(var(--sh) * 0.45), transparent var(--sh));
     }
   }
   #main-content #extra-1 .section-lead,
