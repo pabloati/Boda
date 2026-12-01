@@ -1245,10 +1245,11 @@
   // rests on the ones already there (a height per 4px column); once the pile is as high as
   // it may be, new flowers settle on it for a moment and fade. A <canvas> behind the content
   // (css/styles.css), running only while the section is on screen.
-  const rainHost = document.getElementById('intro');
-  const rainCanvas = rainHost ? document.createElement('canvas') : null;
-  const rainCtx = rainCanvas && rainCanvas.getContext ? rainCanvas.getContext('2d') : null;
-  if (rainHost && rainCtx) {
+  // The same rain runs, on its own, in each section listed at the end (rainSections).
+  const flowerRain = function (rainHost) {
+    const rainCanvas = document.createElement('canvas');
+    const rainCtx = rainCanvas.getContext ? rainCanvas.getContext('2d') : null;
+    if (!rainCtx) return;
     rainCanvas.className = 'arena-canvas flores-lluvia';
     rainCanvas.setAttribute('aria-hidden', 'true');
     rainHost.insertBefore(rainCanvas, rainHost.firstChild);
@@ -1423,6 +1424,12 @@
     };
     if ('ResizeObserver' in window) new ResizeObserver(rainResized).observe(rainHost);
     else window.addEventListener('resize', rainResized);
-  }
+  };
+  // «Nuestra historia» and «Dónde y cuándo»
+  const rainSections = ['intro', 'locations'];
+  rainSections.forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) flowerRain(el);
+  });
 
 })();
