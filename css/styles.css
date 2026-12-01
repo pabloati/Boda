@@ -280,6 +280,7 @@ button {
 /* Desktop: the quote on one line (its first line break hidden; the text keeps a space
    before it), 3px larger, in a wider column; the reference stays on the line below */
 @media (min-width: 769px) {
+  #main-content #extra-1 { padding-top: 26px; }   /* a little less room on top than the editor's spacing gives */
   #extra-1 .container.narrow { max-width: 1040px; }
   #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 22px); }
   #extra-1 .frase-cita { font-size: calc(1.2rem + 13px); }
@@ -329,6 +330,7 @@ button {
   #main-content #extra-1::before {
     transform: scaleY(-1);
     background-position:
+      left 0 bottom var(--sh),
       left var(--fx) bottom calc(var(--sh) * 6 - var(--d)),
       left var(--fx) bottom calc(var(--sh) * 4 - var(--d)),
       left var(--fx) bottom calc(var(--sh) * 2 - var(--d)),
@@ -337,6 +339,7 @@ button {
   /* bands 1, 3, 5, 7 (upright): each copy ends at the bottom of its band */
   #main-content #extra-1::after {
     background-position:
+      left 0 top var(--sh),
       left var(--fx) top calc(var(--sh) * 2 - var(--fh) + var(--d)),
       left var(--fx) top calc(var(--sh) * 4 - var(--fh) + var(--d)),
       left var(--fx) top calc(var(--sh) * 6 - var(--fh) + var(--d)),
@@ -344,13 +347,27 @@ button {
     -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
     mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
   }
-  /* the sand needs both pseudo-elements whole: no paper tile and no torn edge on them */
+  /* the sand needs both pseudo-elements whole: no paper tile and no torn edge on them.
+     On top of the copies, a soft sandy haze over every join between bands (not over the
+     join with the hero, which is the photo itself), so the mirror lines do not show:
+     it starts one band down and repeats every band ("to top" in the flipped layer, so
+     its bands line up from the same edge). */
+  #main-content #extra-1 { --fog: rgba(214, 146, 98, 0.42); --fog0: rgba(214, 146, 98, 0); }
   #main-content #extra-1::before,
   #main-content #extra-1::after {
-    background-image: url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg') !important;
     background-repeat: no-repeat !important;
-    background-size: var(--fw) var(--fh) !important;
+    background-size: 100% calc(100% - var(--sh)), var(--fw) var(--fh), var(--fw) var(--fh), var(--fw) var(--fh), var(--fw) var(--fh) !important;
     background-color: transparent;
+  }
+  #main-content #extra-1::before {
+    background-image:
+      repeating-linear-gradient(to top, var(--fog) 0, var(--fog0) 14px, var(--fog0) calc(var(--sh) - 14px), var(--fog) var(--sh)),
+      url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg') !important;
+  }
+  #main-content #extra-1::after {
+    background-image:
+      repeating-linear-gradient(to bottom, var(--fog) 0, var(--fog0) 14px, var(--fog0) calc(var(--sh) - 14px), var(--fog) var(--sh)),
+      url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg') !important;
   }
   #main-content #extra-1::before {
     height: auto;
@@ -379,6 +396,7 @@ button {
     /* upside-down copies, bands 1, 3, 5, 7 */
     #main-content #extra-1::before {
       background-position:
+        left 0 bottom var(--sh),
         left var(--fx) bottom calc(var(--sh) * 7),
         left var(--fx) bottom calc(var(--sh) * 5),
         left var(--fx) bottom calc(var(--sh) * 3),
@@ -387,6 +405,7 @@ button {
     /* upright copies, bands 0, 2, 4, 6, over the others */
     #main-content #extra-1::after {
       background-position:
+        left 0 top var(--sh),
         left var(--fx) top calc(var(--sh) * 1 - var(--fh)),
         left var(--fx) top calc(var(--sh) * 3 - var(--fh)),
         left var(--fx) top calc(var(--sh) * 5 - var(--fh)),
