@@ -1192,51 +1192,10 @@ button {
 ======================================================== */
 .historia {
   padding: 64px 0;
-  /* the sky blue of the Madrid photo (historia-1.jpg); the strata flow over it in ::before */
-  background: #9fc6ec;
-  isolation: isolate;   /* ::before sits over this colour and under the content */
-  overflow: clip;       /* ::before is bigger than the section */
-}
-
-/* The strata (assets/patron-historia.svg, a 400 x 200 tile) with a light veil over them so
-   the text stands out, flowing like a river along their own lines, from the top left to
-   the bottom right. The layer is one tile bigger up and to the left and slides by exactly
-   one tile (400px right, 200px down: the direction the strata run in), then starts
-   again: the same picture, so the loop never shows. Moved with transform, so the browser
-   slides it without redrawing it.
-   The torn-edge rules above also use ::before on sections (.has-edge::before: a 14px strip,
-   the paper tile with !important, and hidden when the section above tears its own edge),
-   so this rule is stronger (#main-content #intro) and sets everything they touch. */
-#main-content #intro::before {
-  content: "";
-  display: block;
-  position: absolute;
-  top: -200px;
-  left: -400px;
-  right: 0;
-  bottom: 0;
-  height: auto;
-  z-index: -1;
-  pointer-events: none;
-  -webkit-mask: none;
-  mask: none;
-  background-color: transparent;
-  background-image:
-    linear-gradient(rgba(255, 251, 240, 0.4), rgba(255, 251, 240, 0.4)),
-    url('../assets/patron-historia.svg') !important;
-  background-repeat: no-repeat, repeat !important;
-  background-size: auto, 400px 200px !important;
-  background-position: 0 0, 0 0;
-  will-change: transform;
-  /* the strata slide along themselves, so what shows the flow are their bends, the
-     brown patches and the light: fast enough for those to be seen going by. It runs for
-     everyone, like the sand of the countdown (the couple's choice). */
-  animation: historia-river 12s linear infinite;
-}
-
-@keyframes historia-river {
-  from { transform: translate(0, 0); }
-  to { transform: translate(400px, 200px); }
+  /* plain, in the same green as «Dónde y cuándo» (its «Secciones alternas» colour, so the
+     two stay the same if the palette changes). The strata of assets/patron-historia.svg
+     and their river movement are no longer used. */
+  background: var(--paper-deep);
 }
 
 
