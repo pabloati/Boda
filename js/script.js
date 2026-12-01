@@ -678,10 +678,10 @@
       const figH = paseoFig.offsetHeight || 100;
       paseo.style.setProperty('--from', (-half) + 'px');
       // at the base pace one cycle (two steps, 0.84 s) covers about 0.62 of the figure's height;
-      // the way takes 2 s less than that, and then a quarter more so the
-      // dance is not rushed, never under 15 s (on phones the steps get shorter instead)
+      // the way takes 2 s less than that, and then 40% more so the
+      // dance is not rushed, never under 17 s (on phones the steps get shorter instead)
       const steps = Math.max(3, Math.round((half + figW * 0.25) / (figH * 0.62)));
-      const total = Math.max(15, (steps * 0.84 - 2) * 1.25);
+      const total = Math.max(17, (steps * 0.84 - 2) * 1.4);
       const n = Math.max(3, Math.round(total / 0.72));
       paseo.style.setProperty('--n', String(n));
       paseo.style.setProperty('--ciclo', (total / n).toFixed(3) + 's');
