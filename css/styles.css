@@ -1427,7 +1427,7 @@ button {
    !important and the #main-content. */
 #main-content #countdown {
   /* its own colour, a soft sand yellow (#F3DB9F), instead of the editor's «Verde»; the
-     strata in patron-cuenta.svg are drawn in translucent sage greens */
+     strata in patron-cuenta.svg are drawn in translucent golden and toasted tones */
   background-color: #f3db9f;
   color: var(--ink);
   /* the same light veil as «Nuestra historia», over the strata */
@@ -1443,7 +1443,7 @@ button {
   color: var(--ink);
 }
 #main-content #countdown .h-script::before {
-  background: radial-gradient(ellipse at 50% 60%, var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%);
+  background: radial-gradient(ellipse at 50% 60%, rgba(196, 132, 63, 0.2) 0%, rgba(196, 132, 63, 0) 68%);   /* a toasted wash, no green */
 }
 
 .countdown-grid {
