@@ -1417,14 +1417,12 @@ button {
   padding: 68px 0 64px;
 }
 
-/* The countdown: plain, in its own colour, a soft sand yellow (#F3DB9F), instead of the
-   editor's «Verde»; no texture, not even the paper tile every section gets (.section
-   above, with !important), hence the !important and the #main-content.
-   (assets/patron-cuenta.svg, the strata it had, is no longer used.) */
+/* The countdown: its own colour, a soft sand yellow (#F3DB9F), instead of the editor's
+   «Verde», with the same grainy paper tile as every section (.section above), like
+   «Dónde y cuándo». (assets/patron-cuenta.svg, the strata it had, is no longer used.) */
 #main-content #countdown {
   background-color: #f3db9f;
   color: var(--ink);
-  background-image: none !important;
   isolation: isolate;   /* so the falling sand (below) sits over the colour and under the text */
 }
 
