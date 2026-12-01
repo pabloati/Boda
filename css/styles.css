@@ -1916,6 +1916,106 @@ button {
   height: clamp(200px, 60vw, 300px);
 }
 
+/* «Guiris»: the couple beside the map's title, dressed for the street (jeans, T-shirts, caps)
+   as two tourists finding their way: they look at the street map he holds, then around, she
+   points somewhere, and back to the map, in a loop of 9 s (index.html, .mapa-titulo).
+   A look to one side is the face and the cap's peak sliding over the head; a look at the map
+   is the face lower and the head tipped. His T-shirt is the green of the rim of the map's
+   circles (--olive-deep, .m-stop-badge) and so is her cap; his cap is terracotta.
+   With reduced motion they stay as drawn in the rules without animation: looking at the map. */
+.mapa-titulo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: 28px;
+}
+.mapa-titulo .h-script { margin-bottom: 0; }
+.guiris {
+  --gh: clamp(60px, 16vw, 86px);
+  display: flex;
+  flex: none;
+  height: var(--gh);
+  margin-bottom: 0.1em;
+}
+.guiri {
+  display: block;
+  width: calc(var(--gh) / 2);
+  height: var(--gh);
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(40, 46, 20, 0.22));
+}
+.guiri-ella { margin-left: calc(var(--gh) * -0.15); }
+.guiri-verde { fill: var(--olive-deep); }
+.guiri-verde-l { stroke: var(--olive-deep); }
+.guiri-el .guiri-gorra { fill: var(--terracotta); }
+.guiri-el .guiri-visera { fill: var(--terracotta-deep); }
+.guiri-ella .guiri-gorra { fill: var(--olive-deep); }
+.guiri-ella .guiri-visera { fill: #4f5233; }
+
+.guiri-el .guiri-cara { transform: translate(0, 2.2px); }
+.guiri-el .guiri-cabeza { transform: rotate(0deg) translateY(1px); }
+.guiri-ella .guiri-cara { transform: translate(-2.6px, 1.8px); }
+.guiri-ella .guiri-cabeza { transform: rotate(-7deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .guiri-el .guiri-cara { animation: gz-cara-el 9s ease-in-out infinite; }
+  .guiri-el .guiri-cabeza { animation: gz-cabeza-el 9s ease-in-out infinite; }
+  .guiri-el .guiri-plano { animation: gz-plano 9s ease-in-out infinite; }
+  .guiri-ella .guiri-cara { animation: gz-cara-ella 9s ease-in-out infinite; }
+  .guiri-ella .guiri-cabeza { animation: gz-cabeza-ella 9s ease-in-out infinite; }
+  .guiri-ella .guiri-brazo { animation: gz-brazo 9s ease-in-out infinite; }
+}
+/* he: map · left · right · map · where she points · map */
+@keyframes gz-cara-el {
+  0%, 18% { transform: translate(0, 2.2px); }
+  24%, 36% { transform: translate(-3.2px, 0); }
+  42%, 54% { transform: translate(3.2px, 0); }
+  60%, 72% { transform: translate(0, 2.2px); }
+  78%, 90% { transform: translate(3.2px, 0.3px); }
+  96%, 100% { transform: translate(0, 2.2px); }
+}
+@keyframes gz-cabeza-el {
+  0%, 18% { transform: rotate(0deg) translateY(1px); }
+  24%, 36% { transform: rotate(-5deg) translateY(0); }
+  42%, 54% { transform: rotate(5deg) translateY(0); }
+  60%, 72% { transform: rotate(0deg) translateY(1px); }
+  78%, 90% { transform: rotate(6deg) translateY(0); }
+  96%, 100% { transform: rotate(0deg) translateY(1px); }
+}
+@keyframes gz-plano {
+  0%, 18%, 60%, 72%, 96%, 100% { transform: rotate(0deg); }
+  24%, 36% { transform: rotate(-5deg) translateY(1px); }
+  42%, 54% { transform: rotate(4deg) translateY(1px); }
+  78%, 90% { transform: rotate(5deg) translateY(1px); }
+}
+/* she: his map · right · left · his map · points to the right and looks there · his map */
+@keyframes gz-cara-ella {
+  0%, 18% { transform: translate(-2.6px, 1.8px); }
+  24%, 36% { transform: translate(3px, 0); }
+  42%, 54% { transform: translate(-3px, 0); }
+  60%, 70% { transform: translate(-2.6px, 1.8px); }
+  76%, 90% { transform: translate(3px, -0.3px); }
+  96%, 100% { transform: translate(-2.6px, 1.8px); }
+}
+@keyframes gz-cabeza-ella {
+  0%, 18% { transform: rotate(-7deg); }
+  24%, 36% { transform: rotate(5deg); }
+  42%, 54% { transform: rotate(-4deg); }
+  60%, 70% { transform: rotate(-7deg); }
+  76%, 90% { transform: rotate(6deg); }
+  96%, 100% { transform: rotate(-7deg); }
+}
+@keyframes gz-brazo {
+  0%, 72% { transform: rotate(0deg); }
+  78% { transform: rotate(-88deg); }
+  81% { transform: rotate(-78deg); }
+  84% { transform: rotate(-88deg); }
+  87% { transform: rotate(-78deg); }
+  90% { transform: rotate(-86deg); }
+  96%, 100% { transform: rotate(0deg); }
+}
+
 /* «Entrada»: the groom of the countdown («Paseo»), small, walks in from the left along the
    foot of the church watercolour, turns his back to us at the door and takes a step inside,
    where he fades (index.html #entra, js/script.js 10f, which copies the figure in, sets --from,
