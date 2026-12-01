@@ -1475,10 +1475,18 @@ button {
   padding: 68px 0 64px;
 }
 
-/* The countdown is flat: no paper texture and no strata (decided 2026-12-01). Its colour is
-   the one chosen in the editor's «Secciones» tab (css/editor.css), like any other section. */
-#main-content #countdown {
-  background-image: none !important;
+/* The countdown's colour is the one chosen in the editor's «Secciones» tab (css/editor.css),
+   like any other section, with the paper texture every section gets (.section above). */
+
+/* «Hoja de ruta»: its own lime green (2026-12-01), which wins over the colour set in the
+   editor's «Secciones» tab; on this light green the texts go dark, as on the paper sections,
+   instead of the cream the editor gives green bands (#main-content to beat css/editor.css). */
+#main-content #timeline { background-color: #d9fb60; color: var(--ink); }
+#main-content #timeline :is(p, h2, h3, h4, li, .h-script, .ruta-desc) { color: var(--ink); }
+#main-content #timeline .ruta-time { color: var(--olive-deep); }
+#main-content #timeline .ruta-title { color: var(--terracotta); }
+#main-content #timeline .h-script::before {
+  background: radial-gradient(ellipse at 50% 60%, var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%);
 }
 
 .countdown-grid {
