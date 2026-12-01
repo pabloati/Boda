@@ -357,11 +357,16 @@ button {
     mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
   }
   #main-content .has-edge[data-edge-from="extra-1"]::before { display: none; }
-  /* wide screens: the hero photo fills the width and is placed at 96% of its height
-     (see "Wide screens" below), so the bottom --d of it is cut off: every copy here
-     moves down by --d, and the strip used is the one just above the cut */
+  /* wide screens: the hero photo fills the width and ends at 95.5% of its height (see
+     "Wide screens" below), so its bottom 4.5% (--d) is cut off: every copy here moves
+     down by --d, and the strip is the sand between the lowest shoe (about 93.5%) and
+     that cut, 1.8% of the photo, so no shoe is ever copied */
   @media (min-width: 769px) and (orientation: landscape) {
-    #main-content #extra-1 { --fx: 50%; --d: calc((var(--fh) - 100svh) * 0.04); }
+    #main-content #extra-1 {
+      --fx: 50%;
+      --d: calc(var(--fh) * 0.045);
+      --sh: calc(var(--fh) * 0.018);
+    }
   }
   #main-content #extra-1 .section-lead,
   #main-content #extra-1 .section-lead * {
@@ -936,8 +941,11 @@ button {
    shade coming down from there (as on phones). */
 @media (min-width: 769px) and (orientation: landscape) {
   :root { --veil-h: 100%; }
-  .hero-photo img { object-position: 50% 96%; }
-  .card-back { background-position: 50% 96%; }
+  /* the bottom of the screen is always at 95.5% of the photo's height (just below the
+     lowest shoe, which ends at about 93.5%), whatever the screen's shape: the photo is
+     100vw wide and 133.33vw tall, so its top goes at 100svh - 0.955 x 133.33vw */
+  .hero-photo img { object-position: 50% 92%; object-position: 50% calc(100svh - 127.33vw); }
+  .card-back { background-position: 50% 92%; }
   .hero-veil .veil-sheet {
     align-items: flex-start;
     padding-top: 6vh;
