@@ -236,6 +236,18 @@ button {
   background: url('../assets/enredadera.svg') repeat-x 0 50% / 300px 72px;
 }
 #main-content > #intro[data-edge-from="countdown"]::after { top: 0; }
+/* the same vine along the top of «Dónde y cuándo» */
+#main-content > #locations::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../assets/enredadera.svg') repeat-x 0 50% / 300px 72px;
+}
 #main-content:has(> #countdown[data-edge-from="intro"]) > #intro::after { bottom: -36px; }
 
 /* Script heading with a soft wash behind it, like a watercolour blot */
