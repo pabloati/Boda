@@ -208,11 +208,11 @@ button {
 .has-edge[data-edge-from="countdown"]::before { display: none; }
 
 /* Where «Nuestra historia» and the countdown meet (in either order: the editor can move
-   them), a straight line covered by a climbing vine with small white flowers
-   (assets/enredadera.svg, a 300 x 44 strip that repeats across), half over each section,
-   instead of the torn edge. js/script.js (10d) marks the lower one with
-   data-edge-from="<id of the upper>"; :has() finds the upper one from it. The upper one
-   keeps its --edge-z, so it lies over the lower one and the vine shows over both. */
+   them), a straight line and a climbing vine thick with white flowers
+   (assets/enredadera.svg, a 300 x 64 strip that repeats across) instead of the torn edge.
+   The vine always sits in «Nuestra historia»: along its top when the countdown is above
+   it, over the line at its bottom when the countdown is below. js/script.js (10d) marks the
+   lower one with data-edge-from="<id of the upper>"; :has() finds the upper one from it. */
 #main-content:has(> #intro[data-edge-from="countdown"]) > #countdown,
 #main-content:has(> #countdown[data-edge-from="intro"]) > #intro {
   margin-bottom: 0 !important;
@@ -224,18 +224,19 @@ button {
 #main-content > #countdown[data-edge-from="intro"] { box-shadow: none; }
 #main-content > #intro[data-edge-from="countdown"]::before,
 #main-content > #countdown[data-edge-from="intro"]::before { display: none !important; }
-#main-content:has(> #intro[data-edge-from="countdown"]) > #countdown::after,
+#main-content > #intro[data-edge-from="countdown"]::after,
 #main-content:has(> #countdown[data-edge-from="intro"]) > #intro::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -22px;
-  height: 44px;
+  height: 64px;
   z-index: 2;
   pointer-events: none;
-  background: url('../assets/enredadera.svg') repeat-x 0 50% / 300px 44px;
+  background: url('../assets/enredadera.svg') repeat-x 0 50% / 300px 64px;
 }
+#main-content > #intro[data-edge-from="countdown"]::after { top: 0; }
+#main-content:has(> #countdown[data-edge-from="intro"]) > #intro::after { bottom: -32px; }
 
 /* Script heading with a soft wash behind it, like a watercolour blot */
 .h-script {

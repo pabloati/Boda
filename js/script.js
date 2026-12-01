@@ -951,7 +951,7 @@
     // frame on screen.
     const calBtn = document.getElementById('btn-add-calendar');
     const ink = '#3b2416';  // dark brown
-    let figH = 60, walkT = -1, groundLift = 0;
+    let figH = 60, walkT = -1;
     let WALK_S = 7.6;       // seconds to reach the middle (4.6 on phones, set in measureCouple)
     const LEAN_S = 0.8;     // seconds to lean into the kiss
 
@@ -959,10 +959,6 @@
       const hostTop = sandHost.getBoundingClientRect().top;
       figH = calBtn ? H - (calBtn.getBoundingClientRect().top - hostTop) : H * 0.2;
       figH = Math.max(40, Math.min(figH, H * 0.6));
-      // when the vine runs along the bottom of the section (css/styles.css), they walk on
-      // it, a little higher, so their feet are not hidden behind it
-      const after = getComputedStyle(sandHost, '::after').content;
-      groundLift = after && after !== 'none' && after !== 'normal' ? 16 : 0;
       // phones: a narrower stage, so they get there 3 seconds sooner
       WALK_S = window.matchMedia && window.matchMedia('(max-width: 768px)').matches ? 4.6 : 7.6;
     };
@@ -995,7 +991,7 @@
       const dance = d ? d.dance : 0;
       const beat = d ? d.beat : 0;
       c.save();
-      c.translate(x, H - groundLift);
+      c.translate(x, H);
       if (d && d.spin !== 1) c.scale(d.spin, 1);   // a turn on the spot
       // a little forward when walking, more in the kiss; dancing, the body sways to the
       // beat; up and down with the steps (and a bounce on each beat when dancing)
