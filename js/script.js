@@ -1030,6 +1030,14 @@
         c.closePath();
         c.fill();
       } else {
+        // her feet, under the dress: small shoes that slide forward with each step, so the
+        // toe of the one in front peeps out under the hem
+        [0, Math.PI].forEach(function (off) {
+          const fx = 0.1 + 0.16 * walk * Math.max(0, Math.sin(phase + off)) + (walk ? 0 : 0.06);
+          c.beginPath();
+          c.ellipse(X(fx), -h * 0.02, h * 0.05, h * 0.024, 0, 0, Math.PI * 2);
+          c.fill();
+        });
         // a wedding dress down to the floor: fitted to the waist, then a full skirt with a
         // short train behind; the front of the hem moves with each step
         const kick = 0.035 * walk * Math.sin(phase);
@@ -1057,7 +1065,12 @@
         let a1 = -amp * 0.95 * Math.sin(p);
         let a2 = a1 + 0.3 + walk * (0.15 + 0.5 * Math.max(0, -Math.sin(p)));
         if (i === 0) { a1 = a1 * (1 - hug) + 0.95 * hug; a2 = a2 * (1 - hug) + 1.7 * hug; }
-        limb(c, dir, dir * h * 0.01, -shY + h * 0.035, a1, up, a2, fore, armW);
+        const hand = limb(c, dir, dir * h * 0.01, -shY + h * 0.035, a1, up, a2, fore, armW);
+        // the hand: a little oval along the forearm, just wider than the wrist
+        c.beginPath();
+        c.ellipse(hand.x + dir * Math.sin(a2) * h * 0.018, hand.y + Math.cos(a2) * h * 0.018,
+          h * (woman ? 0.03 : 0.036), h * (woman ? 0.04 : 0.048), -dir * a2, 0, Math.PI * 2);
+        c.fill();
       });
 
       // neck and a big round head (cartoon proportions): a little hair for him; for her,
