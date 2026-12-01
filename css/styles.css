@@ -1916,36 +1916,56 @@ button {
   height: clamp(200px, 60vw, 300px);
 }
 
-/* «Guiris»: the couple beside the map's title, dressed for the street (jeans, T-shirts, caps)
-   as two tourists finding their way: they look at the street map he holds, then around, she
-   points somewhere, and back to the map, in a loop of 9 s (index.html, .mapa-titulo).
-   A look to one side is the face and the cap's peak sliding over the head; a look at the map
-   is the face lower and the head tipped. His T-shirt is the green of the rim of the map's
-   circles (--olive-deep, .m-stop-badge) and so is her cap; his cap is terracotta.
-   With reduced motion they stay as drawn in the rules without animation: looking at the map. */
+/* «Guiris»: the couple at the map's title, dressed for the street (jeans, T-shirts, caps) as
+   two tourists finding their way (index.html, .mapa-titulo). A loop of 18 s along the title's
+   row: at the right end they look at the street map he holds and around; they walk to the
+   left end (in front of the title) to see if it is that way, look around, walk back, and she
+   points further right. Each figure has two drawings: .gz-frente standing (a look to one side
+   is the face and the cap's peak sliding over the head) and .gz-perfil walking, mirrored by
+   .guiri-giro on the way left. The row is at most 520 px wide so the walk keeps its pace and
+   one step cycle (1 s) covers about the figure's height. They walk at the same time, so they
+   keep their distance (--d could delay one of them). His T-shirt is the green of the rim of the map's circles (--olive-deep,
+   .m-stop-badge) and so is her cap; his cap is terracotta.
+   With reduced motion they stand at the right end looking at the map. */
 .mapa-titulo {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 4px;
+  position: relative;
   margin-bottom: 28px;
 }
-.mapa-titulo .h-script { margin-bottom: 0; }
+.mapa-titulo .h-script {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+}
 .guiris {
   --gh: clamp(60px, 16vw, 86px);
-  display: flex;
-  flex: none;
+  position: absolute;
+  left: 50%;
+  bottom: 0.1em;
+  width: min(100%, 520px);
   height: var(--gh);
-  margin-bottom: 0.1em;
+  transform: translateX(-50%);
+  container-type: inline-size;
+  pointer-events: none;
 }
 .guiri {
-  display: block;
+  --d: 0s;
+  position: absolute;
+  left: 0;
+  bottom: 0;
   width: calc(var(--gh) / 2);
   height: var(--gh);
+  transform: translateX(var(--b));
+}
+.guiri-el { --a: 0px; --b: calc(100cqw - var(--gh) * 1.16); }
+.guiri-ella { --a: calc(var(--gh) * 0.42); --b: calc(100cqw - var(--gh) * 0.74); }
+.guiri-giro { width: 100%; height: 100%; }
+.guiri svg {
+  display: block;
+  width: 100%;
+  height: 100%;
   overflow: visible;
   filter: drop-shadow(0 1px 1.5px rgba(40, 46, 20, 0.22));
 }
-.guiri-ella { margin-left: calc(var(--gh) * -0.15); }
 .guiri-verde { fill: var(--olive-deep); }
 .guiri-verde-l { stroke: var(--olive-deep); }
 .guiri-el .guiri-gorra { fill: var(--terracotta); }
@@ -1953,68 +1973,94 @@ button {
 .guiri-ella .guiri-gorra { fill: var(--olive-deep); }
 .guiri-ella .guiri-visera { fill: #4f5233; }
 
+.guiri .gz-perfil { opacity: 0; }
 .guiri-el .guiri-cara { transform: translate(0, 2.2px); }
-.guiri-el .guiri-cabeza { transform: rotate(0deg) translateY(1px); }
 .guiri-ella .guiri-cara { transform: translate(-2.6px, 1.8px); }
 .guiri-ella .guiri-cabeza { transform: rotate(-7deg); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .guiri-el .guiri-cara { animation: gz-cara-el 9s ease-in-out infinite; }
-  .guiri-el .guiri-cabeza { animation: gz-cabeza-el 9s ease-in-out infinite; }
-  .guiri-el .guiri-plano { animation: gz-plano 9s ease-in-out infinite; }
-  .guiri-ella .guiri-cara { animation: gz-cara-ella 9s ease-in-out infinite; }
-  .guiri-ella .guiri-cabeza { animation: gz-cabeza-ella 9s ease-in-out infinite; }
-  .guiri-ella .guiri-brazo { animation: gz-brazo 9s ease-in-out infinite; }
+  .guiri { animation: gz-ruta 18s linear var(--d) infinite both; }
+  .guiri-giro { animation: gz-giro 18s linear var(--d) infinite both; }
+  .guiri .gz-perfil { animation: gz-ver-perfil 18s linear var(--d) infinite both; }
+  .guiri .gz-frente { animation: gz-ver-frente 18s linear var(--d) infinite both; }
+  .guiri-el .guiri-cara { animation: gz-cara-el 18s ease-in-out var(--d) infinite both; }
+  .guiri-el .guiri-plano { animation: gz-plano 2.6s ease-in-out infinite alternate; }
+  .guiri-ella .guiri-cara { animation: gz-cara-ella 18s ease-in-out var(--d) infinite both; }
+  .guiri-ella .guiri-cabeza { animation: gz-cabeza-ella 18s ease-in-out var(--d) infinite both; }
+  .guiri-ella .guiri-brazo { animation: gz-brazo 18s ease-in-out var(--d) infinite both; }
+  /* the steps: leg a and arm b together, half a cycle away from leg b and arm a */
+  .guiri .gz-bote { animation: gz-bote 0.5s ease-out infinite; }
+  .guiri .gz-muslo.gz-a { animation: gz-muslo 1s ease-in-out infinite; }
+  .guiri .gz-muslo.gz-b { animation: gz-muslo 1s ease-in-out -0.5s infinite; }
+  .guiri .gz-a .gz-espinilla { animation: gz-espinilla 1s linear infinite; }
+  .guiri .gz-b .gz-espinilla { animation: gz-espinilla 1s linear -0.5s infinite; }
+  .guiri .gz-brazo-s.gz-a { animation: gz-braceo 1s ease-in-out -0.5s infinite; }
+  .guiri .gz-brazo-s.gz-b { animation: gz-braceo 1s ease-in-out infinite; }
 }
-/* he: map · left · right · map · where she points · map */
+/* right end 0-14% · walk left 14-40% · left end 40-56% · walk right 56-82% · right end */
+@keyframes gz-ruta {
+  0%, 14% { transform: translateX(var(--b)); }
+  40%, 56% { transform: translateX(var(--a)); }
+  82%, 100% { transform: translateX(var(--b)); }
+}
+@keyframes gz-giro {
+  0%, 13.99% { transform: scaleX(1); }
+  14%, 40% { transform: scaleX(-1); }
+  40.01%, 100% { transform: scaleX(1); }
+}
+@keyframes gz-ver-perfil {
+  0%, 13.99% { opacity: 0; } 14%, 40% { opacity: 1; } 40.01%, 55.99% { opacity: 0; }
+  56%, 82% { opacity: 1; } 82.01%, 100% { opacity: 0; }
+}
+@keyframes gz-ver-frente {
+  0%, 13.99% { opacity: 1; } 14%, 40% { opacity: 0; } 40.01%, 55.99% { opacity: 1; }
+  56%, 82% { opacity: 0; } 82.01%, 100% { opacity: 1; }
+}
+/* he: map, a look to the left · (walks) · left, right, map · (walks) · right, left, map */
 @keyframes gz-cara-el {
-  0%, 18% { transform: translate(0, 2.2px); }
-  24%, 36% { transform: translate(-3.2px, 0); }
-  42%, 54% { transform: translate(3.2px, 0); }
-  60%, 72% { transform: translate(0, 2.2px); }
-  78%, 90% { transform: translate(3.2px, 0.3px); }
-  96%, 100% { transform: translate(0, 2.2px); }
+  0%, 6% { transform: translate(0, 2.2px); }
+  9%, 40% { transform: translate(-3.2px, 0); }
+  44% { transform: translate(-3.2px, 0); }
+  47%, 50% { transform: translate(3.2px, 0); }
+  53%, 82% { transform: translate(0, 2.2px); }
+  85%, 89% { transform: translate(3.2px, 0); }
+  92%, 94% { transform: translate(-3.2px, 0); }
+  97%, 100% { transform: translate(0, 2.2px); }
 }
-@keyframes gz-cabeza-el {
-  0%, 18% { transform: rotate(0deg) translateY(1px); }
-  24%, 36% { transform: rotate(-5deg) translateY(0); }
-  42%, 54% { transform: rotate(5deg) translateY(0); }
-  60%, 72% { transform: rotate(0deg) translateY(1px); }
-  78%, 90% { transform: rotate(6deg) translateY(0); }
-  96%, 100% { transform: rotate(0deg) translateY(1px); }
-}
-@keyframes gz-plano {
-  0%, 18%, 60%, 72%, 96%, 100% { transform: rotate(0deg); }
-  24%, 36% { transform: rotate(-5deg) translateY(1px); }
-  42%, 54% { transform: rotate(4deg) translateY(1px); }
-  78%, 90% { transform: rotate(5deg) translateY(1px); }
-}
-/* she: his map · right · left · his map · points to the right and looks there · his map */
+@keyframes gz-plano { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(0.8px); } }
+/* she: his map, a look to the left · (walks) · right, left, his map · (walks) · points to
+   the right and looks there, his map */
 @keyframes gz-cara-ella {
-  0%, 18% { transform: translate(-2.6px, 1.8px); }
-  24%, 36% { transform: translate(3px, 0); }
-  42%, 54% { transform: translate(-3px, 0); }
-  60%, 70% { transform: translate(-2.6px, 1.8px); }
-  76%, 90% { transform: translate(3px, -0.3px); }
+  0%, 6% { transform: translate(-2.6px, 1.8px); }
+  9%, 40% { transform: translate(-3px, 0); }
+  43%, 46% { transform: translate(3px, 0); }
+  49%, 51% { transform: translate(-3px, 0); }
+  54%, 82% { transform: translate(-2.6px, 1.8px); }
+  85%, 92% { transform: translate(3px, -0.3px); }
   96%, 100% { transform: translate(-2.6px, 1.8px); }
 }
 @keyframes gz-cabeza-ella {
-  0%, 18% { transform: rotate(-7deg); }
-  24%, 36% { transform: rotate(5deg); }
-  42%, 54% { transform: rotate(-4deg); }
-  60%, 70% { transform: rotate(-7deg); }
-  76%, 90% { transform: rotate(6deg); }
+  0%, 6% { transform: rotate(-7deg); }
+  9%, 51% { transform: rotate(0deg); }
+  54%, 82% { transform: rotate(-7deg); }
+  85%, 92% { transform: rotate(5deg); }
   96%, 100% { transform: rotate(-7deg); }
 }
 @keyframes gz-brazo {
-  0%, 72% { transform: rotate(0deg); }
-  78% { transform: rotate(-88deg); }
-  81% { transform: rotate(-78deg); }
-  84% { transform: rotate(-88deg); }
-  87% { transform: rotate(-78deg); }
-  90% { transform: rotate(-86deg); }
+  0%, 83% { transform: rotate(0deg); }
+  86% { transform: rotate(-88deg); }
+  88% { transform: rotate(-78deg); }
+  90% { transform: rotate(-88deg); }
+  92% { transform: rotate(-80deg); }
   96%, 100% { transform: rotate(0deg); }
 }
+@keyframes gz-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.8px); } }
+@keyframes gz-muslo { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(20deg); } }
+@keyframes gz-espinilla {
+  0% { transform: rotate(0deg); } 30% { transform: rotate(6deg); } 50% { transform: rotate(18deg); }
+  75% { transform: rotate(50deg); } 100% { transform: rotate(0deg); }
+}
+@keyframes gz-braceo { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(22deg); } }
 
 /* «Entrada»: the groom of the countdown («Paseo»), small, walks in from the left along the
    foot of the church watercolour, turns his back to us at the door and takes a step inside,
