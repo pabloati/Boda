@@ -1813,7 +1813,7 @@ button {
   z-index: -1;
   pointer-events: none;
 }
-.arena-canvas.flores-lluvia { z-index: 1; }
+.arena-canvas.flores-lluvia { z-index: -1; }   /* behind the drawings and the text (the section isolates, so still over its background) */
 #locations { isolation: isolate; }   /* the falling flowers stay inside «Dónde y cuándo» */
 
 /* ========================================================
