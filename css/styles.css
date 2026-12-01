@@ -1831,7 +1831,8 @@ button {
 /* ========================================================
    WHERE & WHEN
 ======================================================== */
-/* The date under the heading, then the two venues one under the other */
+/* The date under the heading, then the two venues: one under the other on phones, side by
+   side on wider screens */
 .locations-date {
   font-size: clamp(1.25rem, 4.6vw, 1.6rem);
   color: var(--ink);
@@ -1848,11 +1849,29 @@ button {
   text-align: center;
 }
 
-.location-art { grid-row: 1; }
-  .location > .hand-label { grid-row: 2; }
-  .location > .location-name { grid-row: 3; }
-  .location > .location-address { grid-row: 4; align-self: center; }
-  .location > .text-link { grid-row: 5; justify-self: center; align-self: start; }
+/* Desktop: church and reception in two columns, in a wider column than the usual narrow one.
+   They share their rows (drawing, time, name, address, link), so the names start at the
+   same height and both "Ver en el mapa" links line up; the shorter address takes the extra
+   space. Browsers without subgrid keep the plain columns. */
+@media (min-width: 769px) {
+  #locations .container.narrow { max-width: 980px; }
+  .locations-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 56px;
+    align-items: start;
+  }
+  @supports (grid-template-rows: subgrid) {
+    .location {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+    .location > .location-art { grid-row: 1; justify-self: center; align-self: end; }
+    .location > .hand-label { grid-row: 2; }
+    .location > .location-name { grid-row: 3; }
+    .location > .location-address { grid-row: 4; align-self: center; }
+    .location > .text-link { grid-row: 5; justify-self: center; align-self: start; }
+  }
 }
 
 /* Both drawings share one box height and rest on its bottom edge, so the labels line up */
