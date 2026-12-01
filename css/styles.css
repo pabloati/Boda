@@ -357,16 +357,12 @@ button {
     mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
   }
   #main-content .has-edge[data-edge-from="extra-1"]::before { display: none; }
-  /* wide screens: the hero photo fills the width and ends at 95.5% of its height (see
-     "Wide screens" below), so its bottom 4.5% (--d) is cut off: every copy here moves
-     down by --d, and the strip is the sand between the lowest shoe (about 93.5%) and
-     that cut, 1.8% of the photo, so no shoe is ever copied */
+  /* wide screens: the hero photo fills the width (see "Wide screens" below); the sand
+     here is the same as on phones, the photo's last 5.6% (below the shoes) at full
+     width, centred like the hero. The hero ends a little above the photo's foot, so the
+     join is close but not pixel-exact. (--d stays 0: it moves the copies down if ever needed.) */
   @media (min-width: 769px) and (orientation: landscape) {
-    #main-content #extra-1 {
-      --fx: 50%;
-      --d: calc(var(--fh) * 0.045);
-      --sh: calc(var(--fh) * 0.018);
-    }
+    #main-content #extra-1 { --fx: 50%; }
   }
   #main-content #extra-1 .section-lead,
   #main-content #extra-1 .section-lead * {
