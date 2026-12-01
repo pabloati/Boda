@@ -1916,17 +1916,18 @@ button {
   height: clamp(200px, 60vw, 300px);
 }
 
-/* «Guiris»: the couple at the map's title, dressed for the street (jeans, T-shirts, caps) as
-   two tourists finding their way (index.html, .mapa-titulo). A loop of 18 s along the title's
-   row: at the right end they look at the street map he holds and around; they walk to the
-   left end (in front of the title) to see if it is that way, look around, walk back, and she
-   points further right. Each figure has two drawings: .gz-frente standing (a look to one side
-   is the face and the cap's peak sliding over the head) and .gz-perfil walking, mirrored by
-   .guiri-giro on the way left. The row is at most 520 px wide so the walk keeps its pace and
-   one step cycle (1 s) covers about the figure's height. They walk at the same time, so they
-   keep their distance (--d could delay one of them). His T-shirt is the green of the rim of the map's circles (--olive-deep,
-   .m-stop-badge) and so is her cap; his cap is terracotta.
-   With reduced motion they stand at the right end looking at the map. */
+/* «Guiris»: the bride and groom at the map's title, in their wedding clothes, finding their
+   way with a street map (index.html, .mapa-titulo; they were tourists in jeans at first). A loop
+   of 18 s along the title's row, starting at the left: they look at the map he holds and
+   around; they walk to the right end (in front of the title), where he points further on;
+   they look around and walk back, and at the left end she points the other way.
+   The whole row is mirrored (scaleX(-1) on .guiris): the rules below are written as if they
+   started at the right, so «left» in them is right on screen.
+   Each figure has two drawings: .gz-frente standing (a look to one side is the face sliding
+   over the head) and .gz-perfil walking, turned round by .guiri-giro for the way back. The row
+   is at most 520 px wide so the walk keeps its pace and one step cycle (1 s) covers about the
+   figure's height. They walk at the same time, so they keep their distance (--d could delay
+   one of them). With reduced motion they stand at the start looking at the map. */
 .mapa-titulo {
   position: relative;
   margin-bottom: 28px;
@@ -1943,7 +1944,7 @@ button {
   bottom: 0.1em;
   width: min(100%, 520px);
   height: var(--gh);
-  transform: translateX(-50%);
+  transform: translateX(-50%) scaleX(-1);
   container-type: inline-size;
   pointer-events: none;
 }
@@ -1956,8 +1957,8 @@ button {
   height: var(--gh);
   transform: translateX(var(--b));
 }
-.guiri-el { --a: 0px; --b: calc(100cqw - var(--gh) * 1.16); }
-.guiri-ella { --a: calc(var(--gh) * 0.42); --b: calc(100cqw - var(--gh) * 0.74); }
+.guiri-el { --a: calc(var(--gh) * 0.3); --b: calc(100cqw - var(--gh) * 1.16); }
+.guiri-ella { --a: calc(var(--gh) * 0.72); --b: calc(100cqw - var(--gh) * 0.74); }
 .guiri-giro { width: 100%; height: 100%; }
 .guiri svg {
   display: block;
@@ -1966,14 +1967,8 @@ button {
   overflow: visible;
   filter: drop-shadow(0 1px 1.5px rgba(40, 46, 20, 0.22));
 }
-.guiri-verde { fill: var(--olive-deep); }
-.guiri-verde-l { stroke: var(--olive-deep); }
-.guiri-el .guiri-gorra { fill: var(--terracotta); }
-.guiri-el .guiri-visera { fill: var(--terracotta-deep); }
-.guiri-ella .guiri-gorra { fill: var(--olive-deep); }
-.guiri-ella .guiri-visera { fill: #4f5233; }
-
 .guiri .gz-perfil { opacity: 0; }
+.guiri .gz-senala { opacity: 0; }
 .guiri-el .guiri-cara { transform: translate(0, 2.2px); }
 .guiri-ella .guiri-cara { transform: translate(-2.6px, 1.8px); }
 .guiri-ella .guiri-cabeza { transform: rotate(-7deg); }
@@ -1988,6 +1983,10 @@ button {
   .guiri-ella .guiri-cara { animation: gz-cara-ella 18s ease-in-out var(--d) infinite both; }
   .guiri-ella .guiri-cabeza { animation: gz-cabeza-ella 18s ease-in-out var(--d) infinite both; }
   .guiri-ella .guiri-brazo { animation: gz-brazo 18s ease-in-out var(--d) infinite both; }
+  .guiri-el .gz-senala { animation: gz-senala 18s ease-in-out var(--d) infinite both; }
+  .guiri-el .gz-sujeta { animation: gz-sujeta 18s linear var(--d) infinite both; }
+  .guiri .gz-falda { animation: pz-falda 1s ease-in-out infinite; }
+  .guiri .gz-velo { animation: pz-velo 0.5s ease-in-out infinite; }
   /* the steps: leg a and arm b together, half a cycle away from leg b and arm a */
   .guiri .gz-bote { animation: gz-bote 0.5s ease-out infinite; }
   .guiri .gz-muslo.gz-a { animation: gz-muslo 1s ease-in-out infinite; }
@@ -2016,33 +2015,46 @@ button {
   0%, 13.99% { opacity: 1; } 14%, 40% { opacity: 0; } 40.01%, 55.99% { opacity: 1; }
   56%, 82% { opacity: 0; } 82.01%, 100% { opacity: 1; }
 }
-/* he: map, a look to the left · (walks) · left, right, map · (walks) · right, left, map */
+/* he: map, a look to the left · (walks) · points to the left and looks there, map · (walks) ·
+   right, left, map */
 @keyframes gz-cara-el {
   0%, 6% { transform: translate(0, 2.2px); }
-  9%, 40% { transform: translate(-3.2px, 0); }
-  44% { transform: translate(-3.2px, 0); }
-  47%, 50% { transform: translate(3.2px, 0); }
-  53%, 82% { transform: translate(0, 2.2px); }
+  9%, 52% { transform: translate(-3.2px, 0); }
+  55%, 82% { transform: translate(0, 2.2px); }
   85%, 89% { transform: translate(3.2px, 0); }
   92%, 94% { transform: translate(-3.2px, 0); }
   97%, 100% { transform: translate(0, 2.2px); }
 }
+/* his pointing arm takes the place of the one on the map while he points */
+@keyframes gz-senala {
+  0%, 41.99% { opacity: 0; transform: rotate(25deg); }
+  42% { opacity: 1; transform: rotate(25deg); }
+  44.5% { transform: rotate(88deg); }
+  46.5% { transform: rotate(78deg); }
+  48.5% { transform: rotate(88deg); }
+  50.5% { transform: rotate(80deg); }
+  53% { opacity: 1; transform: rotate(25deg); }
+  53.01%, 100% { opacity: 0; transform: rotate(25deg); }
+}
+@keyframes gz-sujeta {
+  0%, 41.99% { opacity: 1; } 42%, 53% { opacity: 0; } 53.01%, 100% { opacity: 1; }
+}
 @keyframes gz-plano { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(0.8px); } }
-/* she: his map, a look to the left · (walks) · right, left, his map · (walks) · points to
-   the right and looks there, his map */
+/* she: his map, a look to the left · (walks) · a look to the right, then where he points,
+   his map · (walks) · points to the right and looks there, his map */
 @keyframes gz-cara-ella {
   0%, 6% { transform: translate(-2.6px, 1.8px); }
   9%, 40% { transform: translate(-3px, 0); }
-  43%, 46% { transform: translate(3px, 0); }
-  49%, 51% { transform: translate(-3px, 0); }
-  54%, 82% { transform: translate(-2.6px, 1.8px); }
+  41.500%, 43% { transform: translate(3px, 0); }
+  45.500%, 52% { transform: translate(-3px, 0); }
+  55%, 82% { transform: translate(-2.6px, 1.8px); }
   85%, 92% { transform: translate(3px, -0.3px); }
   96%, 100% { transform: translate(-2.6px, 1.8px); }
 }
 @keyframes gz-cabeza-ella {
   0%, 6% { transform: rotate(-7deg); }
-  9%, 51% { transform: rotate(0deg); }
-  54%, 82% { transform: rotate(-7deg); }
+  9%, 52% { transform: rotate(0deg); }
+  55%, 82% { transform: rotate(-7deg); }
   85%, 92% { transform: rotate(5deg); }
   96%, 100% { transform: rotate(-7deg); }
 }
