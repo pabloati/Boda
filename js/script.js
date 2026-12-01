@@ -681,7 +681,9 @@
       // the way takes 2 s less than that, and then 40% more so the
       // dance is not rushed, never under 17 s (on phones the steps get shorter instead)
       const steps = Math.max(3, Math.round((half + figW * 0.25) / (figH * 0.62)));
-      const total = Math.max(17, (steps * 0.84 - 2) * 1.4);
+      // phones dance a shorter routine (css/styles.css, «Paseo» on phones) and meet sooner
+      const phone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+      const total = phone ? 11 : Math.max(17, (steps * 0.84 - 2) * 1.4);
       const n = Math.max(3, Math.round(total / 0.72));
       paseo.style.setProperty('--n', String(n));
       paseo.style.setProperty('--ciclo', (total / n).toFixed(3) + 's');
