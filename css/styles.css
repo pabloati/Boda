@@ -1203,19 +1203,30 @@ button {
    the bottom right. The layer is one tile bigger up and to the left and slides by exactly
    one tile (400px right, 200px down: the direction the strata run in), then starts
    again: the same picture, so the loop never shows. Moved with transform, so the browser
-   slides it without redrawing it. Still for those who ask for less motion. */
-.historia::before {
+   slides it without redrawing it. Still for those who ask for less motion.
+   The torn-edge rules above also use ::before on sections (.has-edge::before: a 14px strip,
+   the paper tile with !important, and hidden when the section above tears its own edge),
+   so this rule is stronger (#main-content #intro) and sets everything they touch. */
+#main-content #intro::before {
   content: "";
+  display: block;
   position: absolute;
   top: -200px;
   left: -400px;
   right: 0;
   bottom: 0;
+  height: auto;
   z-index: -1;
   pointer-events: none;
-  background:
+  -webkit-mask: none;
+  mask: none;
+  background-color: transparent;
+  background-image:
     linear-gradient(rgba(255, 251, 240, 0.4), rgba(255, 251, 240, 0.4)),
-    url('../assets/patron-historia.svg') repeat 0 0 / 400px 200px;
+    url('../assets/patron-historia.svg') !important;
+  background-repeat: no-repeat, repeat !important;
+  background-size: auto, 400px 200px !important;
+  background-position: 0 0, 0 0;
   will-change: transform;
   animation: historia-river 32s linear infinite;
 }
@@ -1226,7 +1237,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .historia::before { animation: none; }
+  #main-content #intro::before { animation: none; }
 }
 
 
