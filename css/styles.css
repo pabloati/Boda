@@ -209,14 +209,18 @@ button {
 
 /* «Nuestra historia» meets the countdown along a straight line covered by a climbing vine
    with small white flowers (assets/enredadera.svg, a 300 x 44 strip that repeats across),
-   half over each section; no torn edge. «Nuestra historia» stays above the countdown
-   (its --edge-z), so the vine shows over both. */
-.historia.is-torn-below {
-  margin-bottom: 0;
-  -webkit-mask: none;
-  mask: none;
+   half over each section; no torn edge on either side, whatever the edge script decides
+   (hence the ids and !important). «Nuestra historia» stays above the countdown, so the
+   vine shows over both. */
+#main-content #intro {
+  margin-bottom: 0 !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  z-index: var(--edge-z, 1);   /* the edge script's order: over the countdown, under «Frase» above */
 }
-.historia.is-torn-below::after {
+#main-content #intro + #countdown::before { display: none !important; }
+#main-content #intro + #countdown { box-shadow: none; }
+#main-content #intro::after {
   content: "";
   position: absolute;
   left: 0;
