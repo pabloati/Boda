@@ -204,6 +204,25 @@ button {
   -webkit-mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
   mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
 }
+/* «Nuestra historia» (blue, like water) ends not in a torn edge but in a shoreline: wide,
+   uneven, rounded waves 28px deep, like a river's edge on the sand of the countdown, with
+   a thin line of white foam along it. The wave strip is 600px wide and repeats; it
+   starts and ends at the same height and slope, so the joins do not show. */
+.historia.is-torn-below {
+  margin-bottom: -28px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V14C570 14 530 24 480 16C450 11 420 5 380 11C340 17 310 27 262 22C222 18 192 7 150 8C110 9 82 21 42 18C24 16.6 10 14 0 14Z'/%3E%3C/svg%3E") repeat-x 0 100% / 600px 28px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 27px);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V14C570 14 530 24 480 16C450 11 420 5 380 11C340 17 310 27 262 22C222 18 192 7 150 8C110 9 82 21 42 18C24 16.6 10 14 0 14Z'/%3E%3C/svg%3E") repeat-x 0 100% / 600px 28px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 27px);
+}
+.historia.is-torn-below::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='28' preserveAspectRatio='none'%3E%3Cpath d='M600 14C570 14 530 24 480 16C450 11 420 5 380 11C340 17 310 27 262 22C222 18 192 7 150 8C110 9 82 21 42 18C24 16.6 10 14 0 14' fill='none' stroke='%23ffffff' stroke-opacity='0.6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 100% / 600px 28px;
+}
 .has-edge[data-edge-from="intro"]::before,
 .has-edge[data-edge-from="countdown"]::before { display: none; }
 
