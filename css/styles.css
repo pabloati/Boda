@@ -937,11 +937,22 @@ button {
    shade coming down from there (as on phones). */
 @media (min-width: 769px) and (orientation: landscape) {
   :root { --veil-h: 100%; }
-  /* the bottom of the screen is always at 95.5% of the photo's height (just below the
-     lowest shoe, which ends at about 93.5%), whatever the screen's shape: the photo is
-     100vw wide and 133.33vw tall, so its top goes at 100svh - 0.955 x 133.33vw */
-  .hero-photo img { object-position: 50% 92%; object-position: 50% calc(100svh - 127.33vw); }
-  .card-back { background-position: 50% 92%; }
+  /* the bottom of the screen is always at 93.5% of the photo's height, flush with the
+     bottom of the lowest shoe, whatever the screen's shape: the photo is 100vw wide and
+     133.33vw tall, so its top goes at 100svh - 0.935 x 133.33vw */
+  .hero-photo img { object-position: 50% 88%; object-position: 50% calc(100svh - 124.67vw); }
+  .card-back { background-position: 50% 88%; }
+  /* "Desliza" at the bottom of the screen, centred; it fades as the page moves on */
+  .hero-content,
+  .card-back-content { position: static; }
+  .veil-sheet .scroll-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    opacity: calc(1 - var(--veil-p, 0) * 5);
+  }
+  .card-back .veil-sheet .scroll-indicator { bottom: calc(14px * var(--s)); }
   .hero-veil .veil-sheet {
     align-items: flex-start;
     padding-top: 6vh;
