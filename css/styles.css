@@ -949,6 +949,55 @@ button {
   background: var(--paper);
 }
 
+/* Phones and portrait screens: when the browser bar hides while scrolling, the screen grows
+   past 100svh and, under the pinned photo, the hero's own background used to show as a gap
+   before «Frase». That part of the hero (from 100svh to its end) is painted with the same sand
+   as «Frase» (#extra-1 below: the photo's bottom strip in bands, alternately upside down and
+   upright, starting upside down under the photo), so the photo seems to go straight on into
+   the quote. ::before holds the upside-down bands (flipped layer), ::after the upright ones. */
+@media (max-width: 768px), (orientation: portrait) {
+  .hero-section {
+    --fw: max(100vw, 75svh);         /* the photo's width on screen, as in the stage */
+    --fh: calc(var(--fw) * 4 / 3);
+    --sh: calc(var(--fh) * 0.056);
+    --fx: 40%;
+  }
+  .hero-section::before,
+  .hero-section::after {
+    content: "";
+    position: absolute;
+    top: 100vh;
+    top: 100svh;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #cd8a4e;
+    background-image: url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg');
+    background-repeat: no-repeat;
+    background-size: var(--fw) var(--fh);
+  }
+  .hero-section::before {
+    transform: scaleY(-1);
+    background-position:
+      left var(--fx) bottom calc(var(--sh) * 6),
+      left var(--fx) bottom calc(var(--sh) * 4),
+      left var(--fx) bottom calc(var(--sh) * 2),
+      left var(--fx) bottom 0px;
+  }
+  .hero-section::after {
+    background-color: transparent;
+    background-position:
+      left var(--fx) top calc(var(--sh) * 2 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 4 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 6 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 8 - var(--fh));
+    -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
+    mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
+  }
+}
+
 .hero-stage {
   position: sticky;
   top: 0;
