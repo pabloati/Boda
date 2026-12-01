@@ -207,20 +207,25 @@ button {
 .has-edge[data-edge-from="intro"]::before,
 .has-edge[data-edge-from="countdown"]::before { display: none; }
 
-/* «Nuestra historia» meets the countdown along a straight line covered by a climbing vine
-   with small white flowers (assets/enredadera.svg, a 300 x 44 strip that repeats across),
-   half over each section; no torn edge on either side, whatever the edge script decides
-   (hence the ids and !important). «Nuestra historia» stays above the countdown, so the
-   vine shows over both. */
-#main-content #intro {
+/* Where «Nuestra historia» and the countdown meet (in either order: the editor can move
+   them), a straight line covered by a climbing vine with small white flowers
+   (assets/enredadera.svg, a 300 x 44 strip that repeats across), half over each section,
+   instead of the torn edge. js/script.js (10d) marks the lower one with
+   data-edge-from="<id of the upper>"; :has() finds the upper one from it. The upper one
+   keeps its --edge-z, so it lies over the lower one and the vine shows over both. */
+#main-content:has(> #intro[data-edge-from="countdown"]) > #countdown,
+#main-content:has(> #countdown[data-edge-from="intro"]) > #intro {
   margin-bottom: 0 !important;
   -webkit-mask: none !important;
   mask: none !important;
-  z-index: var(--edge-z, 1);   /* the edge script's order: over the countdown, under «Frase» above */
+  z-index: var(--edge-z, 1);
 }
-#main-content #intro + #countdown::before { display: none !important; }
-#main-content #intro + #countdown { box-shadow: none; }
-#main-content #intro::after {
+#main-content > #intro[data-edge-from="countdown"],
+#main-content > #countdown[data-edge-from="intro"] { box-shadow: none; }
+#main-content > #intro[data-edge-from="countdown"]::before,
+#main-content > #countdown[data-edge-from="intro"]::before { display: none !important; }
+#main-content:has(> #intro[data-edge-from="countdown"]) > #countdown::after,
+#main-content:has(> #countdown[data-edge-from="intro"]) > #intro::after {
   content: "";
   position: absolute;
   left: 0;
