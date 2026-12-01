@@ -962,7 +962,7 @@
     };
 
     // a limb in two pieces (thigh and shin, or upper arm and forearm) as one thick stroke
-    // with round ends and a round bend: start point, then each piece's angle from straight
+    // with round ends and a round joint: start point, then each piece's angle from straight
     // down (positive = towards where the figure faces)
     const limb = function (c, dir, x0, y0, a1, l1, a2, l2, w) {
       const x1 = x0 + dir * Math.sin(a1) * l1, y1 = y0 + Math.cos(a1) * l1;
@@ -970,7 +970,8 @@
       c.lineWidth = w;
       c.beginPath();
       c.moveTo(x0, y0);
-      c.quadraticCurveTo(x1, y1, x2, y2);   // a soft knee or elbow rather than a corner
+      c.lineTo(x1, y1);   // through the knee or elbow itself, so the bend shows;
+      c.lineTo(x2, y2);   // the thick line with round joins keeps it soft
       c.stroke();
       return { x: x2, y: y2, a: a2 };
     };
@@ -1002,8 +1003,11 @@
         const half = hipY * 0.52;
         [0, Math.PI].forEach(function (off) {
           const p = phase + off;
-          const thigh = amp * Math.sin(p);
-          const knee = walk * 0.55 * Math.max(0, Math.cos(p));
+          // a human step: the thigh swings a little further forward than back; the knee
+          // folds well up while the leg swings through (most just after it leaves the
+          // ground) and gives a little as the foot takes the weight
+          const thigh = amp * (0.9 * Math.sin(p) + 0.1);
+          const knee = walk * (1.05 * Math.pow(Math.max(0, Math.cos(p + 0.35)), 1.3) + 0.18 * Math.max(0, Math.sin(p)));
           const foot = limb(c, dir, 0, -hipY, thigh, half, thigh - knee, half, h * 0.09);
           c.beginPath();
           c.ellipse(foot.x + X(0.035), Math.min(foot.y, 0) - h * 0.022, h * 0.062, h * 0.032, dir * (foot.a * 0.4), 0, Math.PI * 2);
@@ -1047,9 +1051,11 @@
       const armW = h * (woman ? 0.055 : 0.07);
       const up = h * 0.15, fore = h * 0.15;
       [0, Math.PI].forEach(function (off, i) {
-        const p = phase + off;
-        let a1 = -amp * 0.75 * Math.sin(p);
-        let a2 = a1 + 0.25 + walk * 0.25 * Math.max(0, -Math.sin(p));
+        // loose arms: a wide swing against the legs, trailing them a little, and the
+        // forearm bending more as the arm comes forward, then hanging as it goes back
+        const p = phase + off - 0.3;
+        let a1 = -amp * 0.95 * Math.sin(p);
+        let a2 = a1 + 0.3 + walk * (0.15 + 0.5 * Math.max(0, -Math.sin(p)));
         if (i === 0) { a1 = a1 * (1 - hug) + 0.95 * hug; a2 = a2 * (1 - hug) + 1.7 * hug; }
         limb(c, dir, dir * h * 0.01, -shY + h * 0.035, a1, up, a2, fore, armW);
       });
