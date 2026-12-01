@@ -29,21 +29,21 @@
     <!-- large soft shadowed areas, like the folds of the canyon walls turning away from the light -->
     <filter id="shade" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.005" numOctaves="2" seed="21" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 0.78  0 0 0 0 0.44  0 0 0 0 0.20  -1.4 0 0 0 0.70"/>
+      <feColorMatrix values="0 0 0 0 0.34  0 0 0 0 0.50  0 0 0 0 0.72  -1.4 0 0 0 0.70"/>
     </filter>
     <!-- sand grain -->
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 0.76  0 0 0 0 0.54  0 0 0 0 0.24  0.65 0 0 0 -0.25"/>
+      <feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.52  0 0 0 0 0.72  0.65 0 0 0 -0.25"/>
     </filter>
     <!-- large soft light patches, like the glow on the rock -->
     <filter id="glow" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.005 0.01" numOctaves="2" seed="3" stitchTiles="stitch"/>
-      <feColorMatrix values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.84  1.6 0 0 0 -0.60"/>
+      <feColorMatrix values="0 0 0 0 0.94  0 0 0 0 0.97  0 0 0 0 1  1.6 0 0 0 -0.60"/>
     </filter>
   </defs>
 
-  <rect width="400" height="200" fill="#fde6ab"/>
+  <rect width="400" height="200" fill="#9fc6ec"/>
   <rect width="400" height="200" filter="url(#shade)"/>
   <rect width="400" height="200" filter="url(#glow)"/>
 
@@ -53,7 +53,7 @@
     <g fill="none" stroke-linecap="round" transform="translate(0 -300)">
       <!-- broad blurred shadow bands that follow the strata, like the rounded folds
            of the rock (one wide and one narrow every 100 px) -->
-      <g stroke="#c4743a" filter="url(#soft)">
+      <g stroke="#4f7fb3" filter="url(#soft)">
         <use xlink:href="#a" href="#a" y="35"  stroke-width="26" opacity="0.16"/>
         <use xlink:href="#b" href="#b" y="85"  stroke-width="12" opacity="0.10"/>
         <use xlink:href="#a" href="#a" y="135" stroke-width="26" opacity="0.16"/>
@@ -67,7 +67,7 @@
         <use xlink:href="#a" href="#a" y="535" stroke-width="26" opacity="0.16"/>
         <use xlink:href="#b" href="#b" y="585" stroke-width="12" opacity="0.10"/>
       </g>
-      <g stroke="#d8944e" opacity="0.8">
+      <g stroke="#5d8dc2" opacity="0.8">
         <use xlink:href="#a" href="#a" y="0"   stroke-width="0.8" opacity="0.36"/>
         <use xlink:href="#b" href="#b" y="10"  stroke-width="0.5" opacity="0.22"/>
         <use xlink:href="#a" href="#a" y="20"  stroke-width="1.0" opacity="0.32"/>
