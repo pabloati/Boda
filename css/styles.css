@@ -207,6 +207,15 @@ button {
 .has-edge[data-edge-from="intro"]::before,
 .has-edge[data-edge-from="countdown"]::before { display: none; }
 
+/* The hero (a <header>, so 10d skips it) ends in the same torn edge over the section below:
+   the photo hangs 14px over it, cut with the torn shape. */
+#hero {
+  z-index: 20;
+  margin-bottom: -14px;
+  -webkit-mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
+  mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
+}
+
 /* Script heading with a soft wash behind it, like a watercolour blot */
 .h-script {
   position: relative;
