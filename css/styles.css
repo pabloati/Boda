@@ -292,14 +292,15 @@ button {
    photo whose bottom edge sits at the band's end; the copies are stacked so each
    band shows only its own strip (the copy ending highest is on top).
    Dark text on the sand. #main-content so it wins over the editor's background.
-   On every screen now: the hero shows the canyon photo everywhere, always with its
-   foot at the bottom of the screen (object-position 40% 100% when wider than the photo). */
+   On every screen now: the hero shows the canyon photo everywhere. On wide screens it
+   fills the width and a little of its foot is cut off (--d, set further down). */
 @media all {
   #main-content #extra-1 {
     --fw: max(100vw, 75svh);            /* width of the hero photo on screen */
     --fh: calc(var(--fw) * 4 / 3);      /* its height (3:4 photo) */
     --sh: calc(var(--fh) * 0.056);      /* the sand strip: last 5.6% of the photo */
     --fx: 40%;                          /* its horizontal place, as the hero's object-position */
+    --d: 0px;                           /* how much of the photo's bottom the hero cuts off */
     position: relative;
     isolation: isolate;
     background: #cd8a4e;   /* the sand's own colour: it only shows in the torn edge over the next section */
@@ -319,18 +320,18 @@ button {
   #main-content #extra-1::before {
     transform: scaleY(-1);
     background-position:
-      left var(--fx)bottom calc(var(--sh) * 6),
-      left var(--fx)bottom calc(var(--sh) * 4),
-      left var(--fx)bottom calc(var(--sh) * 2),
-      left var(--fx)bottom 0px;
+      left var(--fx) bottom calc(var(--sh) * 6 - var(--d)),
+      left var(--fx) bottom calc(var(--sh) * 4 - var(--d)),
+      left var(--fx) bottom calc(var(--sh) * 2 - var(--d)),
+      left var(--fx) bottom calc(0px - var(--d));
   }
   /* bands 1, 3, 5, 7 (upright): each copy ends at the bottom of its band */
   #main-content #extra-1::after {
     background-position:
-      left var(--fx)top calc(var(--sh) * 2 - var(--fh)),
-      left var(--fx)top calc(var(--sh) * 4 - var(--fh)),
-      left var(--fx)top calc(var(--sh) * 6 - var(--fh)),
-      left var(--fx)top calc(var(--sh) * 8 - var(--fh));
+      left var(--fx) top calc(var(--sh) * 2 - var(--fh) + var(--d)),
+      left var(--fx) top calc(var(--sh) * 4 - var(--fh) + var(--d)),
+      left var(--fx) top calc(var(--sh) * 6 - var(--fh) + var(--d)),
+      left var(--fx) top calc(var(--sh) * 8 - var(--fh) + var(--d));
     -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
     mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
   }
@@ -356,11 +357,11 @@ button {
     mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
   }
   #main-content .has-edge[data-edge-from="extra-1"]::before { display: none; }
-  /* wide screens: the hero shows the whole photo as a centred column, full height
-     (see "Wide screens" below), so the sand follows that column; at its sides the
-     section's own sand colour carries on from the blurred photo above */
+  /* wide screens: the hero photo fills the width and is placed at 96% of its height
+     (see "Wide screens" below), so the bottom --d of it is cut off: every copy here
+     moves down by --d, and the strip used is the one just above the cut */
   @media (min-width: 769px) and (orientation: landscape) {
-    #main-content #extra-1 { --fw: 75svh; --fx: 50%; }
+    #main-content #extra-1 { --fx: 50%; --d: calc((var(--fh) - 100svh) * 0.04); }
   }
   #main-content #extra-1 .section-lead,
   #main-content #extra-1 .section-lead * {
@@ -928,27 +929,15 @@ button {
   .hero-veil .veil-sheet { align-items: flex-start; }
 }
 
-/* Wide screens: the canyon photo is taller than the screen is wide, so it is shown
-   whole (heads and feet), full height, as a centred column; the sides are the same
-   photo enlarged and blurred. The letters go centred at the top, over the rock, with
-   the shade coming down from there (as on phones). */
+/* Wide screens: the canyon photo fills the whole width, so only a band of its height
+   shows; the band is taken low (object-position 96%), with the couple from their
+   heads to their feet and a little of the sand cut off at the bottom («Frase» takes
+   that into account). The letters go centred at the top, over the rock, with the
+   shade coming down from there (as on phones). */
 @media (min-width: 769px) and (orientation: landscape) {
   :root { --veil-h: 100%; }
-  .hero-photo img { object-fit: contain; object-position: 50% 100%; position: relative; }
-  .hero-photo::before {
-    content: "";
-    position: absolute;
-    inset: -60px;
-    background: url('../assets/hero-mobile.jpg') 50% 100% / cover no-repeat;
-    filter: blur(28px) brightness(0.92);
-  }
-  .card-back {
-    background:
-      url('../assets/hero-mobile.jpg') 50% 100% / contain no-repeat,
-      linear-gradient(rgba(28, 26, 20, 0.12), rgba(28, 26, 20, 0.12)),
-      url('../assets/hero-mobile.jpg') 50% 100% / cover no-repeat,
-      var(--olive-deep);
-  }
+  .hero-photo img { object-position: 50% 96%; }
+  .card-back { background-position: 50% 96%; }
   .hero-veil .veil-sheet {
     align-items: flex-start;
     padding-top: 6vh;
