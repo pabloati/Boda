@@ -281,7 +281,8 @@ button {
    before it), 3px larger, in a wider column; the reference stays on the line below */
 @media (min-width: 769px) {
   #extra-1 .container.narrow { max-width: 1040px; }
-  #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 18px); }
+  #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 22px); }
+  #extra-1 .frase-cita { font-size: calc(1.2rem + 13px); }
   #extra-1 .section-lead br:first-of-type { display: none; }
 }
 
