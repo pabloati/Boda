@@ -2076,7 +2076,7 @@ button {
   font-family: var(--font-serif);
   font-size: 1.05rem;
   color: var(--ink);
-  background-color: #fbf9f3;
+  background-color: #d1fdbf;   /* a light green (2026-12-01): the fields of the RSVP form and the playlist */
   border: 1px solid var(--paper-line);
   border-radius: 2px;
   outline: none;
@@ -3401,9 +3401,9 @@ html.rsvp-modal-open { overflow: hidden; }
   z-index: 3;
   display: flex;
   align-items: stretch;
-  background: var(--paper);
+  background: #f4f1e6;   /* the map's own ground (the --paper of .mapa-canvas) */
   border: 1px solid var(--frame);
-  box-shadow: 0 0 0 4px var(--paper);
+  box-shadow: 0 0 0 4px var(--paper);   /* the gap it opens in the frame keeps the page's colour */
 }
 
 .mapa-tool,
