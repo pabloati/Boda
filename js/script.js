@@ -793,10 +793,10 @@
     const paseoMeasure = function () {
       const half = paseo.clientWidth / 2;
       paseo.style.setProperty('--from', (-half) + 'px');
-      // the dance (css/styles.css, «Paseo», the short routine) takes 5.5 s on phones and 6.5 s
+      // the dance (css/styles.css, «Paseo», the short routine) takes 4.5 s on phones and 5.5 s
       // on wider screens, where the way is longer; the step cycles are about 0.5 s each
       const phone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-      const total = phone ? 5.5 : 6.5;
+      const total = phone ? 4.5 : 5.5;
       paseoTotal = total;
       const n = Math.max(3, Math.round(total / 0.5));
       paseo.style.setProperty('--n', String(n));
