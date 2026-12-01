@@ -993,46 +993,58 @@
       c.lineJoin = 'round';
 
       const hipY = woman ? h * 0.46 : h * 0.48;
-      const shY = woman ? h * 0.77 : h * 0.8;
-      const legW = h * (woman ? 0.055 : 0.075);
-      const half = hipY * 0.52;   // thigh and shin
-      // legs: the thigh swings; the knee bends as the leg comes forward; each foot ends in a shoe
-      [0, Math.PI].forEach(function (off) {
-        const p = phase + off;
-        const thigh = amp * Math.sin(p);
-        const knee = walk * 0.55 * Math.max(0, Math.cos(p));
-        const foot = limb(c, dir, 0, -hipY, thigh, half, thigh - knee, half, legW);
-        c.beginPath();
-        c.ellipse(foot.x + dir * h * 0.03, Math.min(foot.y, 0) - h * 0.018, h * 0.05, h * 0.026, dir * (foot.a * 0.4), 0, Math.PI * 2);
-        c.fill();
-      });
+      const shY = woman ? h * 0.75 : h * 0.77;
+      const X = function (v) { return dir * v * h; };   // x in heights, towards where the figure faces
+      const Y = function (v) { return -v * h; };        // y in heights above the feet
 
-      // body: a rounded jacket for him, a dress for her that flares and sways a little
-      c.beginPath();
-      if (woman) {
-        const sway = h * 0.02 * walk * Math.sin(phase);
-        c.moveTo(-h * 0.04, -shY - h * 0.012);
-        c.quadraticCurveTo(-h * 0.105, -shY - h * 0.005, -h * 0.098, -shY + h * 0.07);
-        c.quadraticCurveTo(-h * 0.065, -h * 0.58, -h * 0.07, -h * 0.53);
-        c.quadraticCurveTo(-h * 0.15 + sway, -h * 0.42, -h * 0.19 + sway, -h * 0.3);
-        c.quadraticCurveTo(sway, -h * 0.255, h * 0.19 + sway, -h * 0.3);
-        c.quadraticCurveTo(h * 0.15 + sway, -h * 0.42, h * 0.07, -h * 0.53);
-        c.quadraticCurveTo(h * 0.065, -h * 0.58, h * 0.098, -shY + h * 0.07);
-        c.quadraticCurveTo(h * 0.105, -shY - h * 0.005, h * 0.04, -shY - h * 0.012);
+      if (!woman) {
+        // trousers: the thigh swings, the knee bends as the leg comes forward, a round shoe at the end
+        const half = hipY * 0.52;
+        [0, Math.PI].forEach(function (off) {
+          const p = phase + off;
+          const thigh = amp * Math.sin(p);
+          const knee = walk * 0.55 * Math.max(0, Math.cos(p));
+          const foot = limb(c, dir, 0, -hipY, thigh, half, thigh - knee, half, h * 0.09);
+          c.beginPath();
+          c.ellipse(foot.x + X(0.035), Math.min(foot.y, 0) - h * 0.022, h * 0.062, h * 0.032, dir * (foot.a * 0.4), 0, Math.PI * 2);
+          c.fill();
+        });
+        // the seat, joining the legs to the coat
+        c.beginPath();
+        c.ellipse(0, Y(0.47), h * 0.1, h * 0.06, 0, 0, Math.PI * 2);
+        c.fill();
+        // a morning coat (semichaqué): round shoulders, closed at the waist, cut away
+        // towards the back into a short rounded tail
+        c.beginPath();
+        c.moveTo(X(0.04), Y(0.785));
+        c.bezierCurveTo(X(0.13), Y(0.79), X(0.15), Y(0.74), X(0.14), Y(0.66));
+        c.bezierCurveTo(X(0.13), Y(0.58), X(0.12), Y(0.55), X(0.1), Y(0.52));
+        c.bezierCurveTo(X(0.06), Y(0.47), X(0.0), Y(0.44), X(-0.05), Y(0.37));
+        c.bezierCurveTo(X(-0.08), Y(0.32), X(-0.13), Y(0.3), X(-0.14), Y(0.36));
+        c.bezierCurveTo(X(-0.15), Y(0.47), X(-0.15), Y(0.6), X(-0.14), Y(0.66));
+        c.bezierCurveTo(X(-0.15), Y(0.74), X(-0.13), Y(0.79), X(-0.04), Y(0.785));
+        c.closePath();
+        c.fill();
       } else {
-        c.moveTo(-h * 0.05, -shY - h * 0.015);
-        c.quadraticCurveTo(-h * 0.135, -shY - h * 0.01, -h * 0.128, -shY + h * 0.065);
-        c.quadraticCurveTo(-h * 0.115, -hipY + h * 0.07, -h * 0.095, -hipY + h * 0.005);
-        c.quadraticCurveTo(0, -hipY - h * 0.03, h * 0.095, -hipY + h * 0.005);
-        c.quadraticCurveTo(h * 0.115, -hipY + h * 0.07, h * 0.128, -shY + h * 0.065);
-        c.quadraticCurveTo(h * 0.135, -shY - h * 0.01, h * 0.05, -shY - h * 0.015);
+        // a wedding dress down to the floor: fitted to the waist, then a full skirt with a
+        // short train behind; the front of the hem moves with each step
+        const kick = 0.035 * walk * Math.sin(phase);
+        c.beginPath();
+        c.moveTo(X(0.035), Y(0.765));
+        c.bezierCurveTo(X(0.1), Y(0.77), X(0.115), Y(0.72), X(0.1), Y(0.67));
+        c.bezierCurveTo(X(0.085), Y(0.62), X(0.065), Y(0.6), X(0.07), Y(0.56));
+        c.bezierCurveTo(X(0.12), Y(0.45), X(0.2 + kick), Y(0.2), X(0.22 + kick), Y(0.0));
+        c.bezierCurveTo(X(0.1), Y(-0.012), X(-0.2), Y(-0.012), X(-0.34), Y(0.0));
+        c.bezierCurveTo(X(-0.25), Y(0.08), X(-0.12), Y(0.35), X(-0.07), Y(0.56));
+        c.bezierCurveTo(X(-0.065), Y(0.6), X(-0.085), Y(0.62), X(-0.1), Y(0.67));
+        c.bezierCurveTo(X(-0.115), Y(0.72), X(-0.1), Y(0.77), X(-0.035), Y(0.765));
+        c.closePath();
+        c.fill();
       }
-      c.closePath();
-      c.fill();
 
       // arms: swinging against the legs with a soft elbow; in the kiss the front one goes
       // forward round the other's waist
-      const armW = h * (woman ? 0.042 : 0.055);
+      const armW = h * (woman ? 0.055 : 0.07);
       const up = h * 0.15, fore = h * 0.15;
       [0, Math.PI].forEach(function (off, i) {
         const p = phase + off;
@@ -1042,30 +1054,35 @@
         limb(c, dir, dir * h * 0.01, -shY + h * 0.035, a1, up, a2, fore, armW);
       });
 
-      // neck and head (with a little hair for him, long hair falling behind for her)
-      const headY = woman ? -h * 0.875 : -h * 0.9;
-      const r = h * (woman ? 0.072 : 0.078);
-      c.lineWidth = h * 0.05;
+      // neck and a big round head (cartoon proportions): a little hair for him; for her,
+      // a bun at the back and a veil falling from it down her back, half see-through
+      const headY = woman ? -h * 0.86 : -h * 0.88;
+      const r = h * (woman ? 0.09 : 0.095);
+      c.lineWidth = h * 0.06;
       c.beginPath();
       c.moveTo(0, -shY);
-      c.lineTo(dir * h * 0.008, headY + r * 0.5);
+      c.lineTo(X(0.008), headY + r * 0.5);
       c.stroke();
       c.beginPath();
-      c.ellipse(dir * h * 0.006, headY, r * 0.95, r, 0, 0, Math.PI * 2);
+      c.ellipse(X(0.006), headY, r * 0.96, r, 0, 0, Math.PI * 2);
       c.fill();
       if (woman) {
         c.beginPath();
-        c.ellipse(-dir * h * 0.02, headY - r * 0.15, r * 1.12, r * 1.08, 0, 0, Math.PI * 2);   // the top of the hair, a little fuller than the head
+        c.arc(X(-0.075), headY - r * 0.35, r * 0.48, 0, Math.PI * 2);   // the bun
         c.fill();
+        const flow = 0.02 * walk * Math.sin(phase * 0.5);
+        c.save();
+        c.globalAlpha = 0.5;
         c.beginPath();
-        c.moveTo(-dir * h * 0.02, headY - r * 0.4);
-        c.quadraticCurveTo(-dir * h * 0.12, headY + h * 0.02, -dir * h * 0.09 - dir * h * 0.015 * walk * Math.sin(phase), headY + h * 0.17);
-        c.quadraticCurveTo(-dir * h * 0.04, headY + h * 0.12, -dir * h * 0.01, headY + r * 0.6);
+        c.moveTo(X(-0.06), headY - r * 0.75);
+        c.bezierCurveTo(X(-0.2 - flow), headY + h * 0.05, X(-0.24 - flow), headY + h * 0.3, X(-0.2 - flow), headY + h * 0.46);
+        c.bezierCurveTo(X(-0.14), headY + h * 0.42, X(-0.1), headY + h * 0.2, X(-0.05), headY + r * 0.2);
         c.closePath();
         c.fill();
+        c.restore();
       } else {
         c.beginPath();
-        c.ellipse(-dir * h * 0.008, headY - r * 0.35, r * 1.02, r * 0.72, -dir * 0.15, Math.PI, Math.PI * 2);
+        c.ellipse(X(-0.008), headY - r * 0.3, r * 1.02, r * 0.75, -dir * 0.15, Math.PI, Math.PI * 2);
         c.fill();
       }
       c.restore();
@@ -1074,7 +1091,7 @@
     const drawCouple = function (dt) {
       if (walkT < 0) return;
       walkT += dt;
-      const meetGap = figH * 0.155;                      // each one's distance from the middle when they meet
+      const meetGap = figH * 0.19;                       // each one's distance from the middle when they meet
       const k = Math.min(1, walkT / WALK_S);
       // an even pace, slowing down only in the last steps
       const ease = k >= 1 ? 1 : (k < 0.85 ? k / 0.85 * 0.92 : 0.92 + 0.08 * (1 - Math.pow(1 - (k - 0.85) / 0.15, 2)));
@@ -1086,7 +1103,7 @@
       const phase = Math.min(walkT, WALK_S) * Math.PI * 2 * 1.05;
       const amp = walking ? 0.5 * Math.min(1, (1 - k) / 0.1) : 0;
       const kiss = walking ? 0 : Math.min(1, (walkT - WALK_S) / LEAN_S);
-      const lean = kiss * 0.11;
+      const lean = kiss * 0.13;
       drawFigure(W / 2 - off, 1, phase, amp, lean, kiss, false);
       drawFigure(W / 2 + off, -1, phase + 1.9, amp, lean, kiss, true);
     };
