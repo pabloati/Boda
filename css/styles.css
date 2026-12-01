@@ -1916,6 +1916,81 @@ button {
   height: clamp(200px, 60vw, 300px);
 }
 
+/* «Entrada»: the groom of the countdown («Paseo»), small, walks in from the left along the
+   foot of the church watercolour, turns his back to us at the door and takes a step inside,
+   where he fades (index.html #entra, js/script.js 10f, which copies the figure in, sets --from,
+   --n and --ciclo and adds .is-on the first time the foot of the church is seen).
+   The watercolour is 700 x 922 and rests on the bottom of its box of height --H: the ground
+   is at 88.5% of it, the door at 49.3% of its width, and the door is about 15% of it tall. */
+.location { position: relative; }
+.entra {
+  --H: clamp(200px, 60vw, 300px);       /* the height of .location-art-acuarela */
+  --fh: calc(var(--H) * 0.15);
+  --from: -200px;
+  --n: 6;
+  --ciclo: 0.62s;
+  --t: calc(var(--n) * var(--ciclo));   /* walking time */
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--H) * 0.885 - var(--fh));
+  left: calc(50% - var(--fh) / 4 - var(--H) * 0.005);
+  width: calc(var(--fh) / 2);
+  height: var(--fh);
+  pointer-events: none;
+}
+.entra-fig { width: 100%; height: 100%; opacity: 0; }
+.entra svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 1px 1px rgba(40, 46, 20, 0.25));
+}
+.entra .frente { display: none; }
+.entra .espalda { opacity: 0; }
+.entra .antebrazo { transform: rotate(-14deg); }
+
+.entra.is-on .entra-fig { animation: en-camino var(--t) linear both; }
+/* the turn (the drawing narrows and the profile is swapped for the back), then the step inside */
+.entra.is-on svg { animation: en-giro 0.3s ease-in-out var(--t), en-entrar 1s ease-in calc(var(--t) + 0.4s) forwards; }
+.entra.is-on .salto { animation: en-ocultar 1ms linear calc(var(--t) + 0.15s) forwards; }
+.entra.is-on .espalda { animation: en-mostrar 1ms linear calc(var(--t) + 0.15s) forwards; }
+.entra.is-on .espalda .fb-cuerpo { animation: en-paso 0.5s ease-in-out calc(var(--t) + 0.4s) 2; }
+.entra.is-on .cuerpo { animation: en-bote calc(var(--ciclo) / 2) ease-out calc(var(--n) * 2); }
+.entra.is-on .pierna-a .muslo {
+  --r0: -22deg;
+  animation: pz-muslo-a var(--ciclo) linear var(--n) forwards, pz-reposo 0.25s ease-out var(--t) forwards;
+}
+.entra.is-on .pierna-a .espinilla { animation: pz-espinilla-a var(--ciclo) linear var(--n) forwards; }
+.entra.is-on .pierna-b .muslo {
+  --r0: 20deg;
+  animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.25s ease-out var(--t) forwards;
+}
+.entra.is-on .pierna-b .espinilla {
+  --r0: 10deg;
+  animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.25s ease-out var(--t) forwards;
+}
+.entra.is-on .brazo-a { animation: en-brazo var(--ciclo) ease-in-out var(--n); }
+.entra.is-on .brazo-b { animation: en-brazo var(--ciclo) ease-in-out calc(var(--ciclo) / -2) var(--n); }
+
+@keyframes en-camino {
+  0% { transform: translateX(var(--from)); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes en-giro { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.1); } }
+@keyframes en-entrar {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translateY(-16%) scale(0.78); opacity: 0; }
+}
+@keyframes en-ocultar { to { opacity: 0; } }
+@keyframes en-mostrar { to { opacity: 1; } }
+@keyframes en-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes en-paso { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes en-brazo { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-24deg); } }
+
 .location-name {
   font-size: clamp(1.35rem, 4.6vw, 2rem);
   color: var(--ink);

@@ -818,6 +818,34 @@
     paseoWatcher.observe(paseo);
   }
 
+  // --- 10f. DÓNDE Y CUÁNDO: the groom walks to the church door and goes in ---
+  // A copy of the countdown's groom figure goes into #entra (css/styles.css «Entrada»). The
+  // first time the foot of the church is seen he walks in from the left, turns and steps inside.
+  const entra = document.getElementById('entra');
+  const entraSrc = document.querySelector('#paseo .paseo-novio svg');
+  const entraArt = entra && entra.parentNode ? entra.parentNode.querySelector('.location-art-acuarela') : null;
+  if (entra && entraSrc && entraArt && !lessMotion && 'IntersectionObserver' in window) {
+    const entraFig = document.createElement('div');
+    entraFig.className = 'entra-fig';
+    entraFig.appendChild(entraSrc.cloneNode(true));
+    entra.appendChild(entraFig);
+    const entraWatcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        entraWatcher.disconnect();
+        // from the left edge of the screen, or from 340 px away on wide screens; one step
+        // cycle covers about 0.9 of his height, so the feet do not slide
+        const box = entra.getBoundingClientRect();
+        const way = Math.min(box.left + box.width + 4, 340);
+        const n = Math.max(3, Math.round(way / (box.height * 0.9)));
+        entra.style.setProperty('--from', (-way) + 'px');
+        entra.style.setProperty('--n', String(n));
+        entra.classList.add('is-on');
+      });
+    }, { threshold: 1 });
+    entraWatcher.observe(entra);
+  }
+
   // Fireworks over the whole countdown section: a canvas laid over it (css .fuegos) for about
   // five seconds, rockets rising from the bottom and bursting in colours; then it is removed.
   // Only called from the dance above, so guests who asked for less motion never get it.
