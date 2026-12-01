@@ -1465,7 +1465,7 @@ button {
    so the feet do not slide), then the legs settle and they lean in.
    The bottom padding makes room for them (it beats the editor's spacing for this section). */
 #main-content #countdown {
-  --paseo-h: clamp(88px, 22vw, 118px);
+  --paseo-h: clamp(44px, 11vw, 59px);
   padding-bottom: calc(var(--paseo-h) + 40px);
 }
 .paseo {
@@ -1508,8 +1508,8 @@ button {
 .paseo-novia .torso { transform: rotate(7deg); }
 .paseo-novia .brazo-b { transform: rotate(-75deg); }
 .paseo-novia .brazo-b .antebrazo { transform: rotate(-25deg); }
-.paseo-novia .pierna-b .muslo { transform: rotate(12deg); }
-.paseo-novia .pierna-b .espinilla { transform: rotate(80deg); }   /* the foot up behind her */
+.paseo-novia .pierna-b .muslo { transform: rotate(8deg); }
+.paseo-novia .pierna-b .espinilla { transform: rotate(45deg); }   /* the heel peeps out behind her long dress */
 
 /* waiting off screen, standing straight */
 .paseo.is-waiting .paseo-novio { transform: translateX(var(--from)); }
@@ -1580,18 +1580,18 @@ button {
   animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .pierna-b .muslo {
-  --b0: 0deg; --b1: 12deg;
+  --b0: 0deg; --b1: 8deg;
   animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .pierna-b .espinilla {
-  --b0: 0deg; --b1: 80deg;
+  --b0: 0deg; --b1: 45deg;
   animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
 }
 
 @keyframes pz-novio { from { transform: translateX(var(--from)); } to { transform: translateX(20%); } }
 @keyframes pz-novia { from { transform: translateX(calc(var(--from) * -1)); } to { transform: translateX(-20%); } }
 @keyframes pz-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
-@keyframes pz-falda { 0%, 100% { transform: rotate(2.5deg); } 50% { transform: rotate(-2.5deg); } }
+@keyframes pz-falda { 0%, 100% { transform: rotate(1.8deg); } 50% { transform: rotate(-1.8deg); } }
 @keyframes pz-velo { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
 @keyframes pz-muslo-a {
   0% { transform: rotate(-22deg); }
