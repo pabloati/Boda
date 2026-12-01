@@ -870,7 +870,7 @@
   // lower neighbour while there is one more than a cell lower, which makes a cone. Once the
   // mound reaches its height the stream goes on and the new grains just sink into it.
   // Drawn on a <canvas> behind the text (css/styles.css); it only runs while the section
-  // is on screen. With reduced motion, the mound is drawn already made and nothing falls.
+  // is on screen.
   const sandHost = document.getElementById('countdown');
   const sandCanvas = sandHost ? document.createElement('canvas') : null;
   const sandCtx = sandCanvas && sandCanvas.getContext ? sandCanvas.getContext('2d') : null;
@@ -899,13 +899,16 @@
       grains = [];
     };
 
-    // where a grain landing on column c comes to rest
+    // where a grain landing on column c comes to rest: it rolls down while a neighbour is
+    // lower by more than `slip` (a little random, so the slopes are not perfectly straight;
+    // under one cell, so the mound is lower and wider than a 45° cone)
     const settle = function (c) {
+      const slip = 0.62 + Math.random() * 0.3;
       for (let guard = 0; guard < cols; guard++) {
         const l = c > 0 ? heights[c - 1] : Infinity;
         const rr = c < cols - 1 ? heights[c + 1] : Infinity;
         const here = heights[c];
-        const canL = here - l > 1, canR = here - rr > 1;
+        const canL = here - l > slip, canR = here - rr > slip;
         if (canL && canR) c += Math.random() < 0.5 ? -1 : 1;
         else if (canL) c -= 1;
         else if (canR) c += 1;
@@ -916,7 +919,7 @@
 
     const addGrainToMound = function (c) {
       c = settle(c);
-      if (heights[c] < capCells) heights[c] += 1;
+      if (heights[c] < capCells) heights[c] += 0.5;   // half a cell a grain: smoother slopes
     };
 
     const drawMound = function () {
@@ -981,16 +984,10 @@
     };
     const stop = function () { running = false; };
 
-    // the finished mound, at once (reduced motion)
-    const buildMound = function () {
-      const c0 = Math.max(0, Math.min(cols - 1, Math.floor(srcX / CELL)));
-      for (let i = 0; i < cols * capCells && heights[c0] < capCells; i++) addGrainToMound(c0);
-      draw();
-    };
-
+    // it runs for everyone, also with reduced motion (the couple's choice: a slow, small
+    // movement in one corner)
     setup();
-    if (lessMotion) buildMound();
-    else if ('IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) start(); else stop();
       }, { threshold: 0 }).observe(sandHost);
@@ -1004,7 +1001,7 @@
         const r = sandHost.getBoundingClientRect();
         if (Math.round(r.width) === W && Math.round(r.height) === H) return;   // phones fire resize on scroll
         setup();
-        if (lessMotion) buildMound(); else draw();
+        draw();
       }, 200);
     };
     if ('ResizeObserver' in window) new ResizeObserver(resized).observe(sandHost);
