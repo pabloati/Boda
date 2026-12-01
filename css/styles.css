@@ -410,6 +410,28 @@ button {
       color: var(--cream-text);
       text-shadow: 0 1px 2px rgba(40, 18, 8, 0.75), 0 2px 6px rgba(40, 18, 8, 0.6), 0 0 18px rgba(40, 18, 8, 0.5);
     }
+    /* A subtle dark glow right behind the letters, only where they cross the lightest
+       sand: the photo's last row, which the bands bring back at the top of the section
+       and then every two bands (0, 2 x --sh, 4 x --sh...). ::before is a copy of the
+       quote's words (data-shade, js/script.js 12) in transparent letters with a tight
+       dark text-shadow, laid exactly under the real ones, and masked to those light rows.
+       --lead-top (also from the script) is where the quote starts in the section, so
+       the mask lines up with the bands on any screen. */
+    #main-content #extra-1 .section-lead { position: relative; z-index: 0; }
+    #main-content #extra-1 .section-lead[data-shade]::before {
+      --zone: calc(var(--sh) * 0.3);
+      --shade-mask: repeating-linear-gradient(to bottom, #000 0, transparent var(--zone), transparent calc(var(--sh) * 2 - var(--zone)), #000 calc(var(--sh) * 2));
+      content: attr(data-shade);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      white-space: pre-line;
+      color: transparent;
+      text-shadow: 0 0 3px rgba(30, 14, 6, 0.5), 0 0 7px rgba(30, 14, 6, 0.3);
+      pointer-events: none;
+      -webkit-mask: var(--shade-mask) 0 calc(-1 * var(--lead-top, 0px)) / 100% calc(100% + var(--lead-top, 0px)) no-repeat;
+      mask: var(--shade-mask) 0 calc(-1 * var(--lead-top, 0px)) / 100% calc(100% + var(--lead-top, 0px)) no-repeat;
+    }
   }
 }
 

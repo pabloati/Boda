@@ -829,4 +829,36 @@
     placeVeil();
   }
 
+  // --- 12. «FRASE»: A SHADE BEHIND THE LETTERS OVER THE LIGHTEST SAND ---
+  // css/styles.css draws, behind the quote, a copy of its words (::before, content from
+  // data-shade) with a dark glow, masked to the lightest bands of the sand. Here: the
+  // words of the quote (before the reference line), one line per <br>, and where the
+  // quote starts inside the section (--lead-top), so the mask lines up with the bands
+  // on any screen. Run again on resize, on a language change and when the text changes.
+  const fraseSection = document.getElementById('extra-1');
+  const frase = fraseSection ? fraseSection.querySelector('.section-lead') : null;
+  if (frase) {
+    const syncShade = function () {
+      let txt = '';
+      for (let n = frase.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 1 && n.classList.contains('frase-cita')) break;
+        if (n.nodeName === 'BR') txt += '\n';
+        else txt += n.textContent;
+      }
+      txt = txt.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\s+$/, '');
+      if (frase.getAttribute('data-shade') !== txt) frase.setAttribute('data-shade', txt);
+      const top = frase.getBoundingClientRect().top - fraseSection.getBoundingClientRect().top;
+      frase.style.setProperty('--lead-top', top.toFixed(1) + 'px');
+    };
+    let shadeQueued = false;
+    const queueShade = function () {
+      if (!shadeQueued) { shadeQueued = true; requestAnimationFrame(function () { shadeQueued = false; syncShade(); }); }
+    };
+    syncShade();
+    window.addEventListener('load', queueShade);
+    window.addEventListener('resize', queueShade);
+    document.addEventListener('langchange', queueShade);
+    if (window.MutationObserver) new MutationObserver(queueShade).observe(frase, { childList: true, characterData: true, subtree: true });
+  }
+
 })();
