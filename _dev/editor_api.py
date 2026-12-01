@@ -404,7 +404,16 @@ def _tdecl(p, reset):
 # The colour rules weigh one id plus one class (:where() adds nothing), so they beat styles.css
 # (classes only) but not a text's own colour from the Flores view, written after them.
 BG = {'paper': 'var(--paper)', 'alt': 'var(--paper-deep)', 'olive': 'var(--olive)'}
+HEX6 = re.compile(r'^#[0-9a-f]{6}$')
 SPACE = {-1: 0.6, 0: 1, 1: 1.5}
+
+
+def _dark(h):
+    """True if cream text reads better than ink on the colour #rrggbb (same rule as editor-site.js)."""
+    r, g, b = (int(h[i:i + 2], 16) for i in (1, 3, 5))
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.6
+
+
 WASH = {'light': 'rgba(243, 238, 227, 0.16) 0%, rgba(243, 238, 227, 0) 68%',     # .h-script.light::before
         'paper': 'var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%'}             # .h-script::before
 OUT = ':not(.paper-panel *)'
@@ -422,14 +431,21 @@ def _pad(s):
 
 
 def section_css(S, s, bg, space):
-    """CSS for one section (selector S, id s): background paper | alt | olive, spacing [top, bottom] in -1, 0, 1."""
+    """CSS for one section (selector S, id s): background a colour of its own (#rrggbb; cream texts
+    on a dark one, ink on a light one) or, in older saves, paper | alt | olive; spacing [top, bottom]
+    in -1, 0, 1."""
     css = []
-    if bg == 'olive':
+    own = isinstance(bg, str) and bool(HEX6.match(bg))
+    if own and _dark(bg):
+        css.append('%s { background: %s; color: var(--cream-text); }' % (S, bg))
+        css.append('%s :where(%s)%s { color: var(--cream-text); }' % (S, ON_OLIVE, OUT))
+        css.append('%s .h-script::before { background: radial-gradient(ellipse at 50%% 60%%, %s); }' % (S, WASH['light']))
+    elif bg == 'olive':
         css.append('%s { background: var(--olive); color: var(--cream-text); }' % S)
         css.append('%s :where(%s)%s { color: var(--cream-text); }' % (S, ON_OLIVE, OUT))
         css.append('%s .h-script::before { background: radial-gradient(ellipse at 50%% 60%%, %s); }' % (S, WASH['light']))
-    elif bg in BG:
-        css.append('%s { background: %s; color: var(--ink); }' % (S, BG[bg]))
+    elif own or bg in BG:
+        css.append('%s { background: %s; color: var(--ink); }' % (S, bg if own else BG[bg]))
         css.append('%s:where(.band-olive, .intro-band) :where(p)%s { color: var(--ink-soft); }' % (S, OUT))
         css.append('%s :where(.h-script.light) { color: var(--ink); }' % S)
         css.append('%s .h-script.light::before { background: radial-gradient(ellipse at 50%% 60%%, %s); }' % (S, WASH['paper']))
@@ -448,7 +464,7 @@ def write_look(wt, look):
     """look: {tokens: {name: color}, frame: {slot: [x, y]}, order: [ids], hidden: [ids],
     text: {key: {x, y, z, size?, color?, align?, font?, d?: {same}}}, palettes: [{name, tokens}],
     fonts: {serif?, script?, hand?: family from FONTS},
-    bg: {section: 'paper' | 'alt' | 'olive'}, space: {section: [top, bottom]} with -1 | 0 | 1,
+    bg: {section: '#rrggbb' (or, in older saves, 'paper' | 'alt' | 'olive')}, space: {section: [top, bottom]} with -1 | 0 | 1,
     locked: [ids]}."""
     tokens = {k: v.strip() for k, v in (look.get('tokens') or {}).items() if k in TOKENS and COLOR.match(str(v).strip())}
     frame = {k: [_pct(v[0], 50), _pct(v[1], 50)] for k, v in (look.get('frame') or {}).items() if k in PHOTOS and isinstance(v, list) and len(v) == 2}
@@ -486,7 +502,13 @@ def write_look(wt, look):
     raw_bg, raw_space = look.get('bg'), look.get('space')
     raw_bg = raw_bg if isinstance(raw_bg, dict) else {}
     raw_space = raw_space if isinstance(raw_space, dict) else {}
-    bg = {s: raw_bg[s] for s in SECS if raw_bg.get(s) in BG}
+    bg = {}
+    for s in SECS:
+        v = raw_bg.get(s)
+        if isinstance(v, str) and v in BG:
+            bg[s] = v
+        elif isinstance(v, str) and HEX6.match(v.strip().lower()):
+            bg[s] = v.strip().lower()
     space = {}
     for s in SECS:
         v = raw_space.get(s)

@@ -174,7 +174,10 @@
   // The colour rules weigh one id plus one class, so a text's own colour (written after them) wins.
   const BG = { paper: 'var(--paper)', alt: 'var(--paper-deep)', olive: 'var(--olive)' };
   const SPACE = { '-1': 0.6, 0: 1, 1: 1.5 };
-  const BG_OPTS = [['paper', 'Papel'], ['alt', 'Papel oscuro'], ['olive', 'Verde']], SPACE_OPTS = [[-1, 'Menos'], [0, 'Normal'], [1, 'Más']];
+  // a section's background is a colour of its own (#rrggbb); the three names are what older saves hold
+  const BG_TOKEN = { paper: 'paper', alt: 'paper-deep', olive: 'olive' }, HEX6 = /^#[0-9a-f]{6}$/i;
+  const bgDark = h => { const n = parseInt(h.slice(1), 16); return (0.2126 * (n >> 16) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255 < 0.6; };
+  const SPACE_OPTS = [[-1, 'Menos'], [0, 'Normal'], [1, 'Más']];
   const WASH = { light: 'rgba(243, 238, 227, 0.16) 0%, rgba(243, 238, 227, 0) 68%', paper: 'var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%' };
   const OUT = ':not(.paper-panel *)';
   // texts that turn cream on green (the ones styles.css colours with ink, ink-faint or olive-deep)
@@ -186,7 +189,11 @@
     if (bg === 'olive') css.push(`${S} { background: var(--olive); color: var(--cream-text); }`,
       `${S} :where(${ON_OLIVE})${OUT} { color: var(--cream-text); }`,
       `${S} .h-script::before { background: radial-gradient(ellipse at 50% 60%, ${WASH.light}); }`);
-    else if (BG[bg]) css.push(`${S} { background: ${BG[bg]}; color: var(--ink); }`,
+    // a colour of its own (#rrggbb): cream texts on a dark one, ink on a light one
+    else if (HEX6.test(bg || '') && bgDark(bg)) css.push(`${S} { background: ${bg}; color: var(--cream-text); }`,
+      `${S} :where(${ON_OLIVE})${OUT} { color: var(--cream-text); }`,
+      `${S} .h-script::before { background: radial-gradient(ellipse at 50% 60%, ${WASH.light}); }`);
+    else if (BG[bg] || HEX6.test(bg || '')) css.push(`${S} { background: ${BG[bg] || bg}; color: var(--ink); }`,
       `${S}:where(.band-olive, .intro-band) :where(p)${OUT} { color: var(--ink-soft); }`,
       `${S} :where(.h-script.light) { color: var(--ink); }`,
       `${S} .h-script.light::before { background: radial-gradient(ellipse at 50% 60%, ${WASH.paper}); }`,
@@ -652,6 +659,19 @@
     if (!confirm(`¿Eliminar del todo la sección «${secLabel(s)}»?\n\n${own ? 'Se borran su texto y las flores que tenga.' : 'Viene con la web: se quita de la página con todo lo que tiene dentro (textos, formulario o botones) y las flores que tenga. Si solo quieres que no se vea, usa su casilla.'}\n\nSe puede recuperar desde el Historial.`)) return;
     sectionCall({ action: 'remove', id: s }, 'Eliminando la sección…', 'Sección eliminada');
   }
+  // the colour a section's «Fondo» shows: its own one, the palette colour an older save names, or
+  // the background it has on the page right now
+  function bgNow(s) {
+    const v = look.bg[s];
+    if (normHex(v)) return normHex(v);
+    if (BG_TOKEN[v]) return tokVal(BG_TOKEN[v]);
+    // the section's own background or, where it has none, the one behind it
+    for (let el = ED.doc && ED.doc.querySelector(s === 'footer' ? '.footer-section' : '#' + s); el && el.nodeType === 1; el = el.parentNode) {
+      const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(ED.win.getComputedStyle(el).backgroundColor);
+      if (m && (m[4] === undefined || +m[4] > 0)) return '#' + m.slice(1, 4).map(n => (+n).toString(16).padStart(2, '0')).join('');
+    }
+    return tokVal('paper');
+  }
   function renderSections() {
     const box = $('tab-secciones'), order = currentOrder();
     const opt = (v, label, on) => `<option value="${v}"${on ? ' selected' : ''}>${label}</option>`;
@@ -659,7 +679,7 @@
     const lk = s => (look.locked || []).includes(s), dis = s => lk(s) ? ' disabled' : '';
     box.innerHTML = '<h2>Secciones</h2><p class="hint">Arrastra para cambiar el orden. La casilla oculta una sección sin borrarla; «Eliminar» la quita de la web del todo (se recupera desde el Historial). El candado bloquea una sección: no se puede eliminar, ocultar, mover ni cambiarle el fondo hasta que lo abras. La portada va siempre primero.</p>' +
       order.map((s, i) => `<div class="sec-row${look.hidden.includes(s) ? ' off' : ''}${lk(s) ? ' locked' : ''}" draggable="${!lk(s)}" data-s="${s}"><input type="checkbox"${look.hidden.includes(s) ? '' : ' checked'}${dis(s)} title="Mostrar"><span>${esc(secLabel(s))}</span><button data-lk class="${lk(s) ? 'on' : ''}" title="${lk(s) ? 'Bloqueada: pulsa para desbloquearla' : 'Bloquear: que no se pueda eliminar, ocultar, mover ni cambiar el fondo'}">${lk(s) ? '🔒' : '🔓'}</button><button data-mv="-1"${i && !lk(s) ? '' : ' disabled'}>↑</button><button data-mv="1"${i < order.length - 1 && !lk(s) ? '' : ' disabled'}>↓</button>
-        <div class="sec-opts"><label>Fondo <select data-bg${dis(s)}>${opt('', 'Como está', !look.bg[s])}${BG_OPTS.map(([v, l]) => opt(v, l, look.bg[s] === v)).join('')}</select></label><label>Arriba ${spaceSel(s, 0)}</label><label>Abajo ${spaceSel(s, 1)}</label><button data-rs title="Fondo y espacio como en la web"${(look.bg[s] || look.space[s]) && !lk(s) ? '' : ' disabled'}>↺</button>${lk(s) ? '' : '<button data-del class="danger" title="Quitar esta sección de la web del todo">Eliminar</button>'}</div></div>`).join('') +
+        <div class="sec-opts"><label title="${look.bg[s] ? 'Color de fondo de esta sección' : 'El fondo que tiene ahora en la web: elige un color para cambiarlo'}">Fondo <input type="color" data-bg value="${bgNow(s)}"${dis(s)}><input type="text" class="hex${look.bg[s] ? '' : ' asis'}" data-bgh value="${bgNow(s)}" maxlength="7" spellcheck="false" title="Código hex, p. ej. #fef9c2"${dis(s)}></label><label>Arriba ${spaceSel(s, 0)}</label><label>Abajo ${spaceSel(s, 1)}</label><button data-rs title="Fondo y espacio como en la web"${(look.bg[s] || look.space[s]) && !lk(s) ? '' : ' disabled'}>↺</button>${lk(s) ? '' : '<button data-del class="danger" title="Quitar esta sección de la web del todo">Eliminar</button>'}</div></div>`).join('') +
       `<div class="btns" style="margin-top:8px"><button id="secReset"${look.order.length || look.hidden.length ? '' : ' disabled'}>Orden original, todas visibles</button></div>
       <h2 style="margin-top:16px">Añadir una sección</h2>
       <p class="hint">Un título y un texto, como «Regalo» o «Fotos». Aparece al final, antes del cierre, y luego la mueves, le cambias el fondo o le pones flores como a las demás. Se guarda al momento en la rama.</p>
@@ -672,7 +692,13 @@
     box.querySelectorAll('.sec-row').forEach(row => {
       const s = row.dataset.s;
       row.querySelector('input').onchange = e => { look.hidden = e.target.checked ? look.hidden.filter(x => x !== s) : [...look.hidden, s]; applyLook(); renderSections(); };
-      row.querySelector('[data-bg]').onchange = e => { if (e.target.value) look.bg[s] = e.target.value; else delete look.bg[s]; applyLook(); renderSections(); };
+      // the picker and the hex field preview while you move or type; the row is drawn again when you finish
+      const bgc = row.querySelector('[data-bg]'), bgh = row.querySelector('[data-bgh]');
+      const setBg = h => { look.bg[s] = h; bgh.classList.remove('asis'); applyLook(); };
+      bgc.oninput = () => { bgh.value = bgc.value; setBg(bgc.value); };
+      bgc.onchange = () => { setBg(bgc.value); renderSections(); };
+      bgh.oninput = () => { const h = normHex(bgh.value); bgh.classList.toggle('bad', !h); if (h) { bgc.value = h; setBg(h); } };
+      bgh.onchange = () => renderSections();
       row.querySelectorAll('[data-sp]').forEach(sel => sel.onchange = () => {
         const sp = (look.space[s] || [0, 0]).slice(); sp[+sel.dataset.sp] = +sel.value;
         if (sp[0] || sp[1]) look.space[s] = sp; else delete look.space[s];
@@ -795,7 +821,7 @@
     if (tab === 'historial') return historyProps(p);
     if (tab === 'textos') return textProps(p);
     if (tab === 'colores' && palEdit) return paletteForm(p);
-    const help = { fuentes: 'Elige una fuente para cada papel: la web cambia al momento. Los títulos se ajustan de tamaño para que cada letra de pluma ocupe lo mismo. Para cambiar la letra de un solo texto, selecciónalo en la pestaña Flores.', colores: 'Elige una paleta o cambia un color suelto: la web se actualiza al momento. «↺» devuelve ese color al de la web. Con «Nueva paleta» creas la tuya a partir de seis colores.', fotos: 'Las fotos nuevas se reducen a un tamaño adecuado para la web antes de guardarse.', secciones: 'Ocultar una sección no la borra: se puede volver a mostrar cuando quieras.<br><br>Fondo: papel, papel oscuro o verde (como la confirmación, con el texto claro). Arriba y abajo: menos o más aire en ese borde. «↺» deja el fondo y el espacio de esa sección como en la web.' }[tab] || '';
+    const help = { fuentes: 'Elige una fuente para cada papel: la web cambia al momento. Los títulos se ajustan de tamaño para que cada letra de pluma ocupe lo mismo. Para cambiar la letra de un solo texto, selecciónalo en la pestaña Flores.', colores: 'Elige una paleta o cambia un color suelto: la web se actualiza al momento. «↺» devuelve ese color al de la web. Con «Nueva paleta» creas la tuya a partir de seis colores.', fotos: 'Las fotos nuevas se reducen a un tamaño adecuado para la web antes de guardarse.', secciones: 'Ocultar una sección no la borra: se puede volver a mostrar cuando quieras.<br><br>Fondo: el color que quieras para esa sección, con el selector o escribiendo su código (p. ej. #fef9c2). Sobre un color oscuro el texto pasa a claro. En gris, el fondo que tiene ahora. Arriba y abajo: menos o más aire en ese borde. «↺» deja el fondo y el espacio de esa sección como en la web.' }[tab] || '';
     p.innerHTML = `<h2>${{ colores: 'Colores', fuentes: 'Fuentes', fotos: 'Fotos', secciones: 'Secciones' }[tab] || ''}</h2><p class="hint">${help}</p>` + changesList();
   }
   function renderTab() {
