@@ -609,16 +609,29 @@ button {
   background: url('../assets/sobre.jpg?v=20261103') 0 0 / 100% 100% no-repeat;
 }
 
-/* The envelope in a sandy yellow, #fde6ab (2026-12-01; before, the sections' green --olive):
-   the photo keeps its light and texture (luminosity), the colour comes from --sobre, and the
-   brightness lifts the sage photo up to that colour's lightness. */
-.envelope-overlay { --sobre: #fde6ab; }
+/* The envelope in a sandy yellow, #fde6ab, as a section of that colour is seen: with the
+   paper texture (assets/papel.webp) over it, which darkens it a little (2026-12-02).
+   The photo keeps its light and folds (luminosity) and the colour comes from --sobre-tinta.
+   --sobre-tinta is not #fde6ab itself: the photo is darker than that colour, and the
+   luminosity blend plus the brightness that lifts it back up made the yellow come out
+   mustard. The tint and the brightness are set so that the envelope's face measures, on
+   screenshots, what a #fde6ab section measures (about #f1daa0). To change the colour, set
+   --sobre, and move --sobre-tinta until the two match again. */
+.envelope-overlay { --sobre: #fde6ab; --sobre-tinta: #e3d2a8; }
 .envelope-front,
 .envelope-flap-top,
 .envelope-back {
-  background-color: var(--sobre);
+  background-color: var(--sobre-tinta);
   background-blend-mode: luminosity;
-  filter: brightness(1.25);
+  filter: brightness(1.37);
+}
+
+.envelope-front,
+.envelope-flap-top {
+  background-image: url('../assets/papel.webp?v=20261124b'), url('../assets/sobre.jpg?v=20261103');
+  background-size: 320px 320px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-blend-mode: normal, luminosity;
 }
 
 /* z1 — pocket interior, visible once the flap is up: plain paper shifted up and darkened */
@@ -628,7 +641,7 @@ button {
   z-index: 1;
   background:
     linear-gradient(180deg, rgba(74, 56, 30, 0.4) 0%, rgba(74, 56, 30, 0.24) 60%),
-    url('../assets/sobre-papel.jpg') center / cover no-repeat var(--sobre);
+    url('../assets/sobre-papel.jpg') center / cover no-repeat var(--sobre-tinta);
   background-blend-mode: normal, luminosity;   /* the shade on top as is, the paper tinted (see above) */
   box-shadow: 0 30px 60px -22px rgba(59, 56, 47, 0.5);
 }
