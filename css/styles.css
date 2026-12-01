@@ -1495,19 +1495,23 @@ button {
   filter: drop-shadow(0 1px 1.5px rgba(40, 46, 20, 0.22));
 }
 .paseo-sombra { fill: rgba(45, 55, 25, 0.22); }
-.paseo-novio { right: 50%; transform: translateX(20%); }
-.paseo-novia { left: 50%; transform: translateX(-20%); }
+/* he is drawn over her, so his hand shows on her waist and her arm goes round behind his neck */
+.paseo-novio { right: 50%; z-index: 2; transform: translateX(24%); }
+.paseo-novia { left: 50%; transform: translateX(-24%); }
 .paseo-novia svg { transform: scaleX(-1); }   /* the same drawing faces +x; she walks the other way */
 
-/* the kiss, as it stays */
+/* the kiss, as it stays: both lean in, he tips his head down and she lifts hers until they
+   touch; his front arm reaches her waist (angles worked out from the joints and the 24%) */
 .paseo-novio .torso { transform: rotate(9deg); }
-.paseo-novio .brazo-a { transform: rotate(-55deg); }
-.paseo-novio .brazo-a .antebrazo { transform: rotate(-35deg); }
+.paseo-novio .cabeza { transform: rotate(8deg); }
+.paseo-novio .brazo-a { transform: rotate(-42deg); }
+.paseo-novio .brazo-a .antebrazo { transform: rotate(-39deg); }
 .paseo-novio .brazo-b .antebrazo,
 .paseo-novia .brazo-a .antebrazo { transform: rotate(-12deg); }
 .paseo-novia .torso { transform: rotate(7deg); }
-.paseo-novia .brazo-b { transform: rotate(-75deg); }
-.paseo-novia .brazo-b .antebrazo { transform: rotate(-25deg); }
+.paseo-novia .cabeza { transform: rotate(-6deg); }
+.paseo-novia .brazo-b { transform: rotate(-63deg); }
+.paseo-novia .brazo-b .antebrazo { transform: rotate(-63deg); }
 .paseo-novia .pierna-b .muslo { transform: rotate(8deg); }
 .paseo-novia .pierna-b .espinilla { transform: rotate(45deg); }   /* the heel peeps out behind her long dress */
 
@@ -1515,6 +1519,7 @@ button {
 .paseo.is-waiting .paseo-novio { transform: translateX(var(--from)); }
 .paseo.is-waiting .paseo-novia { transform: translateX(calc(var(--from) * -1)); }
 .paseo.is-waiting .torso,
+.paseo.is-waiting .cabeza,
 .paseo.is-waiting .brazo-a,
 .paseo.is-waiting .brazo-b,
 .paseo.is-waiting .antebrazo,
@@ -1560,23 +1565,27 @@ button {
 }
 
 /* then they lean in: he puts an arm round her, she reaches for him and lifts a foot */
-.paseo.is-on .torso { --b0: 0deg; animation: pz-beso 0.7s ease-out var(--k) both; }
+/* first his hand goes to her waist, then they lean in, and last the heads meet */
+.paseo.is-on .torso { --b0: 0deg; animation: pz-beso 0.9s ease-in-out calc(var(--k) + 0.25s) both; }
 .paseo.is-on .paseo-novio .torso { --b1: 9deg; }
 .paseo.is-on .paseo-novia .torso { --b1: 7deg; }
+.paseo.is-on .cabeza { --b0: 0deg; animation: pz-beso 0.7s ease-in-out calc(var(--k) + 0.75s) both; }
+.paseo.is-on .paseo-novio .cabeza { --b1: 8deg; }
+.paseo.is-on .paseo-novia .cabeza { --b1: -6deg; }
 .paseo.is-on .paseo-novio .brazo-a {
-  --b0: 0deg; --b1: -55deg;
-  animation: pz-brazo-a var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+  --b0: 0deg; --b1: -42deg;
+  animation: pz-brazo-a var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novio .brazo-a .antebrazo {
-  --b0: -12deg; --b1: -35deg;
-  animation: pz-ante-a var(--ciclo) ease-in-out var(--n) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+  --b0: -12deg; --b1: -39deg;
+  animation: pz-ante-a var(--ciclo) ease-in-out var(--n) forwards, pz-beso 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .brazo-b {
-  --b0: 0deg; --b1: -75deg;
+  --b0: 0deg; --b1: -63deg;
   animation: pz-brazo-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .brazo-b .antebrazo {
-  --b0: -12deg; --b1: -25deg;
+  --b0: -12deg; --b1: -63deg;
   animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .pierna-b .muslo {
@@ -1588,8 +1597,8 @@ button {
   animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
 }
 
-@keyframes pz-novio { from { transform: translateX(var(--from)); } to { transform: translateX(20%); } }
-@keyframes pz-novia { from { transform: translateX(calc(var(--from) * -1)); } to { transform: translateX(-20%); } }
+@keyframes pz-novio { from { transform: translateX(var(--from)); } to { transform: translateX(24%); } }
+@keyframes pz-novia { from { transform: translateX(calc(var(--from) * -1)); } to { transform: translateX(-24%); } }
 @keyframes pz-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
 @keyframes pz-falda { 0%, 100% { transform: rotate(1.8deg); } 50% { transform: rotate(-1.8deg); } }
 @keyframes pz-velo { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }

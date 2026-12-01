@@ -678,7 +678,7 @@
       const figH = paseoFig.offsetHeight || 100;
       paseo.style.setProperty('--from', (-half) + 'px');
       // one cycle (two steps) covers about 0.62 of the figure's height
-      paseo.style.setProperty('--n', String(Math.max(3, Math.round((half + figW * 0.2) / (figH * 0.62)))));
+      paseo.style.setProperty('--n', String(Math.max(3, Math.round((half + figW * 0.24) / (figH * 0.62)))));
     };
     paseoMeasure();
     paseo.classList.add('is-waiting');

@@ -28,8 +28,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <!-- Main Stylesheet. ?v= busts browser caches after each deploy: bump it whenever css/js change -->
-  <link rel="stylesheet" href="css/styles.css?v=202612011533-c298878">
-  <link rel="stylesheet" href="css/editor.css?v=202612011533-c298878">
+  <link rel="stylesheet" href="css/styles.css?v=202612011537-659a4dd">
+  <link rel="stylesheet" href="css/editor.css?v=202612011537-659a4dd">
 
   <!-- The envelope is the first thing on screen, so fetch its two images early -->
   <link rel="preload" as="image" href="assets/sobre.jpg?v=20261110v">
@@ -282,6 +282,7 @@
             <linearGradient id="pz-pantalon"><stop offset="0" stop-color="#6a6c66"/><stop offset=".45" stop-color="#a7a9a1"/><stop offset="1" stop-color="#5e605a"/></linearGradient>
             <linearGradient id="pz-pantalon-b"><stop offset="0" stop-color="#4b4d48"/><stop offset=".5" stop-color="#7c7e77"/><stop offset="1" stop-color="#434540"/></linearGradient>
             <linearGradient id="pz-chaleco"><stop offset="0" stop-color="#9c9d95"/><stop offset=".5" stop-color="#d3d4cc"/><stop offset="1" stop-color="#8f9088"/></linearGradient>
+            <linearGradient id="pz-negro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34302c"/><stop offset="1" stop-color="#0c0b0a"/></linearGradient>
             <linearGradient id="pz-cobre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d08a4f"/><stop offset="1" stop-color="#9b5629"/></linearGradient>
             <linearGradient id="pz-vestido"><stop offset="0" stop-color="#dacdb6"/><stop offset=".42" stop-color="#fffdf7"/><stop offset="1" stop-color="#cfc0a5"/></linearGradient>
             <linearGradient id="pz-pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4c34"/><stop offset="1" stop-color="#38261a"/></linearGradient>
@@ -295,18 +296,18 @@
             <g class="cuerpo">
               <g class="pierna-b">
                 <g class="muslo" style="transform-origin:30px 64px">
-                  <rect x="26" y="61" width="8" height="30" rx="4" fill="url(#pz-pantalon-b)"/>
+                  <rect x="26" y="61" width="8" height="30" rx="4" fill="url(#pz-traje-b)"/>
                   <g class="espinilla" style="transform-origin:30px 89px">
-                    <rect x="26.4" y="87" width="7.2" height="29" rx="3.6" fill="url(#pz-pantalon-b)"/>
+                    <rect x="26.4" y="87" width="7.2" height="29" rx="3.6" fill="url(#pz-traje-b)"/>
                     <path d="M26 113.5h7.5c5 0 7.5 1.8 7.5 3.6 0 .9-.7 1.4-1.6 1.4H26z" fill="url(#pz-zapato)"/>
                   </g>
                 </g>
               </g>
               <g class="pierna-a">
                 <g class="muslo" style="transform-origin:30px 64px">
-                  <rect x="26" y="61" width="8" height="30" rx="4" fill="url(#pz-pantalon)"/>
+                  <rect x="26" y="61" width="8" height="30" rx="4" fill="url(#pz-traje)"/>
                   <g class="espinilla" style="transform-origin:30px 89px">
-                    <rect x="26.4" y="87" width="7.2" height="29" rx="3.6" fill="url(#pz-pantalon)"/>
+                    <rect x="26.4" y="87" width="7.2" height="29" rx="3.6" fill="url(#pz-traje)"/>
                     <path d="M26 113.5h7.5c5 0 7.5 1.8 7.5 3.6 0 .9-.7 1.4-1.6 1.4H26z" fill="url(#pz-zapato)"/>
                   </g>
                 </g>
@@ -321,22 +322,24 @@
                   </g>
                 </g>
                 <rect x="27" y="24" width="6" height="7" rx="2" fill="#d9a27e"/>
-                <!-- semichaqué: grey trousers, a longer black jacket cut away in front and
-                     falling behind, a light grey waistcoat and a tie -->
-                <rect x="22" y="53" width="17" height="13" rx="5" fill="url(#pz-pantalon)"/>
+                <!-- semichaqué: trousers like the jacket, a longer black jacket cut away in
+                     front and falling behind, a light grey waistcoat and a tie -->
+                <rect x="22" y="53" width="17" height="13" rx="5" fill="url(#pz-traje)"/>
                 <path d="M21 35c0-4.5 3.5-7 9-7s9 2.5 9 7l.6 15c.3 5-3 10-8.5 13.5-3 2-6 6-8.3 15.5-1.8-4-2.4-9-2.8-14z" fill="url(#pz-traje)"/>
                 <path d="M35 33l4.2 1 .4 16c-2.1 4-4.6 6-6.6 7z" fill="url(#pz-chaleco)"/>
                 <path d="M34.5 29.2c2.4.5 4 1.8 4.4 3.6L36 35z" fill="#f6f2e8"/>
                 <path d="M37.4 31.2h1.6l.7 8.6-1.3 1.6-1.1-1.6z" fill="#9c5a48"/>
                 <circle cx="34.6" cy="37.4" r="1.7" fill="#c66b4e"/>
-                <g class="cabeza">
+                <g class="cabeza" style="transform-origin:30px 26px">
                   <circle cx="30" cy="16.5" r="10" fill="url(#pz-piel)"/>
                   <path d="M39.4 14.8c2.6 1 2.8 3 .2 3.6z" fill="#e7b392"/>
                   <ellipse cx="26.5" cy="17.5" rx="1.9" ry="2.7" fill="#cf9470"/>
-                  <path d="M20 18.5C18.6 9.5 23 5.5 30 5.5c6.2 0 10.2 3.4 10.4 8.2-3.4-2.3-7.4-2.6-11-1.4-2 .7-2.8 2.4-3.1 4.6-.3 2.6-1.4 4-3.2 4.1z" fill="url(#pz-pelo)"/>
+                  <path d="M20 18.5C18.6 9.5 23 5.5 30 5.5c6.2 0 10.2 3.4 10.4 8.2-3.4-2.3-7.4-2.6-11-1.4-2 .7-2.8 2.4-3.1 4.6-.3 2.6-1.4 4-3.2 4.1z" fill="url(#pz-negro)"/>
                   <ellipse cx="35.8" cy="15.6" rx="1" ry="1.3" fill="#2b241d"/>
-                  <path d="M34.3 12.9c1-.6 2.2-.6 3.2 0" stroke="#3b281b" stroke-width=".7" fill="none" stroke-linecap="round"/>
-                  <circle cx="34.8" cy="19.6" r="1.9" fill="#e98a75" opacity=".35"/>
+                  <path d="M34.3 12.9c1-.6 2.2-.6 3.2 0" stroke="#15130f" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                  <circle cx="34.8" cy="19.6" r="1.9" fill="#e98a75" opacity=".3"/>
+                  <!-- short beard: from the sideburn along the jaw to the chin, the lips left clear -->
+                  <path d="M28.6 19.2C28.4 22.6 29.6 25.8 33 26.4c2.4.4 4.6-.4 5.8-2.6l-1-.8c-.9.4-1.8.5-2.7.2-1-.3-1.8-.3-2.6 0-1.6-.6-2.6-2-3-4z" fill="#1a1714" opacity=".88"/>
                   <path d="M35.6 21.4c1 .6 2.1.5 3-.3" stroke="#8a4a3a" stroke-width=".7" fill="none" stroke-linecap="round"/>
                 </g>
                 <g class="brazo-a" style="transform-origin:30px 33px">
@@ -390,7 +393,7 @@
                 <rect x="27.6" y="27" width="4.8" height="6.5" rx="2" fill="#d9a27e"/>
                 <path d="M23.4 38c0-3.8 2.8-6 6.6-6s6.6 2.2 6.6 6l-.6 14c-4 1.2-8 1.2-12 0z" fill="url(#pz-vestido)"/>
                 <path d="M23.6 49.8c4.3 1.1 8.5 1.1 12.8 0v2.6c-4.3 1.1-8.5 1.1-12.8 0z" fill="#a9ad7f"/>
-                <g class="cabeza">
+                <g class="cabeza" style="transform-origin:30px 30px">
                   <circle cx="21.3" cy="15.5" r="4.6" fill="url(#pz-cobre)"/>
                   <path d="M18.6 13.4c1.4-1.2 3.4-1.4 5-.6M18 16.6c1.8-.6 3.6-.4 5.2.6" stroke="#f0cf8a" stroke-width=".7" fill="none" stroke-linecap="round"/>
                   <circle cx="30" cy="21" r="9.5" fill="url(#pz-piel)"/>
@@ -747,13 +750,13 @@
 
   </main>
 
-  <script src="js/i18n.js?v=202612011533-c298878"></script>
-  <script src="js/rsvp-config.js?v=202612011533-c298878"></script>
-  <script src="js/script.js?v=202612011533-c298878"></script>
-  <script src="js/playlist-config.js?v=202612011533-c298878"></script>
-  <script src="js/playlist.js?v=202612011533-c298878"></script>
-  <script src="js/mapa.js?v=202612011533-c298878"></script>
-  <script src="js/flores-layout.js?v=202612011533-c298878"></script>
-  <script src="js/flores.js?v=202612011533-c298878"></script>
+  <script src="js/i18n.js?v=202612011537-659a4dd"></script>
+  <script src="js/rsvp-config.js?v=202612011537-659a4dd"></script>
+  <script src="js/script.js?v=202612011537-659a4dd"></script>
+  <script src="js/playlist-config.js?v=202612011537-659a4dd"></script>
+  <script src="js/playlist.js?v=202612011537-659a4dd"></script>
+  <script src="js/mapa.js?v=202612011537-659a4dd"></script>
+  <script src="js/flores-layout.js?v=202612011537-659a4dd"></script>
+  <script src="js/flores.js?v=202612011537-659a4dd"></script>
 </body>
 </html>
