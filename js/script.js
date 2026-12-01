@@ -671,6 +671,7 @@
   const paseo = document.getElementById('paseo');
   const paseoFig = paseo ? paseo.querySelector('.paseo-fig') : null;
   if (paseo && paseoFig && !lessMotion && 'IntersectionObserver' in window) {
+    let paseoTotal = 13;
     const paseoMeasure = function () {
       const half = paseo.clientWidth / 2;
       paseo.style.setProperty('--from', (-half) + 'px');
@@ -678,6 +679,7 @@
       // where the way is longer; the step cycles are about 0.72 s each
       const phone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
       const total = phone ? 11 : 13;
+      paseoTotal = total;
       const n = Math.max(3, Math.round(total / 0.72));
       paseo.style.setProperty('--n', String(n));
       paseo.style.setProperty('--ciclo', (total / n).toFixed(3) + 's');
@@ -691,9 +693,110 @@
         paseoMeasure();
         paseo.classList.remove('is-waiting');
         paseo.classList.add('is-on');
+        // fireworks when they meet
+        window.setTimeout(paseoFuegos, paseoTotal * 1000 + 200);
       });
     }, { threshold: 0.9 });
     paseoWatcher.observe(paseo);
+  }
+
+  // Fireworks over the whole countdown section: a canvas laid over it (css .fuegos) for about
+  // five seconds, rockets rising from the bottom and bursting in colours; then it is removed.
+  // Only called from the dance above, so guests who asked for less motion never get it.
+  function paseoFuegos() {
+    const host = paseo && paseo.closest ? paseo.closest('section') : null;
+    if (!host || !window.requestAnimationFrame) return;
+    const cv = document.createElement('canvas');
+    const ctx = cv.getContext ? cv.getContext('2d') : null;
+    if (!ctx) return;
+    cv.className = 'fuegos';
+    cv.setAttribute('aria-hidden', 'true');
+    host.appendChild(cv);
+    const W = host.clientWidth;
+    const H = host.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.scale(dpr, dpr);
+    const COLORS = ['#e0503c', '#f2a531', '#f3c93f', '#5bb36a', '#3f8fd2', '#9b5fc0', '#e5679a', '#c66b4e'];
+    const pick = function () { return COLORS[Math.floor(Math.random() * COLORS.length)]; };
+    const size = Math.max(0.7, Math.min(W, H) / 420);
+    const LAUNCH_MS = 4500;
+    const rockets = [];
+    const sparks = [];
+    const launch = function (x) {
+      const sx = typeof x === 'number' ? x : W * (0.08 + Math.random() * 0.84);
+      rockets.push({
+        sx: sx, x: sx, y: H,
+        tx: sx + (Math.random() - 0.5) * W * 0.08,
+        ty: H * (0.08 + Math.random() * 0.45),
+        t: 0, dur: 550 + Math.random() * 400, color: pick()
+      });
+    };
+    const burst = function (r) {
+      const n = 40 + Math.floor(Math.random() * 30);
+      const second = Math.random() < 0.4 ? pick() : r.color;
+      for (let i = 0; i < n; i += 1) {
+        const a = (Math.PI * 2 * i) / n + Math.random() * 0.2;
+        const v = (1.4 + Math.random() * 2.4) * size;
+        sparks.push({
+          x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+          life: 1, decay: 0.011 + Math.random() * 0.01, color: i % 2 ? second : r.color
+        });
+      }
+    };
+    const start = performance.now();
+    let last = start;
+    let nextLaunch = 0;
+    launch(W / 2);   // the first one goes up right above the kiss
+    const frame = function (now) {
+      const dt = Math.min(3, (now - last) / 16.7);
+      last = now;
+      const el = now - start;
+      if (el < LAUNCH_MS && el >= nextLaunch) {
+        launch();
+        if (Math.random() < 0.35) launch();
+        nextLaunch = el + 220 + Math.random() * 320;
+      }
+      ctx.clearRect(0, 0, W, H);
+      for (let i = rockets.length - 1; i >= 0; i -= 1) {
+        const r = rockets[i];
+        r.t += 16.7 * dt;
+        const p = Math.min(1, r.t / r.dur);
+        const e = 1 - Math.pow(1 - p, 3);   // slows down as it reaches the top
+        const px = r.x, py = r.y;
+        r.x = r.sx + (r.tx - r.sx) * e;
+        r.y = H + (r.ty - H) * e;
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2 * size;
+        ctx.beginPath();
+        ctx.moveTo(px, py + 6 * size);
+        ctx.lineTo(r.x, r.y);
+        ctx.stroke();
+        if (p >= 1) { burst(r); rockets.splice(i, 1); }
+      }
+      for (let i = sparks.length - 1; i >= 0; i -= 1) {
+        const s = sparks[i];
+        s.vx *= Math.pow(0.985, dt);
+        s.vy = s.vy * Math.pow(0.985, dt) + 0.035 * size * dt;   // friction and a little gravity
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.life -= s.decay * dt;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, s.life) * (0.75 + Math.random() * 0.25);   // a little twinkle
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 1.8 * size;
+        ctx.beginPath();
+        ctx.moveTo(s.x - s.vx * 2.2, s.y - s.vy * 2.2);
+        ctx.lineTo(s.x, s.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (el < LAUNCH_MS || rockets.length || sparks.length) window.requestAnimationFrame(frame);
+      else if (cv.parentNode) cv.parentNode.removeChild(cv);
+    };
+    window.requestAnimationFrame(frame);
   }
 
   // --- 10c. OUR STORY: the three prints turn over ---
