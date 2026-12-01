@@ -209,7 +209,7 @@ button {
 
 /* Where «Nuestra historia» and the countdown meet (in either order: the editor can move
    them), a straight line and a climbing vine thick with white flowers
-   (assets/enredadera.svg, a 300 x 64 strip that repeats across) instead of the torn edge.
+   (assets/enredadera.svg, a 300 x 72 strip that repeats across) instead of the torn edge.
    The vine always sits in «Nuestra historia»: along its top when the countdown is above
    it, over the line at its bottom when the countdown is below. js/script.js (10d) marks the
    lower one with data-edge-from="<id of the upper>"; :has() finds the upper one from it. */
@@ -230,13 +230,13 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  height: 64px;
+  height: 72px;
   z-index: 2;
   pointer-events: none;
-  background: url('../assets/enredadera.svg') repeat-x 0 50% / 300px 64px;
+  background: url('../assets/enredadera.svg') repeat-x 0 50% / 300px 72px;
 }
 #main-content > #intro[data-edge-from="countdown"]::after { top: 0; }
-#main-content:has(> #countdown[data-edge-from="intro"]) > #intro::after { bottom: -32px; }
+#main-content:has(> #countdown[data-edge-from="intro"]) > #intro::after { bottom: -36px; }
 
 /* Script heading with a soft wash behind it, like a watercolour blot */
 .h-script {
