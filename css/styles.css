@@ -1116,7 +1116,22 @@ button {
 
 @keyframes nudge {
   0%, 100% { transform: translateY(0) rotate(45deg); }
-  50% { transform: translateY(6px) rotate(45deg); }
+  50% { transform: translateY(12px) rotate(45deg); }
+}
+
+/* the arrow moves further and quicker, and the word bobs with it a little */
+.scroll-indicator .chevron { animation-duration: 1.6s; }
+.scroll-indicator > span:not(.chevron) {
+  display: inline-block;
+  animation: nudge-word 1.6s ease-in-out infinite;
+}
+@keyframes nudge-word {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator .chevron,
+  .scroll-indicator > span:not(.chevron) { animation: none; }
 }
 
 /* ========================================================
