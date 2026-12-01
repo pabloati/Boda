@@ -357,12 +357,33 @@ button {
     mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
   }
   #main-content .has-edge[data-edge-from="extra-1"]::before { display: none; }
-  /* wide screens: centred like the hero, and a slightly taller strip (the last 6%, from
-     a little higher up, still below the shoes) */
+  /* wide screens: centred like the hero, and the bands the other way round. The hero
+     stops at 93.6% of the photo, just below the shoes (see "Wide screens" below), so the
+     strip is exactly what is left of the photo under that cut (6.4%) and band 0 is that
+     strip upright: the section starts with the very next row of the photo. Band 1 is the
+     strip upside down, band 2 upright again, and so on. */
   @media (min-width: 769px) and (orientation: landscape) {
     #main-content #extra-1 {
       --fx: 50%;
-      --sh: calc(var(--fh) * 0.06);
+      --sh: calc(var(--fh) * 0.064);
+    }
+    /* upside-down copies, bands 1, 3, 5, 7 */
+    #main-content #extra-1::before {
+      background-position:
+        left var(--fx) bottom calc(var(--sh) * 7),
+        left var(--fx) bottom calc(var(--sh) * 5),
+        left var(--fx) bottom calc(var(--sh) * 3),
+        left var(--fx) bottom var(--sh);
+    }
+    /* upright copies, bands 0, 2, 4, 6, over the others */
+    #main-content #extra-1::after {
+      background-position:
+        left var(--fx) top calc(var(--sh) * 1 - var(--fh)),
+        left var(--fx) top calc(var(--sh) * 3 - var(--fh)),
+        left var(--fx) top calc(var(--sh) * 5 - var(--fh)),
+        left var(--fx) top calc(var(--sh) * 7 - var(--fh));
+      -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0, #000 var(--sh), transparent var(--sh), transparent calc(var(--sh) * 2));
+      mask-image: repeating-linear-gradient(to bottom, #000 0, #000 var(--sh), transparent var(--sh), transparent calc(var(--sh) * 2));
     }
   }
   #main-content #extra-1 .section-lead,
