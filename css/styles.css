@@ -957,6 +957,19 @@ button {
      couple's feet and the sand) and crop the top instead. #hero wins over the
      framing set in the editor's «Fotos» tab, which only matters on phones here. */
   #hero .hero-photo img { object-position: 40% 100%; }
+  /* "Desliza" at the bottom of the screen, centred, as on phones and wide screens (in
+     the flow it fell under the date, over the faces). The veil is --veil-h (64%) of
+     the stage, hence the division. */
+  .hero-content,
+  .card-back-content { position: static; }
+  .veil-sheet .scroll-indicator {
+    position: absolute;
+    left: 50%;
+    top: calc(100% / 0.64 - 56px);
+    transform: translateX(-50%);
+    opacity: calc(1 - var(--veil-p, 0) * 5);
+  }
+  .card-back .veil-sheet .scroll-indicator { top: calc(100% / 0.64 - 56px * var(--s)); }
 }
 
 /* Portrait (phones and tablets): the lettering sits at the top, over the
