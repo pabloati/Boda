@@ -1496,24 +1496,27 @@ button {
 }
 .paseo-sombra { fill: rgba(45, 55, 25, 0.22); }
 /* he is drawn over her, so his hand shows on her waist and her arm goes round behind his neck */
-.paseo-novio { right: 50%; z-index: 2; transform: translateX(24%); }
-.paseo-novia { left: 50%; transform: translateX(-24%); }
+.paseo-novio { right: 50%; z-index: 2; transform: translateX(25%); }
+.paseo-novia { left: 50%; transform: translateX(-25%); }
 .paseo-novia svg { transform: scaleX(-1); }   /* the same drawing faces +x; she walks the other way */
 
-/* the kiss, as it stays: both lean in, he tips his head down and she lifts hers until they
-   touch; his front arm reaches her waist (angles worked out from the joints and the 24%) */
+/* the kiss, as it stays: a passionate one. Both lean in, he tips his head down and she lifts
+   hers until they meet; he holds her waist with both arms, she has both arms round his neck
+   (the bouquet too) and her heel up behind (angles worked out from the joints and the 25%) */
 .paseo-novio .torso { transform: rotate(9deg); }
-.paseo-novio .cabeza { transform: rotate(8deg); }
-.paseo-novio .brazo-a { transform: rotate(-42deg); }
-.paseo-novio .brazo-a .antebrazo { transform: rotate(-39deg); }
-.paseo-novio .brazo-b .antebrazo,
-.paseo-novia .brazo-a .antebrazo { transform: rotate(-12deg); }
+.paseo-novio .cabeza { transform: rotate(12deg); }
+.paseo-novio .brazo-a,
+.paseo-novio .brazo-b { transform: rotate(-42deg); }
+.paseo-novio .brazo-a .antebrazo,
+.paseo-novio .brazo-b .antebrazo { transform: rotate(-39deg); }
 .paseo-novia .torso { transform: rotate(7deg); }
-.paseo-novia .cabeza { transform: rotate(-6deg); }
+.paseo-novia .cabeza { transform: rotate(-10deg); }
+.paseo-novia .brazo-a,
 .paseo-novia .brazo-b { transform: rotate(-63deg); }
+.paseo-novia .brazo-a .antebrazo,
 .paseo-novia .brazo-b .antebrazo { transform: rotate(-63deg); }
 .paseo-novia .pierna-b .muslo { transform: rotate(8deg); }
-.paseo-novia .pierna-b .espinilla { transform: rotate(45deg); }   /* the heel peeps out behind her long dress */
+.paseo-novia .pierna-b .espinilla { transform: rotate(55deg); }   /* the heel up behind her long dress */
 
 /* waiting off screen, standing straight */
 .paseo.is-waiting .paseo-novio { transform: translateX(var(--from)); }
@@ -1531,12 +1534,16 @@ button {
   --t: calc(var(--n) * var(--ciclo));   /* walking time */
   --k: calc(var(--t) - 0.5s);           /* the kiss starts during the last step, so they never stop */
 }
-/* they come dancing: little hops, knees up, arms in the air, the body rocking to the beat,
-   and each one twirls once on the way (he a little before half way, she a little after) */
+/* they come dancing, both doing the same routine, in this order (shares of the way):
+   arms up 0-14% · a little double jump 14-24% · arms out to the sides 24-36% · a twirl
+   36-44% · arms up 44-56% · the disco move (one arm points up high and then down across, the
+   other hand on the hip) 56-74% · a twirl with arms up 74-82% · arms up 82-100%, and into
+   the kiss. All the way: little hops, knees up, the body rocking to the beat. */
 .paseo.is-on .paseo-novio { animation: pz-novio var(--t) linear both; }
 .paseo.is-on .paseo-novia { animation: pz-novia var(--t) linear both; }
-.paseo.is-on .paseo-novio svg { animation: pz-vuelta-novio var(--t) ease-in-out both; }
-.paseo.is-on .paseo-novia svg { animation: pz-vuelta-novia var(--t) ease-in-out both; }
+.paseo.is-on .paseo-novio svg { animation: pz-vueltas-novio var(--t) ease-in-out both; }
+.paseo.is-on .paseo-novia svg { animation: pz-vueltas-novia var(--t) ease-in-out both; }
+.paseo.is-on .salto { animation: pz-saltos var(--t) ease-in-out both; }
 .paseo.is-on .cuerpo { animation: pz-bote calc(var(--ciclo) / 2) ease-out calc(var(--n) * 2); }
 .paseo.is-on .falda { animation: pz-falda var(--ciclo) ease-in-out var(--n); }
 .paseo.is-on .velo { animation: pz-velo calc(var(--ciclo) / 2) ease-in-out calc(var(--n) * 2); }
@@ -1553,73 +1560,63 @@ button {
   --r0: 10deg;
   animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
 }
-.paseo.is-on .brazo-a {
-  --r0: -140deg;
-  animation: pz-brazo-a calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
-}
-.paseo.is-on .brazo-a .antebrazo { animation: pz-ante-a calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards; }
-.paseo.is-on .brazo-b {
-  --r0: -100deg;
-  animation: pz-brazo-b calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
-}
-.paseo.is-on .brazo-b .antebrazo {
-  --r0: -45deg;
-  --r1: -12deg;
-  animation: pz-ante-b calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.6s ease-in-out var(--t) forwards;
-}
+/* the arms follow the routine over the whole way (one run of --t), then reach for each other */
+.paseo.is-on .brazo-a { animation: pz-brazo-a var(--t) ease-in-out forwards; }
+.paseo.is-on .brazo-a .antebrazo { animation: pz-ante-a var(--t) ease-in-out forwards; }
+.paseo.is-on .brazo-b { animation: pz-brazo-b var(--t) ease-in-out forwards; }
+.paseo.is-on .brazo-b .antebrazo { animation: pz-ante-b var(--t) ease-in-out forwards; }
 
-/* the kiss, in one go with the walk: the arms reach out during the last step (pz-hacia starts
-   from wherever the swing is), they lean in as they arrive, and the heads meet; then she lifts
-   her heel */
+/* the kiss, in one go with the dance: the arms reach out during the last steps (pz-hacia starts
+   from wherever the routine is), they lean in as they arrive, and the heads meet; then she
+   lifts her heel */
 .paseo.is-on .torso { --b0: 0deg; animation: pz-beso 0.9s ease-in-out calc(var(--k) + 0.25s) both, pz-baile var(--ciclo) ease-in-out var(--n); }
 .paseo.is-on .paseo-novio .torso { --b1: 9deg; }
 .paseo.is-on .paseo-novia .torso { --b1: 7deg; }
-.paseo.is-on .cabeza { --b0: 0deg; animation: pz-beso 0.7s ease-in-out calc(var(--k) + 0.75s) both; }
-.paseo.is-on .paseo-novio .cabeza { --b1: 8deg; }
-.paseo.is-on .paseo-novia .cabeza { --b1: -6deg; }
-.paseo.is-on .paseo-novio .brazo-a {
-  --b1: -42deg;
-  animation: pz-brazo-a calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
-}
-.paseo.is-on .paseo-novio .brazo-a .antebrazo {
-  --b1: -39deg;
-  animation: pz-ante-a calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
-}
-.paseo.is-on .paseo-novia .brazo-b {
-  --b1: -63deg;
-  animation: pz-brazo-b calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
-}
-.paseo.is-on .paseo-novia .brazo-b .antebrazo {
-  --b1: -63deg;
-  animation: pz-ante-b calc(var(--ciclo) * 2) ease-in-out calc(var(--n) / 2) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
-}
+.paseo.is-on .cabeza { --b0: 0deg; animation: pz-beso 0.8s ease-in-out calc(var(--k) + 0.75s) both; }
+.paseo.is-on .paseo-novio .cabeza { --b1: 12deg; }
+.paseo.is-on .paseo-novia .cabeza { --b1: -10deg; }
+.paseo.is-on .paseo-novio .brazo-a,
+.paseo.is-on .paseo-novio .brazo-b { --b1: -42deg; }
+.paseo.is-on .paseo-novio .antebrazo { --b1: -39deg; }
+.paseo.is-on .paseo-novia .brazo-a,
+.paseo.is-on .paseo-novia .brazo-b,
+.paseo.is-on .paseo-novia .antebrazo { --b1: -63deg; }
+.paseo.is-on .paseo-novio .brazo-a,
+.paseo.is-on .paseo-novia .brazo-a { animation: pz-brazo-a var(--t) ease-in-out forwards, pz-hacia 0.8s ease-in-out var(--k) forwards; }
+.paseo.is-on .paseo-novio .brazo-b,
+.paseo.is-on .paseo-novia .brazo-b { animation: pz-brazo-b var(--t) ease-in-out forwards, pz-hacia 0.8s ease-in-out var(--k) forwards; }
+.paseo.is-on .paseo-novio .brazo-a .antebrazo,
+.paseo.is-on .paseo-novia .brazo-a .antebrazo { animation: pz-ante-a var(--t) ease-in-out forwards, pz-hacia 0.8s ease-in-out var(--k) forwards; }
+.paseo.is-on .paseo-novio .brazo-b .antebrazo,
+.paseo.is-on .paseo-novia .brazo-b .antebrazo { animation: pz-ante-b var(--t) ease-in-out forwards, pz-hacia 0.8s ease-in-out var(--k) forwards; }
 .paseo.is-on .paseo-novia .pierna-b .muslo {
   --b1: 8deg;
   animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.6s ease-out calc(var(--t) + 0.4s) forwards;
 }
 .paseo.is-on .paseo-novia .pierna-b .espinilla {
-  --b1: 45deg;
+  --b1: 55deg;
   animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.6s ease-out calc(var(--t) + 0.4s) forwards;
 }
 
-@keyframes pz-novio { from { transform: translateX(var(--from)); } to { transform: translateX(24%); } }
-@keyframes pz-novia { from { transform: translateX(calc(var(--from) * -1)); } to { transform: translateX(-24%); } }
+@keyframes pz-novio { from { transform: translateX(var(--from)); } to { transform: translateX(25%); } }
+@keyframes pz-novia { from { transform: translateX(calc(var(--from) * -1)); } to { transform: translateX(-25%); } }
 @keyframes pz-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }   /* a hop on every step */
 @keyframes pz-baile { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(6deg); } 75% { transform: rotate(-6deg); } }
-@keyframes pz-vuelta-novio { 0%, 30% { transform: scaleX(1); } 38% { transform: scaleX(-1); } 46%, 100% { transform: scaleX(1); } }
-@keyframes pz-vuelta-novia { 0%, 52% { transform: scaleX(-1); } 60% { transform: scaleX(1); } 68%, 100% { transform: scaleX(-1); } }
-/* desktop: the way is longer, so each one twirls twice */
-@media (min-width: 769px) {
-  .paseo.is-on .paseo-novio svg { animation-name: pz-vueltas-novio; }
-  .paseo.is-on .paseo-novia svg { animation-name: pz-vueltas-novia; }
-}
+/* the two twirls (36-44% and 74-82%) and the double jump (14-24%) */
 @keyframes pz-vueltas-novio {
-  0%, 18% { transform: scaleX(1); } 23% { transform: scaleX(-1); } 28% { transform: scaleX(1); }
-  55% { transform: scaleX(1); } 60% { transform: scaleX(-1); } 65%, 100% { transform: scaleX(1); }
+  0%, 36% { transform: scaleX(1); } 40% { transform: scaleX(-1); } 44% { transform: scaleX(1); }
+  74% { transform: scaleX(1); } 78% { transform: scaleX(-1); } 82%, 100% { transform: scaleX(1); }
 }
 @keyframes pz-vueltas-novia {
-  0%, 30% { transform: scaleX(-1); } 35% { transform: scaleX(1); } 40% { transform: scaleX(-1); }
-  67% { transform: scaleX(-1); } 72% { transform: scaleX(1); } 77%, 100% { transform: scaleX(-1); }
+  0%, 36% { transform: scaleX(-1); } 40% { transform: scaleX(1); } 44% { transform: scaleX(-1); }
+  74% { transform: scaleX(-1); } 78% { transform: scaleX(1); } 82%, 100% { transform: scaleX(-1); }
+}
+@keyframes pz-saltos {
+  0%, 14% { transform: translateY(0); }
+  16.5% { transform: translateY(-9px); }
+  19% { transform: translateY(0); }
+  21.5% { transform: translateY(-9px); }
+  24%, 100% { transform: translateY(0); }
 }
 @keyframes pz-falda { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
 @keyframes pz-velo { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-8deg); } }
@@ -1651,29 +1648,44 @@ button {
   90% { transform: rotate(4deg); }
   100% { transform: rotate(10deg); }
 }
-/* the arms take two steps: one waving up in the air, one opened out to the sides (one arm
-   ahead, the other behind, nearly straight). Negative = forward and up. Each runs for
-   2 cycles, n / 2 times; the value at 50% is the same as at 0% and 100%, so an odd n still
-   ends where pz-reposo expects. */
+/* the arms through the routine (same shares as above). Negative = forward and up; brazo-a is
+   the near arm, brazo-b the far one. Sides: one arm ahead, the other behind, nearly straight.
+   Disco: brazo-a points up high and sweeps down across twice, brazo-b has the hand on the hip. */
 @keyframes pz-brazo-a {
-  0% { transform: rotate(-140deg); } 25% { transform: rotate(-100deg); } 50% { transform: rotate(-140deg); }
-  62% { transform: rotate(-95deg); } 75% { transform: rotate(-85deg); } 88% { transform: rotate(-95deg); }
-  100% { transform: rotate(-140deg); }
+  0% { transform: rotate(-140deg); } 5% { transform: rotate(-110deg); } 10% { transform: rotate(-140deg); } 14% { transform: rotate(-115deg); }
+  18%, 22% { transform: rotate(-150deg); } 24% { transform: rotate(-140deg); }
+  28% { transform: rotate(-90deg); } 32% { transform: rotate(-80deg); } 36% { transform: rotate(-90deg); } 40% { transform: rotate(-85deg); } 44% { transform: rotate(-90deg); }
+  47% { transform: rotate(-140deg); } 50% { transform: rotate(-110deg); } 53% { transform: rotate(-140deg); } 56% { transform: rotate(-130deg); }
+  59% { transform: rotate(-150deg); } 63% { transform: rotate(20deg); } 67% { transform: rotate(-150deg); } 71% { transform: rotate(20deg); }
+  74% { transform: rotate(-140deg); } 77% { transform: rotate(-150deg); } 80% { transform: rotate(-140deg); } 82% { transform: rotate(-150deg); }
+  86% { transform: rotate(-115deg); } 90% { transform: rotate(-140deg); } 94% { transform: rotate(-115deg); } 100% { transform: rotate(-140deg); }
 }
 @keyframes pz-brazo-b {
-  0% { transform: rotate(-100deg); } 25% { transform: rotate(-140deg); } 50% { transform: rotate(-100deg); }
-  62% { transform: rotate(80deg); } 75% { transform: rotate(95deg); } 88% { transform: rotate(80deg); }
-  100% { transform: rotate(-100deg); }
+  0% { transform: rotate(-100deg); } 5% { transform: rotate(-140deg); } 10% { transform: rotate(-100deg); } 14% { transform: rotate(-130deg); }
+  18%, 22% { transform: rotate(-150deg); } 24% { transform: rotate(-140deg); }
+  28% { transform: rotate(85deg); } 32% { transform: rotate(95deg); } 36% { transform: rotate(85deg); } 40% { transform: rotate(92deg); } 44% { transform: rotate(85deg); }
+  47% { transform: rotate(-110deg); } 50% { transform: rotate(-140deg); } 53% { transform: rotate(-110deg); } 56% { transform: rotate(-120deg); }
+  59%, 71% { transform: rotate(35deg); }
+  74% { transform: rotate(-110deg); } 77% { transform: rotate(-150deg); } 80% { transform: rotate(-140deg); } 82% { transform: rotate(-150deg); }
+  86% { transform: rotate(-140deg); } 90% { transform: rotate(-110deg); } 94% { transform: rotate(-140deg); } 100% { transform: rotate(-100deg); }
 }
 @keyframes pz-ante-a {
-  0% { transform: rotate(-20deg); } 25% { transform: rotate(-45deg); } 50% { transform: rotate(-20deg); }
-  62% { transform: rotate(-8deg); } 75% { transform: rotate(-4deg); } 88% { transform: rotate(-8deg); }
-  100% { transform: rotate(-20deg); }
+  0% { transform: rotate(-20deg); } 5% { transform: rotate(-45deg); } 10% { transform: rotate(-20deg); } 14% { transform: rotate(-40deg); }
+  18%, 22% { transform: rotate(-10deg); } 24% { transform: rotate(-20deg); }
+  28% { transform: rotate(-8deg); } 36% { transform: rotate(-4deg); } 44% { transform: rotate(-8deg); }
+  47% { transform: rotate(-20deg); } 50% { transform: rotate(-45deg); } 53% { transform: rotate(-20deg); } 56% { transform: rotate(-30deg); }
+  59%, 71% { transform: rotate(0deg); }
+  74% { transform: rotate(-20deg); } 80% { transform: rotate(-15deg); } 82% { transform: rotate(-20deg); }
+  86% { transform: rotate(-45deg); } 90% { transform: rotate(-20deg); } 94% { transform: rotate(-45deg); } 100% { transform: rotate(-20deg); }
 }
 @keyframes pz-ante-b {
-  0% { transform: rotate(-45deg); } 25% { transform: rotate(-20deg); } 50% { transform: rotate(-45deg); }
-  62% { transform: rotate(-8deg); } 75% { transform: rotate(-4deg); } 88% { transform: rotate(-8deg); }
-  100% { transform: rotate(-45deg); }
+  0% { transform: rotate(-45deg); } 5% { transform: rotate(-20deg); } 10% { transform: rotate(-45deg); } 14% { transform: rotate(-25deg); }
+  18%, 22% { transform: rotate(-10deg); } 24% { transform: rotate(-20deg); }
+  28%, 44% { transform: rotate(-8deg); }
+  47% { transform: rotate(-45deg); } 50% { transform: rotate(-20deg); } 53% { transform: rotate(-45deg); } 56% { transform: rotate(-35deg); }
+  59%, 71% { transform: rotate(-110deg); }
+  74% { transform: rotate(-40deg); } 80% { transform: rotate(-15deg); } 82% { transform: rotate(-20deg); }
+  86% { transform: rotate(-20deg); } 90% { transform: rotate(-45deg); } 94% { transform: rotate(-20deg); } 100% { transform: rotate(-45deg); }
 }
 @keyframes pz-reposo { from { transform: rotate(var(--r0, 0deg)); } to { transform: rotate(var(--r1, 0deg)); } }
 @keyframes pz-beso { from { transform: rotate(var(--b0, 0deg)); } to { transform: rotate(var(--b1, 0deg)); } }
