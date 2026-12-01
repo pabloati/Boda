@@ -31,6 +31,11 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.005" numOctaves="2" seed="21" stitchTiles="stitch"/>
       <feColorMatrix values="0 0 0 0 0.34  0 0 0 0 0.50  0 0 0 0 0.72  -1.4 0 0 0 0.70"/>
     </filter>
+    <!-- a faint brown showing through here and there, like the rock under clear water -->
+    <filter id="rock" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0025 0.005" numOctaves="3" seed="31" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.62  0 0 0 0 0.43  0 0 0 0 0.27  1.3 0 0 0 -0.66"/>
+    </filter>
     <!-- sand grain -->
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch"/>
@@ -45,6 +50,7 @@
 
   <rect width="400" height="200" fill="#9fc6ec"/>
   <rect width="400" height="200" filter="url(#shade)"/>
+  <rect width="400" height="200" filter="url(#rock)"/>
   <rect width="400" height="200" filter="url(#glow)"/>
 
   <!-- strata every 10 px, from 300 px above the tile to 290 px below its top, enough
@@ -53,6 +59,12 @@
     <g fill="none" stroke-linecap="round" transform="translate(0 -300)">
       <!-- broad blurred shadow bands that follow the strata, like the rounded folds
            of the rock (one wide and one narrow every 100 px) -->
+      <!-- a few soft brown bands along the strata, the rock seen through the water -->
+      <g stroke="#9a6a44" filter="url(#soft)">
+        <use xlink:href="#a" href="#a" y="60"  stroke-width="18" opacity="0.10"/>
+        <use xlink:href="#a" href="#a" y="260" stroke-width="18" opacity="0.10"/>
+        <use xlink:href="#a" href="#a" y="460" stroke-width="18" opacity="0.10"/>
+      </g>
       <g stroke="#4f7fb3" filter="url(#soft)">
         <use xlink:href="#a" href="#a" y="35"  stroke-width="26" opacity="0.16"/>
         <use xlink:href="#b" href="#b" y="85"  stroke-width="12" opacity="0.10"/>
