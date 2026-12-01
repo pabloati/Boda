@@ -1529,7 +1529,7 @@ button {
 /* the walk: pierna-a / brazo-b go together, half a cycle away from pierna-b / brazo-a */
 .paseo.is-on {
   --t: calc(var(--n) * var(--ciclo));   /* walking time */
-  --k: calc(var(--t) + 0.3s);           /* the kiss starts */
+  --k: calc(var(--t) - 0.5s);           /* the kiss starts during the last step, so they never stop */
 }
 .paseo.is-on .paseo-novio { animation: pz-novio var(--t) linear both; }
 .paseo.is-on .paseo-novia { animation: pz-novia var(--t) linear both; }
@@ -1564,8 +1564,9 @@ button {
   animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
 }
 
-/* then they lean in: he puts an arm round her, she reaches for him and lifts a foot */
-/* first his hand goes to her waist, then they lean in, and last the heads meet */
+/* the kiss, in one go with the walk: the arms reach out during the last step (pz-hacia starts
+   from wherever the swing is), they lean in as they arrive, and the heads meet; then she lifts
+   her heel */
 .paseo.is-on .torso { --b0: 0deg; animation: pz-beso 0.9s ease-in-out calc(var(--k) + 0.25s) both; }
 .paseo.is-on .paseo-novio .torso { --b1: 9deg; }
 .paseo.is-on .paseo-novia .torso { --b1: 7deg; }
@@ -1573,28 +1574,28 @@ button {
 .paseo.is-on .paseo-novio .cabeza { --b1: 8deg; }
 .paseo.is-on .paseo-novia .cabeza { --b1: -6deg; }
 .paseo.is-on .paseo-novio .brazo-a {
-  --b0: 0deg; --b1: -42deg;
-  animation: pz-brazo-a var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.8s ease-in-out var(--k) forwards;
+  --b1: -42deg;
+  animation: pz-brazo-a var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novio .brazo-a .antebrazo {
-  --b0: -12deg; --b1: -39deg;
-  animation: pz-ante-a var(--ciclo) ease-in-out var(--n) forwards, pz-beso 0.8s ease-in-out var(--k) forwards;
+  --b1: -39deg;
+  animation: pz-ante-a var(--ciclo) ease-in-out var(--n) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .brazo-b {
-  --b0: 0deg; --b1: -63deg;
-  animation: pz-brazo-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+  --b1: -63deg;
+  animation: pz-brazo-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .brazo-b .antebrazo {
-  --b0: -12deg; --b1: -63deg;
-  animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+  --b1: -63deg;
+  animation: pz-ante-b var(--ciclo) ease-in-out var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.8s ease-in-out var(--k) forwards;
 }
 .paseo.is-on .paseo-novia .pierna-b .muslo {
-  --b0: 0deg; --b1: 8deg;
-  animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+  --b1: 8deg;
+  animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.6s ease-out calc(var(--t) + 0.4s) forwards;
 }
 .paseo.is-on .paseo-novia .pierna-b .espinilla {
-  --b0: 0deg; --b1: 45deg;
-  animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-beso 0.7s ease-out var(--k) forwards;
+  --b1: 45deg;
+  animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.6s ease-out calc(var(--t) + 0.4s) forwards;
 }
 
 @keyframes pz-novio { from { transform: translateX(var(--from)); } to { transform: translateX(24%); } }
@@ -1636,6 +1637,7 @@ button {
 @keyframes pz-ante-b { 0%, 100% { transform: rotate(-32deg); } 50% { transform: rotate(-12deg); } }
 @keyframes pz-reposo { from { transform: rotate(var(--r0, 0deg)); } to { transform: rotate(var(--r1, 0deg)); } }
 @keyframes pz-beso { from { transform: rotate(var(--b0, 0deg)); } to { transform: rotate(var(--b1, 0deg)); } }
+@keyframes pz-hacia { to { transform: rotate(var(--b1, 0deg)); } }   /* no start: it blends from the swing */
 
 /* ========================================================
    WHERE & WHEN

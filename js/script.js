@@ -678,7 +678,11 @@
       const figH = paseoFig.offsetHeight || 100;
       paseo.style.setProperty('--from', (-half) + 'px');
       // one cycle (two steps) covers about 0.62 of the figure's height
-      paseo.style.setProperty('--n', String(Math.max(3, Math.round((half + figW * 0.24) / (figH * 0.62)))));
+      const n = Math.max(3, Math.round((half + figW * 0.24) / (figH * 0.62)));
+      paseo.style.setProperty('--n', String(n));
+      // the walk takes 2 s less than at the base pace of 0.84 s a cycle: quicker steps, not
+      // longer ones, so the feet still keep pace with the ground
+      paseo.style.setProperty('--ciclo', Math.max(0.45, (n * 0.84 - 2) / n).toFixed(3) + 's');
     };
     paseoMeasure();
     paseo.classList.add('is-waiting');
