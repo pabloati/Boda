@@ -400,8 +400,8 @@ button {
   }
   #main-content #extra-1 .section-lead,
   #main-content #extra-1 .section-lead * {
-    color: #3a1c0f;   /* dark chocolate: the thin script letters read best dark on the light sand */
-    text-shadow: 0 0 2px rgba(255, 244, 228, 0.8), 0 0 6px rgba(255, 240, 220, 0.68), 0 0 14px rgba(255, 236, 210, 0.48), 0 0 26px rgba(255, 232, 205, 0.32);   /* a cream halo that lifts them off the grain */
+    color: var(--cream-text);   /* the same light letters as the names on the hero photo */
+    text-shadow: 0 1px 2px rgba(40, 18, 8, 0.75), 0 2px 6px rgba(40, 18, 8, 0.6), 0 0 18px rgba(40, 18, 8, 0.5);   /* a dark shadow, as on the hero but stronger for the light sand */   /* a cream halo that lifts them off the grain */
   }
 }
 
