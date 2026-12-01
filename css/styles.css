@@ -1192,14 +1192,41 @@ button {
 ======================================================== */
 .historia {
   padding: 64px 0;
-  /* sandstone strata in the sunny colours of the top-left corner of the hero photo
-     (a background chosen in the editor's «Secciones» tab replaces it) */
-  /* the strata in the sky blue of the Madrid photo (historia-1.jpg), with a light veil
-     over the pattern so the text stands out */
+  /* the sky blue of the Madrid photo (historia-1.jpg); the strata flow over it in ::before */
+  background: #9fc6ec;
+  isolation: isolate;   /* ::before sits over this colour and under the content */
+  overflow: clip;       /* ::before is bigger than the section */
+}
+
+/* The strata (assets/patron-historia.svg, a 400 x 200 tile) with a light veil over them so
+   the text stands out, flowing like a river along their own lines, from the top left to
+   the bottom right. The layer is one tile bigger up and to the left and slides by exactly
+   one tile (400px right, 200px down: the direction the strata run in), then starts
+   again: the same picture, so the loop never shows. Moved with transform, so the browser
+   slides it without redrawing it. Still for those who ask for less motion. */
+.historia::before {
+  content: "";
+  position: absolute;
+  top: -200px;
+  left: -400px;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     linear-gradient(rgba(255, 251, 240, 0.4), rgba(255, 251, 240, 0.4)),
-    #9fc6ec url('../assets/patron-historia.svg') repeat;
-  background-size: auto, 400px 200px;
+    url('../assets/patron-historia.svg') repeat 0 0 / 400px 200px;
+  will-change: transform;
+  animation: historia-river 32s linear infinite;
+}
+
+@keyframes historia-river {
+  from { transform: translate(0, 0); }
+  to { transform: translate(400px, 200px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historia::before { animation: none; }
 }
 
 
