@@ -282,7 +282,7 @@ button {
 @media (min-width: 769px) {
   #main-content #extra-1 { padding-top: 26px; }   /* a little less room on top than the editor's spacing gives */
   #extra-1 .container.narrow { max-width: 1040px; }
-  #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 25px); }
+  #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 28px); }
   #extra-1 .frase-cita { font-size: calc(1.2rem + 13px); }
   #extra-1 .section-lead br:first-of-type { display: none; }
 }
