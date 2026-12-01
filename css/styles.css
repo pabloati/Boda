@@ -398,13 +398,8 @@ button {
       mask-image: var(--m);
     }
   }
-  #main-content #extra-1 .section-lead,
-  #main-content #extra-1 .section-lead * {
-    color: #162139;   /* the navy blue of his T-shirt in the hero photo, a little darker for contrast */
-    text-shadow: 0 0 2px rgba(255, 244, 228, 0.7), 0 0 7px rgba(255, 240, 220, 0.55), 0 0 18px rgba(255, 236, 210, 0.35);   /* a soft cream halo that lifts it off the grain */
-  }
-  /* phones: the light letters of the hero names instead, with a dark shadow */
-  @media (max-width: 768px) {
+  /* the light letters of the hero names, with a dark shadow */
+  @media all {
     #main-content #extra-1 .section-lead,
     #main-content #extra-1 .section-lead * {
       color: var(--cream-text);
@@ -429,8 +424,16 @@ button {
       color: transparent;
       text-shadow: 0 0 3px rgba(30, 14, 6, 0.5), 0 0 7px rgba(30, 14, 6, 0.3);
       pointer-events: none;
-      -webkit-mask: var(--shade-mask) 0 calc(-1 * var(--lead-top, 0px)) / 100% calc(100% + var(--lead-top, 0px)) no-repeat;
-      mask: var(--shade-mask) 0 calc(-1 * var(--lead-top, 0px)) / 100% calc(100% + var(--lead-top, 0px)) no-repeat;
+      /* the pattern starts one period (2 x --sh) above --shade-shift, the first light row */
+      --shade-y: calc(var(--shade-shift, 0px) - var(--sh) * 2 - var(--lead-top, 0px));
+      --shade-h: calc(100% + var(--lead-top, 0px) + var(--sh) * 2);
+      -webkit-mask: var(--shade-mask) 0 var(--shade-y) / 100% var(--shade-h) no-repeat;
+      mask: var(--shade-mask) 0 var(--shade-y) / 100% var(--shade-h) no-repeat;
+    }
+    /* wide screens: band 0 is the photo upright and the light rows come where bands 0
+       and 1 blend (--sh - --o), then every two bands */
+    @media (min-width: 769px) and (orientation: landscape) {
+      #main-content #extra-1 { --shade-shift: calc(var(--sh) - var(--o)); }
     }
   }
 }

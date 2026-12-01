@@ -842,8 +842,10 @@
       let txt = '';
       for (let n = frase.firstChild; n; n = n.nextSibling) {
         if (n.nodeType === 1 && n.classList.contains('frase-cita')) break;
-        if (n.nodeName === 'BR') txt += '\n';
-        else txt += n.textContent;
+        if (n.nodeName === 'BR') {
+          // a break the CSS hides (desktop: the quote on one line) is no break in the copy either
+          if (getComputedStyle(n).display !== 'none') txt += '\n';
+        } else txt += n.textContent;
       }
       txt = txt.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\s+$/, '');
       if (frase.getAttribute('data-shade') !== txt) frase.setAttribute('data-shade', txt);
