@@ -671,16 +671,16 @@
   const paseo = document.getElementById('paseo');
   const paseoFig = paseo ? paseo.querySelector('.paseo-fig') : null;
   if (paseo && paseoFig && !lessMotion && 'IntersectionObserver' in window) {
-    let paseoTotal = 13;
+    let paseoTotal = 10.8;
     const paseoMeasure = function () {
       const half = paseo.clientWidth / 2;
       paseo.style.setProperty('--from', (-half) + 'px');
-      // the dance (css/styles.css, «Paseo») takes 11 s on phones and 13 s on wider screens,
-      // where the way is longer; the step cycles are about 0.72 s each
+      // the dance (css/styles.css, «Paseo») takes 9.2 s on phones and 10.8 s on wider screens,
+      // where the way is longer; the step cycles are about 0.6 s each (1.2 times the first speed)
       const phone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
-      const total = phone ? 11 : 13;
+      const total = phone ? 9.2 : 10.8;
       paseoTotal = total;
-      const n = Math.max(3, Math.round(total / 0.72));
+      const n = Math.max(3, Math.round(total / 0.6));
       paseo.style.setProperty('--n', String(n));
       paseo.style.setProperty('--ciclo', (total / n).toFixed(3) + 's');
     };
