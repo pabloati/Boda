@@ -70,17 +70,17 @@
            only in patches (mask) so they come and go along each band -->
       <g mask="url(#patchy)">
         <g stroke="#9a6a44" filter="url(#soft)">
-          <use xlink:href="#a" href="#a" y="60"  stroke-width="24" opacity="0.4"/>
-          <use xlink:href="#b" href="#b" y="110" stroke-width="10" opacity="0.25"/>
-          <use xlink:href="#a" href="#a" y="160" stroke-width="16" opacity="0.3"/>
-          <use xlink:href="#b" href="#b" y="210" stroke-width="10" opacity="0.25"/>
-          <use xlink:href="#a" href="#a" y="260" stroke-width="24" opacity="0.4"/>
-          <use xlink:href="#b" href="#b" y="310" stroke-width="10" opacity="0.25"/>
-          <use xlink:href="#a" href="#a" y="360" stroke-width="16" opacity="0.3"/>
-          <use xlink:href="#b" href="#b" y="410" stroke-width="10" opacity="0.25"/>
-          <use xlink:href="#a" href="#a" y="460" stroke-width="24" opacity="0.4"/>
-          <use xlink:href="#b" href="#b" y="510" stroke-width="10" opacity="0.25"/>
-          <use xlink:href="#a" href="#a" y="560" stroke-width="16" opacity="0.3"/>
+          <use xlink:href="#a" href="#a" y="60"  stroke-width="24" opacity="0.6"/>
+          <use xlink:href="#b" href="#b" y="110" stroke-width="10" opacity="0.38"/>
+          <use xlink:href="#a" href="#a" y="160" stroke-width="16" opacity="0.46"/>
+          <use xlink:href="#b" href="#b" y="210" stroke-width="10" opacity="0.38"/>
+          <use xlink:href="#a" href="#a" y="260" stroke-width="24" opacity="0.6"/>
+          <use xlink:href="#b" href="#b" y="310" stroke-width="10" opacity="0.38"/>
+          <use xlink:href="#a" href="#a" y="360" stroke-width="16" opacity="0.46"/>
+          <use xlink:href="#b" href="#b" y="410" stroke-width="10" opacity="0.38"/>
+          <use xlink:href="#a" href="#a" y="460" stroke-width="24" opacity="0.6"/>
+          <use xlink:href="#b" href="#b" y="510" stroke-width="10" opacity="0.38"/>
+          <use xlink:href="#a" href="#a" y="560" stroke-width="16" opacity="0.46"/>
         </g>
       </g>
       <g stroke="#4f7fb3" filter="url(#soft)">
