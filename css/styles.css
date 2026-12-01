@@ -207,6 +207,27 @@ button {
 .has-edge[data-edge-from="intro"]::before,
 .has-edge[data-edge-from="countdown"]::before { display: none; }
 
+/* «Nuestra historia» meets the countdown along a straight line covered by a climbing vine
+   with small white flowers (assets/enredadera.svg, a 300 x 44 strip that repeats across),
+   half over each section; no torn edge. «Nuestra historia» stays above the countdown
+   (its --edge-z), so the vine shows over both. */
+.historia.is-torn-below {
+  margin-bottom: 0;
+  -webkit-mask: none;
+  mask: none;
+}
+.historia.is-torn-below::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -22px;
+  height: 44px;
+  z-index: 2;
+  pointer-events: none;
+  background: url('../assets/enredadera.svg') repeat-x 0 50% / 300px 44px;
+}
+
 /* Script heading with a soft wash behind it, like a watercolour blot */
 .h-script {
   position: relative;
