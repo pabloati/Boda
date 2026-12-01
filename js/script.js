@@ -1288,7 +1288,9 @@
     }
 
     const COL = 4;            // px per column of the pile
-    const AT_ONCE = 4;        // flowers in the air at most
+    // three or four in the air within each screenful of the section (it is taller than
+    // the screen), so the guest always sees a few on their way
+    let AT_ONCE = 4, GAP_S = 3;
     let RW = 0, RH = 0, rcols = 0, pile = null, capPx = 0;
     let falling = [], landed = [], rainRunning = false, rainLast = 0, nextIn = 0, clock = 0;
 
@@ -1303,9 +1305,16 @@
       rcols = Math.ceil(RW / COL) + 1;
       pile = new Float32Array(rcols);
       capPx = Math.min(80, RH * 0.1);
+      AT_ONCE = Math.max(4, Math.round(3.5 * RH / Math.max(300, window.innerHeight)));
+      GAP_S = (RH / 27) / AT_ONCE;   // fall time (about 27 px/s) shared out between them
       falling = [];
       landed = [];
       nextIn = 0;
+      // start with the section already sprinkled: one flower at each height on the way down
+      for (let i = 0; i < AT_ONCE; i++) {
+        spawn();
+        falling[falling.length - 1].y = RH * (i + Math.random() * 0.6) / AT_ONCE;
+      }
     };
 
     const spawn = function () {
@@ -1350,7 +1359,7 @@
       nextIn -= dt;
       if (nextIn <= 0 && falling.length < AT_ONCE) {
         spawn();
-        nextIn = 2.5 + Math.random() * 3.5;
+        nextIn = GAP_S * (0.6 + Math.random() * 0.8);
       }
       const still = [];
       for (let i = 0; i < falling.length; i++) {

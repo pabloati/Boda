@@ -1459,7 +1459,8 @@ button {
 }
 
 /* the falling sand that piles up at the bottom (js/script.js, 13): a canvas over the
-   whole section, behind its content */
+   whole section, behind its content. The falling flowers of «Nuestra historia» (14) use
+   it too, but in front of the prints (taps go through: pointer-events none). */
 .arena-canvas {
   position: absolute;
   inset: 0;
@@ -1468,6 +1469,7 @@ button {
   z-index: -1;
   pointer-events: none;
 }
+.arena-canvas.flores-lluvia { z-index: 1; }
 /* on this light yellow the texts are dark, like on the paper sections (instead of the
    cream the editor gives green bands); "Añadir al calendario" stays terracotta */
 #main-content #countdown :is(p, h1, h2, h3, h4, li, .h-script, .section-note, .countdown-number, .countdown-label) {
