@@ -277,6 +277,13 @@ button {
   margin-top: 0.45em;
   font-size: calc(1.2rem + 9px);
 }
+/* Desktop: the quote on one line (its first line break hidden; the text keeps a space
+   before it), 3px larger, in a wider column; the reference stays on the line below */
+@media (min-width: 769px) {
+  #extra-1 .container.narrow { max-width: 1040px; }
+  #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 18px); }
+  #extra-1 .section-lead br:first-of-type { display: none; }
+}
 
 /* Phones and portrait screens (where the hero shows hero-mobile.jpg): the
    "Frase" section continues the canyon floor at the bottom of that photo, as if
