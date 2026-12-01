@@ -296,7 +296,8 @@ button {
    fills the width and a little of its foot is cut off (--d, set further down). */
 @media all {
   #main-content #extra-1 {
-    --fw: max(100vw, 75svh);            /* width of the hero photo on screen */
+    --fw: max(100cqw, 75svh);           /* width of the hero photo on screen (cqw: the section's real width, like the hero's) */
+    container-type: inline-size;
     --fh: calc(var(--fw) * 4 / 3);      /* its height (3:4 photo) */
     --sh: calc(var(--fh) * 0.056);      /* the sand strip: last 5.6% of the photo */
     --fx: 40%;                          /* its horizontal place, as the hero's object-position */
@@ -365,7 +366,7 @@ button {
   @media (min-width: 769px) and (orientation: landscape) {
     #main-content #extra-1 {
       --fx: 50%;
-      --sh: calc(var(--fh) * 0.068);   /* from the hero's cut (93.2%) to the photo's foot */
+      --sh: calc(var(--fh) * 0.064);   /* from the hero's cut (93.6%) to the photo's foot */
     }
     /* upside-down copies, bands 1, 3, 5, 7 */
     #main-content #extra-1::before {
@@ -905,6 +906,7 @@ button {
   height: 100svh;
   overflow: hidden;
   background: var(--olive-deep);
+  container-type: inline-size;   /* cqw = its real width (100vw would include the scrollbar) */
 }
 
 .hero-photo {
@@ -959,11 +961,11 @@ button {
    shade coming down from there (as on phones). */
 @media (min-width: 769px) and (orientation: landscape) {
   :root { --veil-h: 100%; }
-  /* the bottom of the screen is always at 93.2% of the photo's height, flush with the
-     bottom of the lowest shoe, whatever the screen's shape: the photo is 100vw wide and
-     133.33vw tall, so its top goes at 100svh - 0.932 x 133.33vw. «Frase» goes on from
-     exactly that row (its --sh is the 6.8% left below). */
-  .hero-photo img { object-position: 50% 88%; object-position: 50% calc(100svh - 124.27vw); }   /* 0.932 x 133.33vw */
+  /* the bottom of the screen is always at 93.6% of the photo's height, flush with the
+     bottom of the lowest shoe, whatever the screen's shape: the photo is as wide as the
+     stage (100cqw) and 133.33cqw tall, so its top goes at 100svh - 0.936 x 133.33cqw.
+     «Frase» goes on from exactly that row (its --sh is the 6.4% left below). */
+  .hero-photo img { object-position: 50% 88%; object-position: 50% calc(100svh - 124.8cqw); }   /* 0.936 x 133.33cqw */
   .card-back { background-position: 50% 88%; }
   /* "Desliza" at the bottom of the screen, centred; it fades as the page moves on */
   .hero-content,
