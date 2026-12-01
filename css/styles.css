@@ -1608,6 +1608,19 @@ button {
 @keyframes pz-baile { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(6deg); } 75% { transform: rotate(-6deg); } }
 @keyframes pz-vuelta-novio { 0%, 30% { transform: scaleX(1); } 38% { transform: scaleX(-1); } 46%, 100% { transform: scaleX(1); } }
 @keyframes pz-vuelta-novia { 0%, 52% { transform: scaleX(-1); } 60% { transform: scaleX(1); } 68%, 100% { transform: scaleX(-1); } }
+/* desktop: the way is longer, so each one twirls twice */
+@media (min-width: 769px) {
+  .paseo.is-on .paseo-novio svg { animation-name: pz-vueltas-novio; }
+  .paseo.is-on .paseo-novia svg { animation-name: pz-vueltas-novia; }
+}
+@keyframes pz-vueltas-novio {
+  0%, 18% { transform: scaleX(1); } 23% { transform: scaleX(-1); } 28% { transform: scaleX(1); }
+  55% { transform: scaleX(1); } 60% { transform: scaleX(-1); } 65%, 100% { transform: scaleX(1); }
+}
+@keyframes pz-vueltas-novia {
+  0%, 30% { transform: scaleX(-1); } 35% { transform: scaleX(1); } 40% { transform: scaleX(-1); }
+  67% { transform: scaleX(-1); } 72% { transform: scaleX(1); } 77%, 100% { transform: scaleX(-1); }
+}
 @keyframes pz-falda { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
 @keyframes pz-velo { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-8deg); } }
 @keyframes pz-muslo-a {
