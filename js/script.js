@@ -898,8 +898,10 @@
       capCells = Math.max(6, Math.round(Math.min(H * 0.22, 110) / CELL));   // the mound's top
       srcX = Math.round(W / 2);   // in the middle, behind the numbers and the texts
       grains = [];
-      // the mound starts already a little made: the sand of about 15 seconds of stream
-      for (let i = 0; i < 15 * SAND_RATE; i++) {
+      // the mound starts already a little made: the sand of about 15 seconds of stream on
+      // phones, 22 on desktop (wider screens, wider mound)
+      const preSeconds = window.matchMedia && window.matchMedia('(min-width: 769px)').matches ? 22 : 15;
+      for (let i = 0; i < preSeconds * SAND_RATE; i++) {
         addGrainToMound(Math.max(0, Math.min(cols - 1, Math.floor((srcX + (Math.random() - 0.5) * 5) / CELL))));
       }
     };
