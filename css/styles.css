@@ -1426,9 +1426,9 @@ button {
    texture every section gets (.section above, with !important), hence the
    !important and the #main-content. */
 #main-content #countdown {
-  /* its own green, a little lighter and softer than the editor's «Verde»; the strata
-     in patron-cuenta.svg are drawn in greens that go with it */
-  background-color: #c3e3a8;
+  /* its own colour, a soft sand yellow (#F3DB9F), instead of the editor's «Verde»; the
+     strata in patron-cuenta.svg are drawn in translucent sage greens */
+  background-color: #f3db9f;
   color: var(--ink);
   /* the same light veil as «Nuestra historia», over the strata */
   background-image:
