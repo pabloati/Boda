@@ -386,6 +386,15 @@
   const modalImg = document.getElementById('rsvp-modal-img');
   const modalMeme = document.getElementById('rsvp-modal-meme');
   const modalImgYes = modalImg ? modalImg.getAttribute('src') : '';
+  // The couple peeking over the card (built in 10g): up while it is sent, then celebrating
+  // for a yes or sunk to their eyes for a no; standing still if the reply could not be saved.
+  let modalAsoman = null;
+  function setRsvpFigures(mood) {
+    if (!modalAsoman) return;
+    modalAsoman.classList.add('is-on');
+    modalAsoman.classList.toggle('is-fiesta', mood === 'yes');
+    modalAsoman.classList.toggle('is-no', mood === 'no');
+  }
   function setRsvpPhoto(coming) {
     if (modalImg && modalImg.parentNode) {
       const src = coming ? modalImgYes : 'assets/foto-envio-no.jpg?v=20261202b';
@@ -490,6 +499,7 @@
       if (submitButton) submitButton.disabled = true;
       const spinner = '<i class="fa-solid fa-spinner fa-spin"></i> ';
       setRsvpPhoto(data.status === 'asistire');
+      setRsvpFigures(data.status === 'asistire' ? 'yes' : 'no');
       showRsvpStatus('pending', t('rsvp.titleSending'), spinner + t('rsvp.sending'));
       const slowHint = setTimeout(() => {
         if (modalText) modalText.innerHTML = spinner + t('rsvp.stillSending');
@@ -512,6 +522,7 @@
         console.warn('RSVP not saved:', err);
         sending = false;
         if (submitButton) submitButton.disabled = false;
+        setRsvpFigures('');
         showRsvpStatus('error', t('rsvp.titleError'), '<p>' + t('rsvp.error') + '</p>');
       });
     });
@@ -897,16 +908,32 @@
     ['asoma-novio', document.querySelector('#paseo .paseo-novio svg')],
     ['asoma-novia', document.querySelector('#paseo .paseo-novia svg')]
   ].filter(function (q) { return q[1]; });
-  if (rsvpForm && asomaSrc.length) {
-    const asoman = document.createElement('div');
-    asoman.className = 'asoman';
-    asoman.setAttribute('aria-hidden', 'true');
+  const asomaBuild = function () {
+    const box = document.createElement('div');
+    box.className = 'asoman';
+    box.setAttribute('aria-hidden', 'true');
     asomaSrc.forEach(function (q) {
       const fig = document.createElement('div');
       fig.className = 'asoma ' + q[0];
       fig.appendChild(q[1].cloneNode(true));
-      asoman.appendChild(fig);
+      box.appendChild(fig);
     });
+    return box;
+  };
+  // The same two over the sending card, which covers the form: the card goes into a wrapper
+  // (the card itself scrolls, so it would clip them) and they stand on its top edge.
+  // setRsvpFigures() in section 7 sets their mood.
+  const modalCard = rsvpModal ? rsvpModal.querySelector('.rsvp-modal-card') : null;
+  if (modalCard && asomaSrc.length) {
+    const wrap = document.createElement('div');
+    wrap.className = 'rsvp-modal-wrap';
+    modalCard.parentNode.insertBefore(wrap, modalCard);
+    modalAsoman = asomaBuild();
+    wrap.appendChild(modalAsoman);
+    wrap.appendChild(modalCard);
+  }
+  if (rsvpForm && asomaSrc.length) {
+    const asoman = asomaBuild();
     rsvpForm.insertBefore(asoman, rsvpForm.firstChild);
     rsvpForm.classList.add('has-asoman');
 

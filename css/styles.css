@@ -2213,6 +2213,25 @@ button {
 .asoman.is-si .fb-brazo-i { animation: as-arriba-i 1.5s ease-in-out both; }
 .asoman.is-si .fb-brazo-d { animation: as-arriba-d 1.5s ease-in-out both; }
 
+/* Over the sending card (.rsvp-modal-wrap is made by the script around the card): .is-fiesta
+   for a yes, they keep hopping with their arms up while the card is open */
+.rsvp-modal-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 100%);
+  max-height: calc(100% - 64px);
+  margin-top: 64px;               /* room for the two heads above the card */
+}
+.rsvp-modal-wrap .rsvp-modal-card { width: 100%; min-height: 0; }
+.rsvp-modal-wrap .asoman { bottom: 100%; }
+.asoman.is-fiesta .asoma { animation: as-salto 0.7s ease-in-out infinite; }
+.asoman.is-fiesta .asoma-novia { animation-delay: 0.35s; }
+.asoman.is-fiesta .fb-brazo-i { animation: as-fiesta-i 0.7s ease-in-out infinite; }
+.asoman.is-fiesta .fb-brazo-d { animation: as-fiesta-d 0.7s ease-in-out infinite; }
+@keyframes as-fiesta-i { 0%, 100% { transform: rotate(165deg); } 50% { transform: rotate(140deg); } }
+@keyframes as-fiesta-d { 0%, 100% { transform: rotate(-165deg); } 50% { transform: rotate(-140deg); } }
+
 @keyframes as-hola-i {
   0%, 100% { transform: rotate(0deg); }
   14%, 42%, 70% { transform: rotate(158deg); }
@@ -2229,6 +2248,9 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .asoma, .asoman.is-on.is-no .asoma { transition: none; }
+  .asoman.is-fiesta .asoma { animation: none; }
+  .asoman.is-fiesta .fb-brazo-i { animation: none; transform: rotate(160deg); }
+  .asoman.is-fiesta .fb-brazo-d { animation: none; transform: rotate(-160deg); }
 }
 
 .location-name {
