@@ -542,6 +542,9 @@ button {
 /* trial (2026-12-03): the RSVP is the other way round, a green section (its colour is set in
    css/editor.css, the same #d1fdbf as «Dónde y cuándo») with a white sheet for the form */
 .rsvp-form.paper-panel { background: #fdfcf9; }
+/* on the white sheet the fields are cream with a firmer line, so they read as boxes */
+.rsvp-form .form-control { background-color: #f5efde; border-color: #c9bc9a; }
+.rsvp-form .choice span { background: #f5efde; border-color: #c9bc9a; }
 
 /* ========================================================
    1. ENVELOPE OVERLAY (photo-based, see the comment in index.html)
@@ -2205,7 +2208,14 @@ button {
 .asoma-novio { right: calc(26px + var(--w) * 0.86); }
 .asoma-novia { transition-delay: 0.15s; }
 .asoman.is-on .asoma { transform: translateY(0); }
-.asoman.is-on.is-no .asoma { transform: translateY(calc(var(--w) * 2 * 0.2)); transition: transform 0.7s ease-in-out; }
+/* a no: each sinks until the sheet's edge is just under the eyes (his are higher in the
+   drawing than hers), and the sad face is shown (.cara-triste in the figures of index.html) */
+.asoma-novio { --hundir: 0.185; }
+.asoma-novia { --hundir: 0.15; }
+.asoman.is-on.is-no .asoma { transform: translateY(calc(var(--w) * 2 * var(--hundir))); transition: transform 0.7s ease-in-out; }
+.cara-triste { display: none; }
+.asoman.is-no .cara-triste { display: inline; }
+.asoman.is-no .cara-feliz { display: none; }
 .asoma svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .asoma .salto, .asoma .espalda, .asoma .paseo-sombra { display: none; }
 
