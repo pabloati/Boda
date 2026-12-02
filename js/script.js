@@ -887,6 +887,62 @@
     else window.addEventListener('load', function () { window.setTimeout(entraWatch, 300); });
   }
 
+  // --- 10g. ¿NOS ACOMPAÑAS?: the couple peek over the top edge of the form ---
+  // Copies of the countdown's two figures, seen from the front, stand behind the form's sheet
+  // (css/styles.css «Asoman»): head and shoulders show above its top edge. They pop up and wave
+  // when the top of the form comes into view; «Sí, allí estaré» makes them hop with their arms
+  // up, «No podré ir» makes them sink until only their eyes show. With reduced motion they
+  // just stand there (and sink for a no) without moving.
+  const asomaSrc = [
+    ['asoma-novio', document.querySelector('#paseo .paseo-novio svg')],
+    ['asoma-novia', document.querySelector('#paseo .paseo-novia svg')]
+  ].filter(function (q) { return q[1]; });
+  if (rsvpForm && asomaSrc.length) {
+    const asoman = document.createElement('div');
+    asoman.className = 'asoman';
+    asoman.setAttribute('aria-hidden', 'true');
+    asomaSrc.forEach(function (q) {
+      const fig = document.createElement('div');
+      fig.className = 'asoma ' + q[0];
+      fig.appendChild(q[1].cloneNode(true));
+      asoman.appendChild(fig);
+    });
+    rsvpForm.insertBefore(asoman, rsvpForm.firstChild);
+    rsvpForm.classList.add('has-asoman');
+
+    const asomaMood = function (picked) {
+      const el = rsvpForm.querySelector('input[name="attendanceStatus"]:checked');
+      const no = !!el && el.value === 'no_asistire';
+      asoman.classList.toggle('is-no', no);
+      asoman.classList.remove('is-si', 'is-hola');
+      if (!no && picked && !lessMotion) {
+        void asoman.offsetWidth;   // so the hop starts again
+        asoman.classList.add('is-si');
+      }
+    };
+    attendanceRadios.forEach(function (r) { r.addEventListener('change', function () { asomaMood(true); }); });
+    // after a reply is sent the form is reset to «yes»: back to how they started
+    rsvpForm.addEventListener('reset', function () { window.setTimeout(function () { asomaMood(false); }, 0); });
+    asomaMood(false);
+
+    if (lessMotion || !('IntersectionObserver' in window)) {
+      asoman.classList.add('is-on');
+    } else {
+      let holaTimer = null;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          window.clearTimeout(holaTimer);
+          if (!e.isIntersecting) { asoman.classList.remove('is-on', 'is-hola', 'is-si'); return; }
+          asoman.classList.add('is-on');
+          if (!asoman.classList.contains('is-no')) {
+            asoman.classList.add('is-hola');
+            holaTimer = window.setTimeout(function () { asoman.classList.remove('is-hola'); }, 3400);
+          }
+        });
+      }, { threshold: 0.6 }).observe(asoman);
+    }
+  }
+
   // Fireworks over the whole countdown section: a canvas laid over it (css .fuegos) for about
   // five seconds, rockets rising from the bottom and bursting in colours; then it is removed.
   // Only called from the dance above, so guests who asked for less motion never get it.
