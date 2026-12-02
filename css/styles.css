@@ -22,8 +22,10 @@
   --terracotta-deep: #8f4a2f;
 
   --ink: #3b382f;
-  --ink-soft: #6f6a5c;
-  --ink-faint: #9b958a;
+  /* the two greys (#6f6a5c, #9b958a) were hard to read on the coloured sections, so every
+     text is the same dark ink (2026-12-02); only the form placeholders stay grey */
+  --ink-soft: #3b382f;
+  --ink-faint: #3b382f;
   --cream-text: #f6f2e8;
   --gold: #a8853f;   /* the wax seal's gold: the line under the hero veil */
 
@@ -3031,7 +3033,7 @@ button {
 }
 
 .form-control::placeholder {
-  color: var(--ink-faint);
+  color: #9b958a;   /* grey on purpose: an example, not a typed answer */
   font-style: italic;
 }
 
@@ -4520,10 +4522,12 @@ html.rsvp-modal-open { overflow: hidden; }
   margin: 40px 0 6px;
 }
 
-/* «Todo el día» and the hint, above the map */
-.mapa-views-top { margin: 14px 0 0; }
+/* under the map «Todo el día» has the first row to itself, the four places come right below;
+   the hint stays above the map */
+.mapa-views-top { margin-bottom: 0; }
+.mapa-views-top + .mapa-views { margin-top: 10px; }
 .mapa-hint {
-  margin: 4px 0 0;
+  margin: 14px 0 0;
   text-align: center;
   color: var(--ink-faint);
   font-style: italic;
@@ -4607,14 +4611,12 @@ body.mapa-open .lang-toggle { display: none; }
 .mapa-section.is-open .mapa-canvas { aspect-ratio: auto; height: 100%; touch-action: none; }
 .mapa-section.is-open .mapa-views { margin: 12px 8px 0; }
 .mapa-section.is-open .mapa-card { padding-bottom: 14px; }
-.mapa-section.is-open .mapa-views-top { margin-top: 12px; }
 .mapa-section.is-open .mapa-hint { margin-bottom: 8px; }
 
 @media (max-width: 768px) {
   .mapa-canvas { aspect-ratio: 4 / 5; }
   .mapa-frame { margin-bottom: 30px; }
   .mapa-views { gap: 10px 12px; margin-top: 40px; }
-  .mapa-views-top { margin-top: 10px; }
   .mapa-views .link-button { font-size: 1.2rem; }
   .mapa-card { min-height: 150px; }
   /* the map's container reaches the screen edges on phones: the two lines keep a margin */
