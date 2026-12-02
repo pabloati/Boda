@@ -3656,7 +3656,8 @@ html.rsvp-modal-open { overflow: hidden; }
   align-items: stretch;
   background: #f4f1e6;   /* the map's own ground (the --paper of .mapa-canvas) */
   border: 1px solid var(--frame);
-  box-shadow: 0 0 0 4px var(--paper);   /* the gap it opens in the frame keeps the page's colour */
+  /* no gap around it: the frame's terracotta line runs straight into the plate's own
+     (the 4 px halo in --paper showed as a green box on the sandy section) */
 }
 
 .mapa-tool,
