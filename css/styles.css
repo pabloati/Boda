@@ -2183,7 +2183,7 @@ button {
    One clock of 7 s (--T) for every part, so the percentages below are moments of the same film:
    0-7% they appear · 9-17% the camera goes up to her face · 27% flash · 33-41% the photo comes
    out · 42-50% the camera goes down · 50-60% she holds the photo out to him · 66-74% he looks at
-   it · 80% he looks back at the guest · 84-96% he nods twice.
+   it · 80% he looks back at the guest, thumb up · 84-96% he nods twice.
    The rules outside .is-on draw the last frame, which is what stays (and all there is with
    reduced motion or no script). */
 .social-section { position: relative; }
@@ -2196,6 +2196,7 @@ button {
 .fz-camara { transform: translateY(16px); }
 .fz-sale, .fz-destello, .fz-mano-izq, .fz-bp-izq, .fz-bc { opacity: 0; }
 .fz-brazo-foto { transform: rotate(78deg); }
+.fz-el-brazo { opacity: 0; }   /* the last frame has his thumb up */
 
 .fotografos.is-on .fz { animation: fz-entrar var(--T) ease-out both; }
 .fotografos.is-on .fz-flash { animation: fz-flash var(--T) linear both; }
@@ -2212,6 +2213,8 @@ button {
 .fotografos.is-on .fz-el-cara { animation: fz-el-cara var(--T) ease-in-out both; }
 .fotografos.is-on .fz-el-cabeza { animation: fz-el-cabeza var(--T) ease-in-out both; }
 .fotografos.is-on .fz-ella-cara { animation: fz-ella-cara var(--T) ease-in-out both; }
+.fotografos.is-on .fz-el-brazo { animation: fz-el-brazo var(--T) step-end both; }
+.fotografos.is-on .fz-el-pulgar { animation: fz-el-pulgar var(--T) ease-out both; }
 
 @keyframes fz-entrar { 0% { opacity: 0; transform: translateY(10px); } 7%, 100% { opacity: 1; transform: none; } }
 @keyframes fz-flash { 0%, 26.5% { opacity: 0; } 27.5% { opacity: 0.85; } 33%, 100% { opacity: 0; } }
@@ -2254,6 +2257,14 @@ button {
   80% { transform: rotate(0deg) translateY(0); }
   84%, 92% { transform: translateY(1px); }
   88%, 96%, 100% { transform: translateY(0); }
+}
+/* as he looks back at the guest his far arm bends and the thumb goes up, with a small bounce */
+@keyframes fz-el-brazo { 0% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes fz-el-pulgar {
+  0%, 79.9% { opacity: 0; transform: rotate(-35deg) scale(0.7); }
+  80% { opacity: 1; transform: rotate(-35deg) scale(0.7); }
+  85% { opacity: 1; transform: rotate(6deg) scale(1.08); }
+  89%, 100% { opacity: 1; transform: none; }
 }
 @keyframes fz-ella-cara {
   0%, 52% { transform: translateX(0); }

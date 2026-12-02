@@ -28,8 +28,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <!-- Main Stylesheet. ?v= busts browser caches after each deploy: bump it whenever css/js change -->
-  <link rel="stylesheet" href="css/styles.css?v=202612030330-entrada3">
-  <link rel="stylesheet" href="css/editor.css?v=202612030330-entrada3">
+  <link rel="stylesheet" href="css/styles.css?v=202612030400-entrada3">
+  <link rel="stylesheet" href="css/editor.css?v=202612030400-entrada3">
 
   <!-- The envelope is the first thing on screen, so fetch its two images early -->
   <link rel="preload" as="image" href="assets/sobre.jpg?v=20261110v">
@@ -1129,8 +1129,18 @@
               <path d="M29.2 31h1.6l.6 10-1.4 1.6-1.4-1.6z" fill="#9c5a48"/>
               <path d="M25.5 30l3.5 11M34.5 30l-3.5 11" stroke="#0d0e10" stroke-width=".8" fill="none"/>
               <circle cx="24.6" cy="36" r="1.6" fill="#c66b4e"/>
-              <rect x="17" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje) #2f3035"/>
-              <circle cx="19.5" cy="62.8" r="2.8" fill="url(#pz-piel) #e9bd9b"/>
+              <!-- his arm on the far side from her: hanging, or bent with the thumb up at the end -->
+              <g class="fz-el-brazo">
+                <rect x="17" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje) #2f3035"/>
+                <circle cx="19.5" cy="62.8" r="2.8" fill="url(#pz-piel) #e9bd9b"/>
+              </g>
+              <g class="fz-el-pulgar" style="transform-origin:19.5px 34px">
+                <path d="M19.600 34l-5.200 11.500-1.600-8.500" stroke="url(#pz-traje) #2f3035" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="11.300" y="34.400" width="3" height="1.800" rx=".7" fill="#f6f2e8"/>
+                <rect x="11.900" y="26.800" width="2.300" height="5.500" rx="1.150" fill="url(#pz-piel) #e9bd9b"/>
+                <rect x="10.200" y="29.800" width="5.400" height="4.800" rx="2" fill="url(#pz-piel) #e9bd9b"/>
+                <path d="M10.800 31.500h3.600M10.800 33h3.600" stroke="#c98f6c" stroke-width=".35"/>
+              </g>
               <rect x="38" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje) #2f3035"/>
               <circle cx="40.5" cy="62.8" r="2.8" fill="url(#pz-piel) #e9bd9b"/>
               <g class="fz-el-cabeza" style="transform-origin:30px 27px">
@@ -1240,13 +1250,13 @@
 
   </main>
 
-  <script src="js/i18n.js?v=202612030330-entrada3"></script>
-  <script src="js/rsvp-config.js?v=202612030330-entrada3"></script>
-  <script src="js/script.js?v=202612030330-entrada3"></script>
-  <script src="js/playlist-config.js?v=202612030330-entrada3"></script>
-  <script src="js/playlist.js?v=202612030330-entrada3"></script>
-  <script src="js/mapa.js?v=202612030330-entrada3"></script>
-  <script src="js/flores-layout.js?v=202612030330-entrada3"></script>
-  <script src="js/flores.js?v=202612030330-entrada3"></script>
+  <script src="js/i18n.js?v=202612030400-entrada3"></script>
+  <script src="js/rsvp-config.js?v=202612030400-entrada3"></script>
+  <script src="js/script.js?v=202612030400-entrada3"></script>
+  <script src="js/playlist-config.js?v=202612030400-entrada3"></script>
+  <script src="js/playlist.js?v=202612030400-entrada3"></script>
+  <script src="js/mapa.js?v=202612030400-entrada3"></script>
+  <script src="js/flores-layout.js?v=202612030400-entrada3"></script>
+  <script src="js/flores.js?v=202612030400-entrada3"></script>
 </body>
 </html>
