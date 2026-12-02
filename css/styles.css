@@ -532,12 +532,13 @@ button {
 
 /* the sheets of the RSVP form and of the playlist: the green of «Dónde y cuándo» (#d1fdbf) as
    it is seen there. The section carries the paper texture and these sheets do not, so the
-   colour is mixed with the brown of the texture's shadows (6%, measured on screenshots). If
-   that section's colour changes, change #d1fdbf here too. */
+   colour is mixed with the brown of the texture's shadows. 6% measures the same as the section
+   on screenshots, but the couple still saw the flat sheet as lighter, so it is 13% (2026-12-03).
+   If that section's colour changes, change #d1fdbf here too. */
 .rsvp-form.paper-panel,
 .playlist-card.paper-panel {
-  background: #cbf3b6;
-  background: color-mix(in srgb, #d1fdbf 94%, #685231);
+  background: #c3e7ad;
+  background: color-mix(in srgb, #d1fdbf 87%, #685231);
 }
 
 /* ========================================================
@@ -2509,8 +2510,8 @@ html.rsvp-modal-open { overflow: hidden; }
   padding: 18px 18px 22px;
   /* the green of «Dónde y cuándo» as it is seen there, with no paper texture (the same mix
      as the form's sheet, .rsvp-form.paper-panel) */
-  background: #cbf3b6;
-  background: color-mix(in srgb, #d1fdbf 94%, #685231);
+  background: #c3e7ad;
+  background: color-mix(in srgb, #d1fdbf 87%, #685231);
   color: var(--ink);
   border-radius: 6px;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
