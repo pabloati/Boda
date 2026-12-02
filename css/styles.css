@@ -65,7 +65,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Paper grain over the whole page, under the envelope overlay and the floating button */
+/* Paper grain over the whole page, under the envelope overlay and the floating button.
+   A dark grain with plain blending: mix-blend-mode: multiply looked the same but made the
+   browser keep one more layer as tall as the whole page. */
 body::before {
   content: "";
   position: fixed;
@@ -73,8 +75,7 @@ body::before {
   z-index: 2;
   pointer-events: none;
   opacity: 0.22;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.52 0 0 0 0 0.45 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.165 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .main-content {
@@ -144,6 +145,13 @@ button {
 .band-sage {
   background: var(--olive-soft);
 }
+
+/* ---------- Far sections rest ----------
+   js/script.js (14) marks with .is-lejos every section more than one screen away: its animations
+   stop and its drawings, canvases and prints are not painted, so a phone keeps few layers in
+   memory. Nothing changes size, and the texts stay in place. */
+.is-lejos, .is-lejos *, .is-lejos *::before, .is-lejos *::after { animation-play-state: paused !important; }
+.is-lejos svg, .is-lejos canvas, .is-lejos .hfoto-card { visibility: hidden !important; }
 
 /* ---------- Paper and torn edges ----------
    Every section is a sheet of real paper: assets/papel.webp is a photo of recycled paper turned

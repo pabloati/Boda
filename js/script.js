@@ -1758,4 +1758,19 @@
     if (el) flowerRain(el);
   });
 
+  // --- 14. FAR SECTIONS REST ---
+  // A section more than one screen away from the visible part gets .is-lejos: css/styles.css
+  // stops its animations and hides its drawings and canvases (the texts stay, so links, find in
+  // page and screen readers still reach them). Each animated piece is a layer of its own for the
+  // browser, and whatever is painted over it becomes one too, so with every section awake a
+  // phone held about 150 layers and ran out of graphics memory when the guest zoomed in.
+  if ('IntersectionObserver' in window) {
+    const restWatcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('is-lejos', !e.isIntersecting); });
+    }, { rootMargin: '100% 0px 100% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('#main-content > header, #main-content > section, #main-content > footer'), function (el) {
+      restWatcher.observe(el);
+    });
+  }
+
 })();
