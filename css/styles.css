@@ -2178,6 +2178,89 @@ button {
 @keyframes en-paso { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes en-brazo { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-24deg); } }
 
+/* «Fotógrafos»: in the Fotos section the couple take a Polaroid of the guest (index.html
+   #fotografos; js/script.js 10h adds .is-listo, then .is-on each time the scene comes into view).
+   One clock of 7 s (--T) for every part, so the percentages below are moments of the same film:
+   0-7% they appear · 9-17% the camera goes up to her face · 27% flash · 33-41% the photo comes
+   out · 42-50% the camera goes down · 50-60% she holds the photo out to him · 66-74% he looks at
+   it · 80% he looks back at the guest · 84-96% he nods twice.
+   The rules outside .is-on draw the last frame, which is what stays (and all there is with
+   reduced motion or no script). */
+.social-section { position: relative; }
+.fotografos { --T: 7s; width: 230px; margin: 30px auto 0; }
+.fz { display: block; width: 100%; height: auto; overflow: visible; }
+.fz-flash { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; pointer-events: none; }
+.fotografos.is-listo .fz { opacity: 0; }
+.fotografos.is-listo.is-on .fz { opacity: 1; }
+
+.fz-camara { transform: translateY(16px); }
+.fz-sale, .fz-destello, .fz-mano-izq, .fz-bp-izq, .fz-bc { opacity: 0; }
+.fz-brazo-foto { transform: rotate(78deg); }
+
+.fotografos.is-on .fz { animation: fz-entrar var(--T) ease-out both; }
+.fotografos.is-on .fz-flash { animation: fz-flash var(--T) linear both; }
+.fotografos.is-on .fz-camara { animation: fz-camara var(--T) ease-in-out both; }
+.fotografos.is-on .fz-destello { animation: fz-destello var(--T) ease-out both; }
+.fotografos.is-on .fz-sale { animation: fz-sale var(--T) ease-out both; }
+.fotografos.is-on .fz-mano-izq { animation: fz-hasta-50 var(--T) step-end both; }
+.fotografos.is-on .fz-bp-izq { animation: fz-bp-izq var(--T) step-end both; }
+.fotografos.is-on .fz-bp-der { animation: fz-bp-der var(--T) step-end both; }
+.fotografos.is-on .fz-bc { animation: fz-bc var(--T) step-end both; }
+.fotografos.is-on .fz-brazo-foto { animation: fz-brazo-foto var(--T) ease-in-out both; }
+.fotografos.is-on .fz-retrato { animation: fz-retrato var(--T) linear both; }
+.fotografos.is-on .fz-revelado { animation: fz-revelado var(--T) linear both; }
+.fotografos.is-on .fz-el-cara { animation: fz-el-cara var(--T) ease-in-out both; }
+.fotografos.is-on .fz-el-cabeza { animation: fz-el-cabeza var(--T) ease-in-out both; }
+.fotografos.is-on .fz-ella-cara { animation: fz-ella-cara var(--T) ease-in-out both; }
+
+@keyframes fz-entrar { 0% { opacity: 0; transform: translateY(10px); } 7%, 100% { opacity: 1; transform: none; } }
+@keyframes fz-flash { 0%, 26.5% { opacity: 0; } 27.5% { opacity: 0.85; } 33%, 100% { opacity: 0; } }
+@keyframes fz-camara { 0%, 9% { transform: translateY(16px); } 17%, 42% { transform: translateY(0); } 50%, 100% { transform: translateY(16px); } }
+@keyframes fz-destello {
+  0%, 26.5% { opacity: 0; transform: scale(0.2); }
+  27.5% { opacity: 1; transform: scale(1); }
+  34% { opacity: 0; transform: scale(3); }
+  100% { opacity: 0; transform: scale(3); }
+}
+@keyframes fz-sale {
+  0%, 33% { opacity: 1; transform: translateY(-8px); }
+  41%, 50% { opacity: 1; transform: translateY(0); }
+  51%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes fz-hasta-50 { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes fz-bp-izq { 0% { opacity: 1; } 13% { opacity: 0; } 46% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes fz-bp-der { 0% { opacity: 1; } 13% { opacity: 0; } 46%, 100% { opacity: 1; } }
+@keyframes fz-bc { 0% { opacity: 0; } 13% { opacity: 1; } 46%, 100% { opacity: 0; } }
+@keyframes fz-brazo-foto {
+  0%, 49.9% { opacity: 0; transform: rotate(18deg); }
+  50% { opacity: 1; transform: rotate(18deg); }
+  60% { opacity: 1; transform: rotate(80deg); }
+  64% { transform: rotate(74deg); }
+  68%, 100% { opacity: 1; transform: rotate(78deg); }
+}
+/* the picture develops in her hand: grey at first, then the two of them */
+@keyframes fz-revelado { 0%, 55% { fill: #8b8f93; } 72%, 100% { fill: #f0c98f; } }
+@keyframes fz-retrato { 0%, 58% { opacity: 0; } 74%, 100% { opacity: 1; } }
+@keyframes fz-el-cara {
+  0%, 60% { transform: translate(0, 0); }
+  66%, 74% { transform: translate(2.4px, 0.6px); }
+  80% { transform: translate(0, 0); }
+  84%, 92% { transform: translate(0, 1.8px); }
+  88%, 96%, 100% { transform: translate(0, 0); }
+}
+@keyframes fz-el-cabeza {
+  0%, 60% { transform: rotate(0deg); }
+  66%, 74% { transform: rotate(7deg); }
+  80% { transform: rotate(0deg) translateY(0); }
+  84%, 92% { transform: translateY(1px); }
+  88%, 96%, 100% { transform: translateY(0); }
+}
+@keyframes fz-ella-cara {
+  0%, 52% { transform: translateX(0); }
+  60%, 76% { transform: translateX(-2.2px); }
+  82%, 100% { transform: translateX(0); }
+}
+
 /* «Asoman»: the couple peek over the top edge of the RSVP form (js/script.js 10g puts copies of
    the countdown's figures, front view, in .asoman as the form's first child). The strip sits
    on top of the sheet and clips the figures at the sheet's edge, so they look as if they stood

@@ -970,6 +970,18 @@
     }
   }
 
+  // --- 10h. FOTOS: the couple take a Polaroid of the guest ---
+  // The scene is drawn in index.html (#fotografos) and timed in css/styles.css («Fotógrafos»);
+  // here it is only started, each time it comes into view. With reduced motion it is left as
+  // drawn, on its last frame (and without the flash).
+  const fotografos = document.getElementById('fotografos');
+  if (fotografos && !lessMotion && 'IntersectionObserver' in window) {
+    fotografos.classList.add('is-listo');
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { fotografos.classList.toggle('is-on', e.isIntersecting); });
+    }, { threshold: 0.75 }).observe(fotografos);
+  }
+
   // Fireworks over the whole countdown section: a canvas laid over it (css .fuegos) for about
   // five seconds, rockets rising from the bottom and bursting in colours; then it is removed.
   // Only called from the dance above, so guests who asked for less motion never get it.

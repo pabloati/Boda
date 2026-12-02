@@ -28,8 +28,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <!-- Main Stylesheet. ?v= busts browser caches after each deploy: bump it whenever css/js change -->
-  <link rel="stylesheet" href="css/styles.css?v=202612030230-entrada3">
-  <link rel="stylesheet" href="css/editor.css?v=202612030230-entrada3">
+  <link rel="stylesheet" href="css/styles.css?v=202612030330-entrada3">
+  <link rel="stylesheet" href="css/editor.css?v=202612030330-entrada3">
 
   <!-- The envelope is the first thing on screen, so fetch its two images early -->
   <link rel="preload" as="image" href="assets/sobre.jpg?v=20261110v">
@@ -1105,6 +1105,116 @@
         <h2 class="h-script" data-i18n="social.title">Fotos</h2>
         <p class="section-lead" data-i18n="social.lead">Sube al álbum compartido las fotos y los vídeos que hagas ese día</p>
         <a id="album-link" href="https://photos.app.goo.gl/EUdHNVVJzDn9KE3w5" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="social.album">Abrir el álbum</a>
+        <!-- «Fotógrafos»: the couple take a picture of whoever is looking at the page. Meri lifts a
+             Polaroid camera to her face, the flash goes off (.fz-flash whitens the section for an
+             instant), the photo comes out, she holds it out to Pablo, he looks at it, looks back at
+             the guest and nods. css/styles.css «Fotógrafos», started by js/script.js 10h each time
+             the scene comes into view. As drawn here (no script, or reduced motion) it is the last
+             frame: she shows the photo. Colours: the gradients of #paseo, with a plain fallback. -->
+        <div class="fotografos" id="fotografos" aria-hidden="true">
+          <div class="fz-flash"></div>
+          <svg class="fz" viewBox="0 0 124 122" focusable="false">
+            <ellipse class="paseo-sombra" cx="32" cy="118.6" rx="13" ry="2.1"/>
+            <ellipse class="paseo-sombra" cx="92" cy="118.6" rx="17" ry="2.1"/>
+            <!-- Pablo -->
+            <g transform="translate(2 0)">
+              <rect x="24.5" y="60" width="5" height="56" rx="2.5" fill="url(#pz-traje) #2f3035"/>
+              <rect x="30.5" y="60" width="5" height="56" rx="2.5" fill="url(#pz-traje) #2f3035"/>
+              <ellipse cx="26.2" cy="116.8" rx="3.8" ry="1.8" fill="url(#pz-zapato) #1a1a18"/>
+              <ellipse cx="33.8" cy="116.8" rx="3.8" ry="1.8" fill="url(#pz-zapato) #1a1a18"/>
+              <rect x="27" y="24" width="6" height="7" rx="2" fill="#d9a27e"/>
+              <path d="M19.5 36c0-5 4-8 10.5-8s10.5 3 10.5 8l.8 26c0 3-4 5-11.3 5s-11.3-2-11.3-5z" fill="url(#pz-traje) #2f3035"/>
+              <path d="M25.5 30l4.5 1 4.5-1-.5 22c-2.6 1.4-5.4 1.4-8 0z" fill="url(#pz-chaleco) #bfc0b8"/>
+              <path d="M27 28.5l3 4.5 3-4.5z" fill="#f6f2e8"/>
+              <path d="M29.2 31h1.6l.6 10-1.4 1.6-1.4-1.6z" fill="#9c5a48"/>
+              <path d="M25.5 30l3.5 11M34.5 30l-3.5 11" stroke="#0d0e10" stroke-width=".8" fill="none"/>
+              <circle cx="24.6" cy="36" r="1.6" fill="#c66b4e"/>
+              <rect x="17" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje) #2f3035"/>
+              <circle cx="19.5" cy="62.8" r="2.8" fill="url(#pz-piel) #e9bd9b"/>
+              <rect x="38" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje) #2f3035"/>
+              <circle cx="40.5" cy="62.8" r="2.8" fill="url(#pz-piel) #e9bd9b"/>
+              <g class="fz-el-cabeza" style="transform-origin:30px 27px">
+                <ellipse cx="20" cy="17.5" rx="1.6" ry="2.6" fill="#cf9470"/>
+                <ellipse cx="40" cy="17.5" rx="1.6" ry="2.6" fill="#cf9470"/>
+                <circle cx="30" cy="16.5" r="10" fill="url(#pz-piel) #e9bd9b"/>
+                <path d="M20 16C19.5 8 24 5.5 30 5.5s10.5 2.5 10 10.5c-2-4.5-5.5-5.5-10-5.5s-8 1-10 5.5z" fill="url(#pz-negro) #1c1916"/>
+                <g class="fz-el-cara">
+                  <ellipse cx="26.3" cy="16.4" rx="1" ry="1.3" fill="#2b241d"/>
+                  <ellipse cx="33.7" cy="16.4" rx="1" ry="1.3" fill="#2b241d"/>
+                  <path d="M24.8 13.6c1-.6 2.2-.6 3.2 0M32 13.6c1-.6 2.2-.6 3.2 0" stroke="#15130f" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                  <circle cx="23.8" cy="20" r="1.8" fill="#e98a75" opacity=".3"/>
+                  <circle cx="36.2" cy="20" r="1.8" fill="#e98a75" opacity=".3"/>
+                  <path d="M26.6 23.1c1-1 2.4-1.2 3.4-.4 1-.8 2.4-.6 3.4.4" stroke="#1a1714" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+                  <path d="M27.4 24.2c1.7 1.3 3.5 1.3 5.2 0" stroke="#c07a66" stroke-width=".8" fill="none" stroke-linecap="round"/>
+                </g>
+                <path d="M20.8 19c.2 5.5 4.2 8 9.2 8s9-2.5 9.2-8l-1.1.3c-.5 3.6-3.4 5.9-8.1 5.9s-7.6-2.3-8.1-5.9z" fill="#1a1714" opacity=".88"/>
+              </g>
+            </g>
+            <!-- Meri -->
+            <g transform="translate(62 0)">
+              <path d="M21 14C14 28 12 50 13 70h34c1-20-1-42-8-56z" fill="#fff" opacity=".55"/>
+              <ellipse cx="26.6" cy="117" rx="2.6" ry="1.4" fill="#fbf7ee" stroke="#c9bca2" stroke-width=".5"/>
+              <ellipse cx="33.4" cy="117" rx="2.6" ry="1.4" fill="#fbf7ee" stroke="#c9bca2" stroke-width=".5"/>
+              <path d="M24 51c4-1.5 8-1.5 12 0l14 63.5c-6 2-12 2-20 1.5-8 .5-14 .5-20-1.5z" fill="url(#pz-vestido) #f6f0e2"/>
+              <path d="M30 53v62M27 53l-8 61.5M33 53l8 61.5" stroke="#bfae8f" stroke-opacity=".45" stroke-width=".5" fill="none"/>
+              <rect x="27.6" y="27" width="4.8" height="6.5" rx="2" fill="#d9a27e"/>
+              <path d="M23 38c0-4 3-6 7-6s7 2 7 6l-.7 14c-4 1.2-8.6 1.2-12.6 0z" fill="url(#pz-vestido) #f6f0e2"/>
+              <path d="M23.4 49.8c4.4 1.1 8.8 1.1 13.2 0v2.6c-4.4 1.1-8.8 1.1-13.2 0z" fill="#a9ad7f"/>
+              <g class="fz-ella-cabeza">
+                <circle cx="30" cy="10.8" r="4.4" fill="url(#pz-rubio) #e2bd72"/>
+                <circle cx="30" cy="21" r="9.5" fill="url(#pz-piel) #e9bd9b"/>
+                <path d="M20.5 23c-1-10 3.5-12.2 9.5-12.2s10.5 2.2 9.5 12.2c-1-5-3.5-7.5-9.5-7.2-6-.3-8.500 2.200-9.500 7.200z" fill="url(#pz-rubio) #e2bd72"/>
+                <path d="M24 13.6c2-1.4 4-1.8 6-1.800M31.500 12c2.400.2 4.200 1 5.600 2.600M22 18c.6-1.600 1.600-2.600 3-3.200" stroke="#fff3cf" stroke-width=".75" fill="none" stroke-linecap="round"/>
+                <circle cx="26.2" cy="12.4" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                <circle cx="30" cy="11.7" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                <circle cx="33.8" cy="12.4" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                <g class="fz-ella-cara">
+                  <path d="M25 21.2c.9.9 2.1.9 3 0M32 21.2c.9.9 2.1.9 3 0" stroke="#2b241d" stroke-width=".75" fill="none" stroke-linecap="round"/>
+                  <circle cx="24.6" cy="24.4" r="1.7" fill="#e98a75" opacity=".4"/>
+                  <circle cx="35.4" cy="24.4" r="1.7" fill="#e98a75" opacity=".4"/>
+                  <path d="M28 26.2c1.3.9 2.7.9 4 0" stroke="#8a4a3a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                </g>
+              </g>
+              <!-- her arms: with the camera at her chest (.fz-bp-*), at her face (.fz-bc), and the
+                   straight one that holds the photo out to him (.fz-brazo-foto) -->
+              <path class="fz-bp-der" d="M36.5 37l5 8-2-6" stroke="url(#pz-piel-l) #e3b594" stroke-width="4.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="fz-bp-izq" d="M23.5 37l-5 8 2-6" stroke="url(#pz-piel-l) #e3b594" stroke-width="4.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="fz-bc" d="M36.5 37l6.500-6-3.200-8M23.500 37L17 31l3.200-8" stroke="url(#pz-piel-l) #e3b594" stroke-width="4.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="fz-brazo-foto" style="transform-origin:23.5px 36px">
+                <rect x="21.2" y="34" width="4.6" height="28" rx="2.3" fill="url(#pz-piel-l) #e3b594"/>
+                <g transform="rotate(-78 23.5 62.5)">
+                  <rect x="16.5" y="49.500" width="12" height="14" rx=".6" fill="#fdfdfa" stroke="#cfcabb" stroke-width=".5"/>
+                  <rect class="fz-revelado" x="17.800" y="50.800" width="9.400" height="9" fill="#f0c98f"/>
+                  <g class="fz-retrato">
+                    <circle cx="21" cy="55.200" r="1.500" fill="#3b2f25"/>
+                    <circle cx="24.300" cy="55.800" r="1.400" fill="#b98a4a"/>
+                    <path d="M18.600 59.800c.4-2 4.400-2.400 4.800 0zM22.200 59.800c.4-1.800 3.800-2 4.200 0z" fill="#6f7f8f"/>
+                  </g>
+                </g>
+                <circle cx="23.5" cy="62.5" r="2.4" fill="url(#pz-piel) #e9bd9b"/>
+              </g>
+              <!-- the Polaroid camera, drawn at her face; .fz-camara moves it down to her chest -->
+              <g class="fz-camara">
+                <g class="fz-sale">
+                  <rect x="24.500" y="24.500" width="11" height="10" rx=".5" fill="#fdfdfa" stroke="#cfcabb" stroke-width=".5"/>
+                  <rect x="25.700" y="25.500" width="8.600" height="6.300" fill="#8b8f93"/>
+                </g>
+                <rect x="21.500" y="14.500" width="17" height="13" rx="1.700" fill="#f4efe2" stroke="#b9b09a" stroke-width=".5"/>
+                <path d="M28.500 14.800h.75v3.400h-.75z" fill="#d8412f"/><path d="M29.250 14.800h.75v3.400h-.75z" fill="#f0902b"/><path d="M30 14.800h.75v3.400h-.75z" fill="#f2c62e"/><path d="M30.750 14.800h.75v3.400h-.75z" fill="#4fa457"/><path d="M31.500 14.800h.75v3.400h-.75z" fill="#3f7fc0"/>
+                <rect x="23.500" y="18.200" width="13" height="8.300" rx="1" fill="#2a2a2c"/>
+                <circle cx="30" cy="22.300" r="3.300" fill="#151517" stroke="#7d7d80" stroke-width=".5"/>
+                <circle cx="30" cy="22.300" r="1.600" fill="#34465a"/>
+                <circle cx="29.300" cy="21.600" r=".5" fill="#cfe0ee"/>
+                <rect x="23" y="15.500" width="4.200" height="2.200" rx=".4" fill="#e3ebef" stroke="#9aa3a8" stroke-width=".3"/>
+                <rect x="33.500" y="15.500" width="2.800" height="2.100" rx=".4" fill="#4c5560"/>
+                <circle cx="36.800" cy="25" r=".9" fill="#c8402a"/>
+                <circle class="fz-destello" cx="25.100" cy="16.600" r="7" fill="#fff" style="transform-origin:25.1px 16.6px"/>
+                <circle class="fz-mano-izq" cx="20.600" cy="22.800" r="2.300" fill="url(#pz-piel) #e9bd9b"/>
+                <circle cx="39.400" cy="22.800" r="2.300" fill="url(#pz-piel) #e9bd9b"/>
+              </g>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -1130,13 +1240,13 @@
 
   </main>
 
-  <script src="js/i18n.js?v=202612030230-entrada3"></script>
-  <script src="js/rsvp-config.js?v=202612030230-entrada3"></script>
-  <script src="js/script.js?v=202612030230-entrada3"></script>
-  <script src="js/playlist-config.js?v=202612030230-entrada3"></script>
-  <script src="js/playlist.js?v=202612030230-entrada3"></script>
-  <script src="js/mapa.js?v=202612030230-entrada3"></script>
-  <script src="js/flores-layout.js?v=202612030230-entrada3"></script>
-  <script src="js/flores.js?v=202612030230-entrada3"></script>
+  <script src="js/i18n.js?v=202612030330-entrada3"></script>
+  <script src="js/rsvp-config.js?v=202612030330-entrada3"></script>
+  <script src="js/script.js?v=202612030330-entrada3"></script>
+  <script src="js/playlist-config.js?v=202612030330-entrada3"></script>
+  <script src="js/playlist.js?v=202612030330-entrada3"></script>
+  <script src="js/mapa.js?v=202612030330-entrada3"></script>
+  <script src="js/flores-layout.js?v=202612030330-entrada3"></script>
+  <script src="js/flores.js?v=202612030330-entrada3"></script>
 </body>
 </html>
