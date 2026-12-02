@@ -1272,10 +1272,14 @@ button {
   padding: 64px 0;
   /* sandstone strata in the sunny colours of the top-left corner of the hero photo
      (a background chosen in the editor's «Secciones» tab replaces it) */
-  /* a light veil over the pattern so the text stands out */
+  /* a light veil over the pattern so the text stands out.
+     The pattern is a picture of assets/patron-historia.svg (three times as fine, made with
+     _dev/patron_build.js) and not the SVG itself: as a background the browser drew the SVG
+     again, with its four noise filters, at every step of a pinch zoom, and on phones the
+     section fell behind and showed the page colour underneath (2026-12-02). */
   background:
     linear-gradient(rgba(255, 251, 240, 0.4), rgba(255, 251, 240, 0.4)),
-    #fde6ab url('../assets/patron-historia.svg') repeat;
+    #fde6ab url('../assets/patron-historia.webp?v=20261202') repeat;
   background-size: auto, 400px 200px;
 }
 
