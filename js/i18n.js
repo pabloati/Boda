@@ -250,7 +250,7 @@ window.I18N = (function () {
     'map.title': 'The map',
     'map.in': 'Zoom in',
     'map.out': 'Zoom out',
-    'map.view.all': 'The whole day',
+    'map.view.all': 'Plan for the day',
     'map.view.church': 'Church',
     'map.view.start': 'Departure',
     'map.view.venue': 'La Cigüeña',
