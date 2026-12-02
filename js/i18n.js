@@ -16,7 +16,9 @@ window.I18N = (function () {
   'use strict';
 
   const ES = {
-    'story.stageHint': 'Toca la foto para girarla, o fuera para cerrar',
+    'story.stageHint': 'Toca la foto para darle la vuelta',
+    'story.stageHintBack': 'Toca otra vez para cerrar',
+    'story.close': 'Cerrar',
     // --- script.js ---
     'rsvp.alertName': 'Por favor indica tu nombre y apellidos antes de guardar.',
     'rsvp.sending': 'Enviando tu respuesta… puede tardar unos segundos.',
@@ -100,19 +102,21 @@ window.I18N = (function () {
     'hero.scrollAria': 'Scroll to keep reading',
     // --- intro ---
     'story.title': 'Our story',
-    'story.hint': 'Tap a photo to turn it over',
-    'story.stageHint': 'Tap the photo to turn it, or outside to close',
+    'story.hint': 'Tap a photo to see it up close',
+    'story.stageHint': 'Tap the photo to turn it over',
+    'story.stageHintBack': 'Tap again to close',
+    'story.close': 'Close',
     'story.0.cap': 'The postcard',
-    'story.0.aria': 'The postcard: turn the photo over',
+    'story.0.aria': 'The postcard: open the photo',
     'story.0.text': 'On this postcard Pablo wrote the words he would use to ask me to marry him, on the first day we moved in together.<br>We met in Madrid 8-9 years ago, thanks to an international science outreach association with a keen interest in travelling, having good friends and experiencing the effects of alcohol on young people\'s bodies, among other serious matters. We had good taste in common... all that was left was to find each other.<br>At every event, like magnets, we always ended up side by side.<br>Pablo went on Erasmus, and life went on for both of us until...',
     'story.1.cap': 'Madrid',
-    'story.1.aria': 'Madrid: turn the photo over',
+    'story.1.aria': 'Madrid: open the photo',
     'story.1.text': 'Our story also began with a message. After we met through friends at university, our paths went separate ways, until I wrote to her again and she gave me a chance.',
     'story.2.cap': 'Copenhagen',
-    'story.2.aria': 'Copenhagen: turn the photo over',
+    'story.2.aria': 'Copenhagen: open the photo',
     'story.2.text': '[Copenhagen: your time there. Two or three sentences of your own.]',
     'story.3.cap': 'Valencia',
-    'story.3.aria': 'Valencia: turn the photo over',
+    'story.3.aria': 'Valencia: open the photo',
     'story.3.text': '[Valencia: where you are now. Two or three sentences of your own.]',
     // --- countdown ---
     'countdown.title': 'A few days to go',

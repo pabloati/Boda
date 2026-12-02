@@ -1355,17 +1355,18 @@
     window.requestAnimationFrame(frame);
   }
 
-  // --- 10c. OUR STORY: the three prints turn over ---
-  // Each .hfoto-card has the photo on the front and its text on the back. A tap moves the card to
-  // a fixed layer over the page (so no section can clip it or paint over it), where it flies to
-  // the middle of the screen, grows and turns over. There, each tap on the card turns it again
-  // (text, photo, text…); a tap outside, Esc or scrolling away sends it back to its slot. Until the guest opens one, the prints take turns to swing
+  // --- 10c. OUR STORY: the prints open, turn over and close ---
+  // Each .hfoto-card has the photo on the front and its text on the back. A first tap moves the
+  // card to a fixed layer over the page (so no section can clip it or paint over it), where it
+  // flies to the middle of the screen and grows, photo side up. A second tap turns it over to
+  // show the text, and a third one sends it back to its slot. A tap outside, the × in the corner,
+  // Esc or scrolling away also send it back at any moment. Until the guest opens one, the prints take turns to swing
   // round and show their back for a moment, as the hint that there is something behind.
   const album = document.getElementById('historia-album');
   const albumCards = album ? Array.prototype.slice.call(album.querySelectorAll('.hfoto-card')) : [];
   if (album && albumCards.length) {
     const FLIGHT_MS = lessMotion ? 0 : 850;
-    let stage = null, stageHint = null, openTurn = 0, openCard = null, openSlot = null, openScrollY = 0, busy = false;
+    let stage = null, stageHint = null, stageClose = null, openTurn = 0, openCard = null, openSlot = null, openScrollY = 0, busy = false;
     let everOpened = false, peekTimer = null, peekTurn = 0, albumInView = false;
 
     // where the card sits in its slot, written as a transform of the card on the stage
@@ -1431,6 +1432,12 @@
         stageHint = document.createElement('p');
         stageHint.className = 'hfoto-stage-hint';
         stage.appendChild(stageHint);
+        // the ×: a tap anywhere on the stage closes, so the button only has to be there
+        stageClose = document.createElement('button');
+        stageClose.type = 'button';
+        stageClose.className = 'hfoto-stage-close';
+        stageClose.textContent = '×';
+        stage.appendChild(stageClose);
         stage.addEventListener('click', closeAlbumCard);
       }
       busy = true;
@@ -1444,11 +1451,12 @@
       card.style.width = w.toFixed(1) + 'px';
       card.style.transform = slotTransform(slot, w, 0);
       stageHint.textContent = t('story.stageHint');
+      stageClose.setAttribute('aria-label', t('story.close'));
       stage.insertBefore(card, stageHint);
       void card.offsetWidth;
       card.style.transition = '';
-      openTurn = 180;
-      card.style.transform = 'translate(0px, 0px) scale(1) rotateY(180deg) rotate(0deg)';
+      openTurn = 0;
+      card.style.transform = 'translate(0px, 0px) scale(1) rotateY(0deg) rotate(0deg)';
       stage.classList.add('is-on');
       card.setAttribute('aria-expanded', 'true');
       card.focus({ preventScroll: true });
@@ -1458,11 +1466,14 @@
       setTimeout(function () { busy = false; }, FLIGHT_MS);
     };
 
-    // on the stage: half a turn more, always the same way round
+    // on the stage: the photo turns over to show its text; a tap on the text closes the card
+    // (it goes on turning the same way round while it flies back)
     const turnAlbumCard = function () {
       if (!openCard || busy) return;
-      openTurn += 180;
-      openCard.style.transform = 'translate(0px, 0px) scale(1) rotateY(' + openTurn + 'deg) rotate(0deg)';
+      if (openTurn >= 180) { closeAlbumCard(); return; }
+      openTurn = 180;
+      openCard.style.transform = 'translate(0px, 0px) scale(1) rotateY(180deg) rotate(0deg)';
+      stageHint.textContent = t('story.stageHintBack');
     };
 
     albumCards.forEach(function (card) {
