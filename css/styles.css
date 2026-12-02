@@ -2272,15 +2272,25 @@ button {
   82%, 100% { transform: translateX(0); }
 }
 
-/* «Bailan»: the couple dance on the top edge of the playlist's sheet (js/script.js 10i puts
-   copies of the countdown's figures, front view, in .bailan as the sheet's first child, with
-   three notes). --b is one beat. He: hips side to side, one arm pointing up to the side for two
-   beats and down across for two. She: hips the other way, both arms in the air swaying, and a
-   quick spin every eight beats. The rules outside .is-on are the pose they hold when the scene
-   is out of view or with reduced motion. */
+/* «Bailan»: the couple dance lindy hop on the top edge of the playlist's sheet (js/script.js
+   10i builds .bailan as the sheet's first child from copies of the countdown's figures).
+   Seen from the side, facing each other (she is mirrored by .lh-espejo), then from the front
+   for the end. One loop is 28 counts of --c; the keyframes below are written in counts
+   (generated: a count is 100/28 = 3.57%):
+     0-4    closed position, close together, pulsing
+     4-12   swing out: rock step, the pair turns once as a unit (.lh-par, scaleX 1 > -1 > 1,
+            which is what a turn of the couple looks like from the side) and she is let out
+     12-16  open position, hand to hand, leaning away from each other
+     16-22  sugar push: she comes in, the arms fold (compression), he sends her back out
+     22-28  butterfly: both turn to the front (.lh-vuelta, the drawing swaps to .frente), side by
+            side, inner hands joined up high and outer arms spread like wings; then back to closed
+   Each figure: .lh-fig (where it stands) > .lh-vuelta (its own turn) > .lh-espejo > svg.
+   The rules outside .is-on are the closed position, held when the scene is out of view or
+   with reduced motion. */
 .playlist-card.has-bailan { position: relative; margin-top: 112px; }
 .bailan {
-  --b: 0.5s;
+  --c: 0.42s;
+  --L: calc(var(--c) * 28);
   position: absolute;
   left: 50%;
   bottom: calc(100% + 1px);
@@ -2289,54 +2299,149 @@ button {
   transform: translateX(-50%);
   pointer-events: none;
 }
-.baila { position: absolute; bottom: 0; width: 54px; height: 108px; }
-.baila-novio { left: 22px; }
-.baila-novia { right: 22px; }
-.baila svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.baila .salto, .baila .espalda, .baila .paseo-sombra { display: none; }
-.baila-novio .fb-brazo-d { transform: rotate(-148deg); }
-.baila-novio .fb-brazo-i { transform: rotate(24deg); }
-.baila-novia .fb-brazo-i { transform: rotate(152deg); }
-.baila-novia .fb-brazo-d { transform: rotate(-152deg); }
+.lh-par { position: absolute; inset: 0; }
+.lh-fig { position: absolute; bottom: 0; left: calc(50% - 27px); width: 54px; height: 108px; }
+.lh-el { transform: translateX(-11px); }
+.lh-ella { transform: translateX(11px); }
+.lh-vuelta, .lh-espejo { width: 100%; height: 100%; }
+.lh-ella .lh-espejo { transform: scaleX(-1); }
+.lh-fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lh-fig .espalda, .lh-fig .paseo-sombra { display: none; }
+.lh-fig .frente { opacity: 0; }
+.lh-fig .salto { transform-origin: 30px 118px; transform: rotate(3deg); }
+.lh-fig .brazo-a { transform: rotate(-78deg); }
+.lh-fig .brazo-a .antebrazo { transform: rotate(-25deg); }
+.lh-fig .brazo-b { transform: rotate(-45deg); }
+.lh-fig .brazo-b .antebrazo { transform: rotate(-70deg); }
+/* the butterfly, front view: inner arms up to meet, outer arms out to the sides */
+.lh-el .fb-brazo-d { transform: rotate(-150deg); }
+.lh-el .fb-brazo-i { transform: rotate(104deg); }
+.lh-ella .fb-brazo-i { transform: rotate(150deg); }
+.lh-ella .fb-brazo-d { transform: rotate(-104deg); }
 .bl-nota {
   position: absolute;
-  bottom: 62px;
+  bottom: 70px;
   font-size: 1.25rem;
   line-height: 1;
   color: var(--terracotta);
   opacity: 0;
 }
-.bl-nota-1 { left: 4px; }
-.bl-nota-2 { left: 78px; bottom: 84px; }
-.bl-nota-3 { right: 2px; }
+.bl-nota-1 { left: 0; }
+.bl-nota-2 { left: 78px; bottom: 100px; }
+.bl-nota-3 { right: 0; }
 
-.bailan.is-on .baila { animation: bl-bote var(--b) ease-in-out infinite; }
-.bailan.is-on .baila-novio .fb-cuerpo { animation: bl-cadera calc(var(--b) * 2) ease-in-out infinite; }
-.bailan.is-on .baila-novia .fb-cuerpo { animation: bl-cadera calc(var(--b) * 2) ease-in-out infinite reverse; }
-.bailan.is-on .baila-novio .fb-brazo-d { animation: bl-disco-d calc(var(--b) * 4) ease-in-out infinite; }
-.bailan.is-on .baila-novio .fb-brazo-i { animation: bl-disco-i calc(var(--b) * 4) ease-in-out infinite; }
-.bailan.is-on .baila-novia .fb-brazo-i { animation: bl-manos-i calc(var(--b) * 2) ease-in-out infinite; }
-.bailan.is-on .baila-novia .fb-brazo-d { animation: bl-manos-d calc(var(--b) * 2) ease-in-out infinite; }
-.bailan.is-on .baila-novia svg { animation: bl-vuelta calc(var(--b) * 8) ease-in-out infinite; }
-.bailan.is-on .bl-nota { animation: bl-nota calc(var(--b) * 5) ease-out infinite; }
-.bailan.is-on .bl-nota-2 { animation-delay: calc(var(--b) * 1.7); }
-.bailan.is-on .bl-nota-3 { animation-delay: calc(var(--b) * 3.3); }
+.bailan.is-on .lh-par { animation: lh-par var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-el { animation: lh-x-el var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-ella { animation: lh-x-ella var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-vuelta { animation: lh-vuelta var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-ella .lh-espejo { animation: lh-espejo var(--L) step-end infinite; }
+.bailan.is-on .salto { animation: lh-perfil var(--L) step-end infinite, lh-peso var(--L) ease-in-out infinite; }
+.bailan.is-on .frente { animation: lh-frente var(--L) step-end infinite; }
+.bailan.is-on .brazo-a { animation: lh-brazo-a var(--L) ease-in-out infinite; }
+.bailan.is-on .brazo-a .antebrazo { animation: lh-ante-a var(--L) ease-in-out infinite; }
+.bailan.is-on .brazo-b { animation: lh-brazo-b var(--L) ease-in-out infinite; }
+.bailan.is-on .brazo-b .antebrazo { animation: lh-ante-b var(--L) ease-in-out infinite; }
+/* the pulse and the feet go on all the time, one bounce a count and one step every two */
+.bailan.is-on .cuerpo, .bailan.is-on .frente .fb-cuerpo { animation: lh-pulso var(--c) ease-in-out infinite; }
+.bailan.is-on .pierna-a .muslo { animation: lh-muslo calc(var(--c) * 2) ease-in-out infinite; }
+.bailan.is-on .pierna-b .muslo { animation: lh-muslo calc(var(--c) * 2) ease-in-out calc(var(--c) * -1) infinite; }
+.bailan.is-on .espinilla { animation: lh-espinilla calc(var(--c) * 2) ease-in-out infinite; }
+.bailan.is-on .pierna-b .espinilla { animation-delay: calc(var(--c) * -1); }
+.bailan.is-on .lh-el .fb-brazo-i { animation: lh-ala-i calc(var(--c) * 2) ease-in-out infinite; }
+.bailan.is-on .lh-ella .fb-brazo-d { animation: lh-ala-d calc(var(--c) * 2) ease-in-out infinite; }
+.bailan.is-on .bl-nota { animation: bl-nota calc(var(--c) * 6) ease-out infinite; }
+.bailan.is-on .bl-nota-2 { animation-delay: calc(var(--c) * 2); }
+.bailan.is-on .bl-nota-3 { animation-delay: calc(var(--c) * 4); }
 
-@keyframes bl-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes bl-cadera { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-@keyframes bl-disco-d {
-  0%, 38% { transform: rotate(-148deg); }
-  50%, 88% { transform: rotate(40deg); }
-  100% { transform: rotate(-148deg); }
+@keyframes lh-x-el {
+  0%, 28.57% { transform: translateX(-11px); }
+  42.86%, 57.14% { transform: translateX(-23px); }
+  64.29%, 71.43% { transform: translateX(-15px); }
+  78.57% { transform: translateX(-23px); }
+  83.93%, 96.43% { transform: translateX(-21px); }
+  100% { transform: translateX(-11px); }
 }
-@keyframes bl-disco-i {
-  0%, 38% { transform: rotate(24deg); }
-  50%, 88% { transform: rotate(-8deg); }
-  100% { transform: rotate(24deg); }
+@keyframes lh-x-ella {
+  0%, 28.57% { transform: translateX(11px); }
+  42.86%, 57.14% { transform: translateX(23px); }
+  64.29%, 71.43% { transform: translateX(15px); }
+  78.57% { transform: translateX(23px); }
+  83.93%, 96.43% { transform: translateX(21px); }
+  100% { transform: translateX(11px); }
 }
-@keyframes bl-manos-i { 0%, 100% { transform: rotate(165deg); } 50% { transform: rotate(128deg); } }
-@keyframes bl-manos-d { 0%, 100% { transform: rotate(-128deg); } 50% { transform: rotate(-165deg); } }
-@keyframes bl-vuelta { 0%, 82% { transform: scaleX(1); } 88% { transform: scaleX(0.06); } 94%, 100% { transform: scaleX(1); } }
+@keyframes lh-par {
+  0%, 21.43% { transform: scaleX(1); }
+  28.57% { transform: scaleX(-1); }
+  35.71%, 100% { transform: scaleX(1); }
+}
+@keyframes lh-vuelta {
+  0%, 78.57% { transform: scaleX(1); }
+  81.25% { transform: scaleX(0.08); }
+  83.93%, 96.43% { transform: scaleX(1); }
+  98.21% { transform: scaleX(0.08); }
+  100% { transform: scaleX(1); }
+}
+@keyframes lh-perfil {
+  0% { opacity: 1; }
+  81.25% { opacity: 0; }
+  98.21%, 100% { opacity: 1; }
+}
+@keyframes lh-frente {
+  0% { opacity: 0; }
+  81.25% { opacity: 1; }
+  98.21%, 100% { opacity: 0; }
+}
+@keyframes lh-espejo {
+  0% { transform: scaleX(-1); }
+  81.25% { transform: scaleX(1); }
+  98.21%, 100% { transform: scaleX(-1); }
+}
+@keyframes lh-peso {
+  0%, 14.29% { transform: rotate(3deg); }
+  21.43% { transform: rotate(-4deg); }
+  28.57% { transform: rotate(2deg); }
+  42.86% { transform: rotate(-9deg); }
+  57.14% { transform: rotate(-7deg); }
+  64.29% { transform: rotate(0deg); }
+  71.43% { transform: rotate(4deg); }
+  78.57% { transform: rotate(-9deg); }
+  83.93%, 96.43% { transform: rotate(0deg); }
+  100% { transform: rotate(3deg); }
+}
+@keyframes lh-brazo-a {
+  0%, 28.57% { transform: rotate(-78deg); }
+  42.86%, 57.14% { transform: rotate(-86deg); }
+  64.29%, 71.43% { transform: rotate(-48deg); }
+  78.57%, 96.43% { transform: rotate(-86deg); }
+  100% { transform: rotate(-78deg); }
+}
+@keyframes lh-ante-a {
+  0%, 28.57% { transform: rotate(-25deg); }
+  42.86%, 57.14% { transform: rotate(0deg); }
+  64.29%, 71.43% { transform: rotate(-75deg); }
+  78.57%, 96.43% { transform: rotate(0deg); }
+  100% { transform: rotate(-25deg); }
+}
+@keyframes lh-brazo-b {
+  0%, 28.57% { transform: rotate(-45deg); }
+  42.86% { transform: rotate(35deg); }
+  57.14% { transform: rotate(30deg); }
+  64.29%, 71.43% { transform: rotate(-48deg); }
+  78.57%, 96.43% { transform: rotate(35deg); }
+  100% { transform: rotate(-45deg); }
+}
+@keyframes lh-ante-b {
+  0%, 28.57% { transform: rotate(-70deg); }
+  42.86%, 57.14% { transform: rotate(-15deg); }
+  64.29%, 71.43% { transform: rotate(-75deg); }
+  78.57%, 96.43% { transform: rotate(-15deg); }
+  100% { transform: rotate(-70deg); }
+}
+@keyframes lh-pulso { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes lh-muslo { 0%, 100% { transform: rotate(-13deg); } 50% { transform: rotate(11deg); } }
+@keyframes lh-espinilla { 0%, 60%, 100% { transform: rotate(0deg); } 30% { transform: rotate(24deg); } }
+@keyframes lh-ala-i { 0%, 100% { transform: rotate(104deg); } 50% { transform: rotate(92deg); } }
+@keyframes lh-ala-d { 0%, 100% { transform: rotate(-104deg); } 50% { transform: rotate(-92deg); } }
 @keyframes bl-nota {
   0% { opacity: 0; transform: translate(0, 8px) rotate(-8deg); }
   20% { opacity: 0.9; }

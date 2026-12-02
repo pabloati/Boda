@@ -982,23 +982,32 @@
     }, { threshold: 0.75 }).observe(fotografos);
   }
 
-  // --- 10i. PLAYLIST: the couple dance on top of the playlist's sheet ---
-  // Copies of the two figures, front view, stand on the top edge of the sheet and dance
-  // (css/styles.css «Bailan») while the scene is in view: he points up and down across like in
-  // a disco, she waves both arms in the air and spins now and then. Not the countdown's dance
-  // (that one is the walk in profile, swaying, and the kiss). With reduced motion they hold a pose.
+  // --- 10i. PLAYLIST: the couple dance lindy hop on top of the playlist's sheet ---
+  // Copies of the two figures stand on the top edge of the sheet; the whole dance (closed
+  // position, swing out, hand to hand, sugar push, butterfly) is timed in css/styles.css
+  // («Bailan») and runs while the scene is in view. Each figure gets the wrappers that the CSS
+  // moves: .lh-fig > .lh-vuelta > .lh-espejo > svg. With reduced motion they hold the closed position.
   const plCard = document.querySelector('.playlist-card');
-  if (plCard && asomaSrc.length) {
+  if (plCard && asomaSrc.length === 2) {
     const bailan = document.createElement('div');
     bailan.className = 'bailan';
     bailan.setAttribute('aria-hidden', 'true');
-    asomaSrc.forEach(function (q) {
+    const par = document.createElement('div');
+    par.className = 'lh-par';
+    bailan.appendChild(par);
+    asomaSrc.forEach(function (q, i) {
       const fig = document.createElement('div');
-      fig.className = 'baila ' + q[0].replace('asoma', 'baila');
-      fig.appendChild(q[1].cloneNode(true));
-      bailan.appendChild(fig);
+      fig.className = 'lh-fig ' + (i === 0 ? 'lh-el' : 'lh-ella');
+      const vuelta = document.createElement('div');
+      vuelta.className = 'lh-vuelta';
+      const espejo = document.createElement('div');
+      espejo.className = 'lh-espejo';
+      espejo.appendChild(q[1].cloneNode(true));
+      vuelta.appendChild(espejo);
+      fig.appendChild(vuelta);
+      par.appendChild(fig);
     });
-    ['\u266A', '\u266B', '\u266A'].forEach(function (ch, i) {
+    ['♪', '♫', '♪'].forEach(function (ch, i) {
       const nota = document.createElement('span');
       nota.className = 'bl-nota bl-nota-' + (i + 1);
       nota.textContent = ch;
