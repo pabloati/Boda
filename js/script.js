@@ -388,7 +388,7 @@
   const modalImgYes = modalImg ? modalImg.getAttribute('src') : '';
   function setRsvpPhoto(coming) {
     if (modalImg && modalImg.parentNode) {
-      const src = coming ? modalImgYes : 'assets/foto-envio-no.jpg?v=20261202a';
+      const src = coming ? modalImgYes : 'assets/foto-envio-no.jpg?v=20261202b';
       if (modalImg.getAttribute('src') !== src) modalImg.setAttribute('src', src);
     }
     if (modalMeme) modalMeme.textContent = t(coming ? 'rsvp.memeYes' : 'rsvp.memeNo');
