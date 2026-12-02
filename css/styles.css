@@ -3784,6 +3784,8 @@ body.mapa-open .lang-toggle { display: none; }
   .mapa-views-top { margin-top: 10px; }
   .mapa-views .link-button { font-size: 1.2rem; }
   .mapa-card { min-height: 150px; }
+  /* the map's container reaches the screen edges on phones: the two lines keep a margin */
+  .mapa-buses { margin-left: 18px; margin-right: 18px; }
   .mapa-buses li { font-size: 1.05rem; gap: 12px; }
 }
 
