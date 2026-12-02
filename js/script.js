@@ -982,6 +982,37 @@
     }, { threshold: 0.75 }).observe(fotografos);
   }
 
+  // --- 10i. PLAYLIST: the couple dance on top of the playlist's sheet ---
+  // Copies of the two figures, front view, stand on the top edge of the sheet and dance
+  // (css/styles.css «Bailan») while the scene is in view: he points up and down across like in
+  // a disco, she waves both arms in the air and spins now and then. Not the countdown's dance
+  // (that one is the walk in profile, swaying, and the kiss). With reduced motion they hold a pose.
+  const plCard = document.querySelector('.playlist-card');
+  if (plCard && asomaSrc.length) {
+    const bailan = document.createElement('div');
+    bailan.className = 'bailan';
+    bailan.setAttribute('aria-hidden', 'true');
+    asomaSrc.forEach(function (q) {
+      const fig = document.createElement('div');
+      fig.className = 'baila ' + q[0].replace('asoma', 'baila');
+      fig.appendChild(q[1].cloneNode(true));
+      bailan.appendChild(fig);
+    });
+    ['\u266A', '\u266B', '\u266A'].forEach(function (ch, i) {
+      const nota = document.createElement('span');
+      nota.className = 'bl-nota bl-nota-' + (i + 1);
+      nota.textContent = ch;
+      bailan.appendChild(nota);
+    });
+    plCard.insertBefore(bailan, plCard.firstChild);
+    plCard.classList.add('has-bailan');
+    if (!lessMotion && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { bailan.classList.toggle('is-on', e.isIntersecting); });
+      }, { threshold: 0.5 }).observe(bailan);
+    }
+  }
+
   // Fireworks over the whole countdown section: a canvas laid over it (css .fuegos) for about
   // five seconds, rockets rising from the bottom and bursting in colours; then it is removed.
   // Only called from the dance above, so guests who asked for less motion never get it.
