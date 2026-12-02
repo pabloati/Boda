@@ -3182,7 +3182,7 @@ html.rsvp-modal-open { overflow: hidden; }
   position: absolute;
   left: 17%;
   top: 62%;
-  width: clamp(60px, 21%, 88px);
+  width: clamp(72px, 26%, 108px);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -3216,7 +3216,7 @@ html.rsvp-modal-open { overflow: hidden; }
 .vuelo.is-flying .vuelo-avion { cursor: grabbing; }
 .vuelo.is-flying .vuelo-avion svg { transform: scale(1.12); }
 /* arrived: it stays parked in the middle of the postmark, small enough to leave the rim's words free */
-.vuelo.is-landed .vuelo-avion svg { transform: scale(0.62); }
+.vuelo.is-landed .vuelo-avion svg { transform: scale(0.5); }
 
 @keyframes avion-espera {
   0%, 55%, 100% { transform: translateX(0); }
@@ -3251,12 +3251,12 @@ html.rsvp-modal-open { overflow: hidden; }
   --ciclo: 0.32s;
   position: absolute;
   bottom: 4%;
-  width: 7.5%;
+  width: 9.5%;
   aspect-ratio: 1 / 2;
   transform-origin: 50% 100%;
 }
-.pasajero-novio { left: 30%; --ir: -225%; }
-.pasajero-novia { left: 38.5%; --ir: -335%; }
+.pasajero-novio { left: 33%; --ir: -218%; }
+.pasajero-novia { left: 43.5%; --ir: -329%; }
 .pasajero-fig { display: block; width: 100%; height: 100%; overflow: visible; }
 .pasajero .salto, .pasajero .espalda { display: none; }
 .pasajero .maleta { position: absolute; right: -14%; bottom: 0; width: 34%; }
@@ -3292,8 +3292,8 @@ html.rsvp-modal-open { overflow: hidden; }
 .embarque.has-viajeros { position: relative; margin-top: 66px; }
 .asoman-viaje { --d: 0.7s; bottom: calc(100% - 1px); }
 /* in the middle of the pass, clear of the postmark above its right end */
-.asoman-viaje .asoma-novia { right: calc(50% - var(--w) * 0.8); }
-.asoman-viaje .asoma-novio { right: calc(50% - var(--w) * 0.2); }
+.asoman-viaje .asoma-novia { right: calc(50% - var(--w) * 0.73); }
+.asoman-viaje .asoma-novio { right: calc(50% - var(--w) * 0.27); }
 .asoman-viaje .asoma svg { transform-origin: 50% 40%; transition: transform 0.5s ease-in-out var(--d); }
 .asoman-viaje .fb-brazo-d,
 .asoman-viaje .gafas,
