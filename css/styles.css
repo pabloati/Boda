@@ -3286,11 +3286,11 @@ html.rsvp-modal-open { overflow: hidden; }
 }
 
 /* On landing they peek over the boarding pass («Asoman», the same strip as on the RSVP form):
-   stiff like a passport photo for a second and a half, then the honeymoon starts: his
+   stiff like a passport photo for a moment, then the honeymoon starts: his
    sunglasses drop on, her flower opens, he puts his arm over her shoulders (the arm goes
    behind her, his hand .mano-hombro is drawn on her figure) and both wave. */
 .embarque.has-viajeros { position: relative; margin-top: 66px; }
-.asoman-viaje { --d: 1.5s; bottom: calc(100% - 1px); }
+.asoman-viaje { --d: 0.7s; bottom: calc(100% - 1px); }
 /* in the middle of the pass, clear of the postmark above its right end */
 .asoman-viaje .asoma-novia { right: calc(50% - var(--w) * 0.8); }
 .asoman-viaje .asoma-novio { right: calc(50% - var(--w) * 0.2); }

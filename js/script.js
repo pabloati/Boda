@@ -646,6 +646,60 @@
           const copy = q[1].cloneNode(true);
           const body = copy.querySelector('.frente .fb-cuerpo');
           const arm = body ? body.querySelector('.fb-brazo-i') : null;
+          const drop = function (sel) {
+            if (!body) return;
+            Array.prototype.forEach.call(body.querySelectorAll(sel), function (n) { n.parentNode.removeChild(n); });
+          };
+          const flor = function (x, y) {   // a small terracotta flower like the one in her hair
+            let out = '';
+            [[0, -1], [0.95, -0.3], [0.6, 0.8], [-0.6, 0.8], [-0.95, -0.3]].forEach(function (d) {
+              out += '<circle cx="' + (x + d[0]).toFixed(2) + '" cy="' + (y + d[1]).toFixed(2) + '" r=".85" fill="#c66b4e"/>';
+            });
+            return out + '<circle cx="' + x + '" cy="' + y + '" r=".5" fill="#f1c95b"/>';
+          };
+          // holiday clothes: a beige Hawaiian shirt with terracotta flowers for him, a light
+          // green blouse for her (no veil, no bouquet; the bun stays)
+          if (body && q[0] === 'novio') {
+            const torso = body.querySelector(':scope > path[d^="M19.5 36"]');
+            drop(':scope > path[fill="url(#pz-chaleco)"], :scope > path[d^="M27 28.5"], :scope > path[fill="#9c5a48"], :scope > path[d^="M25.5 30l3.5"], :scope > circle[fill="#c66b4e"]');
+            if (torso) {
+              torso.setAttribute('fill', '#ead8b0');
+              torso.setAttribute('stroke', '#b79c68');
+              torso.setAttribute('stroke-width', '.5');
+              const after = torso.nextSibling;
+              svgBits('<path d="M26.6 28.6l3.4 6 3.4-6z" fill="#d9a27e"/>' +
+                '<path d="M25 29.4l5 5.2-3.6 2.4zM35 29.4l-5 5.2 3.6 2.4z" fill="#f4e8cb" stroke="#b79c68" stroke-width=".45" stroke-linejoin="round"/>' +
+                '<path d="M30 35v31" stroke="#b79c68" stroke-width=".5" fill="none"/>' +
+                flor(23.6, 38.4) + flor(36, 37) + flor(33.2, 42.6) + flor(25.4, 45.6) + flor(36.6, 49) + flor(27, 53)
+              ).forEach(function (n) { body.insertBefore(n, after); });
+            }
+            ['.fb-brazo-i', '.fb-brazo-d'].forEach(function (sel) {
+              const g = body.querySelector(sel);
+              const r = g ? g.querySelector('rect') : null;
+              if (!r) return;
+              const x = parseFloat(r.getAttribute('x'));
+              r.setAttribute('fill', 'url(#pz-piel-l)');
+              svgBits('<rect x="' + (x - 0.4) + '" y="30.6" width="5.8" height="11" rx="2.4" fill="#ead8b0" stroke="#b79c68" stroke-width=".5"/>' +
+                flor(x + 2.5, 37)
+              ).forEach(function (n) { g.appendChild(n); });
+            });
+          }
+          if (body && q[0] === 'novia') {
+            const blusa = body.querySelector(':scope > path[d^="M23 38"]');
+            drop(':scope > path[d^="M21 14C14"], .fb-brazo-d circle:not(:last-child)');
+            if (blusa) {
+              blusa.setAttribute('fill', '#a8c896');
+              blusa.setAttribute('stroke', '#7f9f70');
+              blusa.setAttribute('stroke-width', '.45');
+            }
+            ['.fb-brazo-i', '.fb-brazo-d'].forEach(function (sel) {
+              const g = body.querySelector(sel);
+              const r = g ? g.querySelector('rect') : null;
+              if (!r) return;
+              svgBits('<rect x="' + (parseFloat(r.getAttribute('x')) - 0.4) + '" y="33.6" width="5.4" height="7" rx="2.2" fill="#a8c896" stroke="#7f9f70" stroke-width=".45"/>'
+              ).forEach(function (n) { g.appendChild(n); });
+            });
+          }
           if (body && q[0] === 'novio') {
             svgBits('<g class="gafas">' +
               '<path d="M22.6 14.4h6.6v2.6a2.6 2.6 0 0 1-2.6 2.4h-1.4a2.6 2.6 0 0 1-2.6-2.4zM30.8 14.4h6.6v2.6a2.6 2.6 0 0 1-2.6 2.4h-1.4a2.6 2.6 0 0 1-2.6-2.4z" fill="#1a1714"/>' +
@@ -660,8 +714,8 @@
               '<circle cx="35.3" cy="14.7" r="1.7" fill="#c66b4e"/><circle cx="37.4" cy="15.4" r="1.2" fill="#f1c95b"/></g>'
             ).forEach(function (n) { body.insertBefore(n, arm); });
             // his hand, which comes round behind her neck and rests on her far shoulder
-            svgBits('<g class="mano-hombro"><rect x="35" y="31.6" width="4.6" height="3.4" rx="1.4" fill="url(#pz-traje)"/>' +
-              '<circle cx="38.6" cy="35.4" r="2.6" fill="url(#pz-piel)"/></g>'
+            svgBits('<g class="mano-hombro"><rect x="34.6" y="31.4" width="5" height="4" rx="1.8" fill="#d9a27e"/>' +
+              '<circle cx="38.6" cy="35.6" r="2.9" fill="url(#pz-piel)" stroke="#b9805f" stroke-width=".35"/></g>'
             ).forEach(function (n) { body.appendChild(n); });
           }
           fig.appendChild(copy);
