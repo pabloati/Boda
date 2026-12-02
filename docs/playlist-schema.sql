@@ -4,7 +4,8 @@
 -- Security model: the anon key is public, so guests never touch the tables directly.
 -- RLS is on with no policies (= no direct access); everything goes through the
 -- security-definer functions below, which enforce the limits.
--- Who suggested/voted is stored only as a random per-device id and is never returned.
+-- Who suggested/voted is stored only as a random per-device id; a device is only ever told
+-- about its own votes and songs, never about anybody else's.
 
 create extension if not exists pgcrypto;
 
@@ -144,7 +145,34 @@ begin
 end;
 $$;
 
+-- Songs this device added (so the site can offer «Quitar» on them)
+create or replace function my_songs(p_voter uuid)
+returns setof uuid
+language sql stable security definer set search_path = public as $$
+  select s.id from songs s where s.created_by = p_voter and not s.hidden;
+$$;
+
+-- Take back a song you added (the wrong one, say). Only its creator can, and only while
+-- nobody else has voted for it. The row is deleted (its votes go with it), so the guest
+-- gets the heart and the song slot back. Songs hidden from the dashboard stay.
+create or replace function remove_song(p_song uuid, p_voter uuid)
+returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from songs where id = p_song and created_by = p_voter and not hidden) then
+    raise exception 'not_found';
+  end if;
+  if exists (select 1 from votes where song_id = p_song and voter_id <> p_voter) then
+    raise exception 'has_votes';
+  end if;
+  delete from songs where id = p_song;
+  return true;
+end;
+$$;
+
 revoke all on function get_ranking(), my_votes(uuid), toggle_vote(uuid, uuid),
-  add_song(text, text, text, text, text, text, text, uuid) from public;
+  add_song(text, text, text, text, text, text, text, uuid),
+  my_songs(uuid), remove_song(uuid, uuid) from public;
 grant execute on function get_ranking(), my_votes(uuid), toggle_vote(uuid, uuid),
-  add_song(text, text, text, text, text, text, text, uuid) to anon, authenticated;
+  add_song(text, text, text, text, text, text, text, uuid),
+  my_songs(uuid), remove_song(uuid, uuid) to anon, authenticated;

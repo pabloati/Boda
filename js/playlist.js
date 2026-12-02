@@ -138,7 +138,9 @@
   //   myVotes() -> [songId]
   //   toggleVote(songId) -> true if now voted, false if vote removed
   //   addSong(song) -> { id, created }   (adding also spends one vote on it)
-  // Errors carry a code: 'vote_limit', 'song_limit', 'not_found', 'network'.
+  //   mySongs() -> [songId]              (the songs this device added)
+  //   removeSong(songId)                 (only your own, and only while nobody else voted it)
+  // Errors carry a code: 'vote_limit', 'song_limit', 'not_found', 'has_votes', 'network'.
 
   function PlaylistError(code) {
     this.code = code;
@@ -172,7 +174,7 @@
           return res.json().catch(function () { return null; }).then(function (data) {
             if (!res.ok) {
               const msg = data && data.message;
-              throw new PlaylistError(['vote_limit', 'song_limit', 'not_found'].indexOf(msg) !== -1 ? msg : 'network');
+              throw new PlaylistError(['vote_limit', 'song_limit', 'not_found', 'has_votes'].indexOf(msg) !== -1 ? msg : 'network');
             }
             return data;
           });
@@ -203,6 +205,16 @@
           p_source: song.source,
           p_voter: voterId
         });
+      },
+      // The songs this device added. An older database without the function answers with an
+      // error: then nobody sees «Quitar», and the rest keeps working.
+      mySongs: function () {
+        return rpc('my_songs', { p_voter: voterId }).then(function (rows) {
+          return (rows || []).map(function (r) { return typeof r === 'string' ? r : r.id; });
+        }).catch(function () { return []; });
+      },
+      removeSong: function (songId) {
+        return rpc('remove_song', { p_song: songId, p_voter: voterId });
       }
     };
   }
@@ -323,6 +335,27 @@
           save(state);
           return { id: existing.id, created: created };
         });
+      },
+      mySongs: function () {
+        return later(function () {
+          return load().songs
+            .filter(function (x) { return x.created_by === voterId; })
+            .map(function (x) { return x.id; });
+        });
+      },
+      removeSong: function (songId) {
+        return later(function () {
+          const state = load();
+          const idx = state.songs.findIndex(function (x) { return x.id === songId && x.created_by === voterId; });
+          if (idx === -1) throw new PlaylistError('not_found');
+          if (state.votes.some(function (v) { return v.song_id === songId && v.voter_id !== voterId; })) {
+            throw new PlaylistError('has_votes');
+          }
+          state.songs.splice(idx, 1);
+          state.votes = state.votes.filter(function (v) { return v.song_id !== songId; });
+          save(state);
+          return true;
+        });
       }
     };
   }
@@ -411,6 +444,7 @@
   const state = {
     songs: [],
     mine: new Set(),
+    own: new Set(),      // songs this device added
     expanded: false,
     busy: false,
     catalog: { term: '', status: 'idle', results: [] },
@@ -442,6 +476,7 @@
     vote_limit: function () { return t('pl.err.voteLimit', { n: cfg.votesPerGuest }); },
     song_limit: function () { return t('pl.err.songLimit', { n: cfg.songsPerGuest }); },
     not_found: function () { return t('pl.err.notFound'); },
+    has_votes: function () { return t('pl.err.hasVotes'); },
     network: function () { return t('pl.err.network'); }
   };
 
@@ -557,7 +592,15 @@
       li.dataset.id = song.id;
       li.appendChild(el('span', 'pl-rank', String(i + 1)));
       li.appendChild(coverNode(song));
-      li.appendChild(songInfo(song));
+      const info = songInfo(song);
+      if (canRemove(song)) {
+        const rm = el('button', 'pl-remove', t('pl.remove'));
+        rm.type = 'button';
+        rm.setAttribute('aria-label', t('pl.removeAria', { title: song.title }));
+        rm.addEventListener('click', function () { askRemove(song); });
+        info.appendChild(rm);
+      }
+      li.appendChild(info);
       if (song.externalUrl) {
         const link = el('a', 'pl-link');
         link.href = song.externalUrl;
@@ -604,9 +647,10 @@
   }
 
   function refresh(highlightId) {
-    return Promise.all([store.list(), store.myVotes()]).then(function (res) {
+    return Promise.all([store.list(), store.myVotes(), store.mySongs()]).then(function (res) {
       state.songs = sortRanking(res[0]);
       state.mine = new Set(res[1]);
+      state.own = new Set(res[2]);
       // keep the highlighted song visible even if it ranks below the top 10
       if (highlightId && state.songs.findIndex(function (s) { return s.id === highlightId; }) >= VISIBLE_ROWS) {
         state.expanded = true;
@@ -623,7 +667,7 @@
   function vote(songId, btn) {
     if (state.busy) return;
     if (!state.mine.has(songId) && heartsLeft() === 0) {
-      showNotice(ERROR_TEXT.vote_limit, 'error');
+      showNotice(ERROR_TEXT.vote_limit(), 'error');
       return;
     }
     state.busy = true;
@@ -632,6 +676,33 @@
       .then(function (voted) {
         if (voted) showNotice('¡Corazón dado! 💛', 'ok');
         return refresh(voted ? songId : null);
+      })
+      .catch(handleError)
+      .then(function () { state.busy = false; });
+  }
+
+  // A guest can take back a song they added (the wrong one, say) while it only carries their
+  // own heart; once somebody else has voted it, it belongs to everyone. The database checks
+  // the same thing (remove_song in docs/playlist-schema.sql).
+  function canRemove(song) {
+    return state.own.has(song.id) && song.votes - (state.mine.has(song.id) ? 1 : 0) <= 0;
+  }
+
+  function askRemove(song) {
+    showNotice(t('pl.askRemove', { title: song.title }), 'ask', [
+      { label: t('pl.removeYes'), primary: true, onClick: function () { removeSong(song.id); } },
+      { label: t('pl.removeNo'), onClick: function () {} }
+    ]);
+    if (noticeEl && noticeEl.scrollIntoView) noticeEl.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  function removeSong(songId) {
+    if (state.busy) return;
+    state.busy = true;
+    store.removeSong(songId)
+      .then(function () {
+        showNotice(t('pl.removed'), 'ok');
+        return refresh();
       })
       .catch(handleError)
       .then(function () { state.busy = false; });
