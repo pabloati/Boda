@@ -1918,6 +1918,15 @@ button {
   height: clamp(200px, 60vw, 300px);
 }
 
+/* The church is drawn 1.5 times taller than the reception (trial, 2026-12-02). Its file is
+   empty below the ground (the last 9% of its height), so the label is pulled up by that much:
+   the text starts a few pixels under the painted ground. «Entrada» below reads the same --H. */
+.locations-grid { --H-iglesia: clamp(300px, 90vw, 450px); }
+.location:has(> .entra) > .location-art-acuarela {
+  height: var(--H-iglesia);
+  margin-bottom: calc(6px - var(--H-iglesia) * 0.09);
+}
+
 /* «Guiris»: the bride and groom at the map's title, in their wedding clothes, finding their
    way with a street map (index.html, .mapa-titulo; they were tourists in jeans at first). A loop
    of 18 s along the title's row, starting at the left: they look at the map he holds and
@@ -2084,7 +2093,7 @@ button {
    is at 88.5% of it, the door at 49.3% of its width, and the door is about 15% of it tall. */
 .location { position: relative; }
 .entra {
-  --H: clamp(200px, 60vw, 300px);       /* the height of .location-art-acuarela */
+  --H: var(--H-iglesia, clamp(300px, 90vw, 450px));   /* the height of the church watercolour */
   --fh: calc(var(--H) * 0.15);
   --from: -200px;
   --n: 6;
