@@ -535,11 +535,13 @@ button {
    colour is mixed with the brown of the texture's shadows. 6% measures the same as the section
    on screenshots, but the couple still saw the flat sheet as lighter, so it is 13% (2026-12-03).
    If that section's colour changes, change #d1fdbf here too. */
-.rsvp-form.paper-panel,
 .playlist-card.paper-panel {
   background: #c3e7ad;
   background: color-mix(in srgb, #d1fdbf 87%, #685231);
 }
+/* trial (2026-12-03): the RSVP is the other way round, a green section (its colour is set in
+   css/editor.css, the same #d1fdbf as «Dónde y cuándo») with a white sheet for the form */
+.rsvp-form.paper-panel { background: #fdfcf9; }
 
 /* ========================================================
    1. ENVELOPE OVERLAY (photo-based, see the comment in index.html)
