@@ -380,6 +380,20 @@
   let modalKind = null;
   let modalOnClose = null;
 
+  // The photo and its meme caption follow the answer: the couple's selfie with «¡Fiesta!»
+  // for a yes, assets/foto-envio-no.jpg with «Qué pena» for a no. Set when the reply is
+  // sent, so the card shows them while it waits and with the result.
+  const modalImg = document.getElementById('rsvp-modal-img');
+  const modalMeme = document.getElementById('rsvp-modal-meme');
+  const modalImgYes = modalImg ? modalImg.getAttribute('src') : '';
+  function setRsvpPhoto(coming) {
+    if (modalImg && modalImg.parentNode) {
+      const src = coming ? modalImgYes : 'assets/foto-envio-no.jpg?v=20261202a';
+      if (modalImg.getAttribute('src') !== src) modalImg.setAttribute('src', src);
+    }
+    if (modalMeme) modalMeme.textContent = t(coming ? 'rsvp.memeYes' : 'rsvp.memeNo');
+  }
+
   function showRsvpStatus(kind, title, html, onClose) {
     if (!rsvpModal) return;
     modalKind = kind;
@@ -475,6 +489,7 @@
       sending = true;
       if (submitButton) submitButton.disabled = true;
       const spinner = '<i class="fa-solid fa-spinner fa-spin"></i> ';
+      setRsvpPhoto(data.status === 'asistire');
       showRsvpStatus('pending', t('rsvp.titleSending'), spinner + t('rsvp.sending'));
       const slowHint = setTimeout(() => {
         if (modalText) modalText.innerHTML = spinner + t('rsvp.stillSending');

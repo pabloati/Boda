@@ -2426,7 +2426,10 @@ html.rsvp-modal-open { overflow: hidden; }
   max-height: 100%;
   overflow-y: auto;
   padding: 18px 18px 22px;
-  background: var(--paper);
+  /* the green of «Dónde y cuándo» as it is seen there, with no paper texture (the same mix
+     as the form's sheet, .rsvp-form.paper-panel) */
+  background: #cbf3b6;
+  background: color-mix(in srgb, #d1fdbf 94%, #685231);
   color: var(--ink);
   border-radius: 6px;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
@@ -2438,6 +2441,7 @@ html.rsvp-modal-open { overflow: hidden; }
 .rsvp-modal.is-shown .rsvp-modal-card { transform: none; }
 
 .rsvp-modal-photo {
+  position: relative;
   aspect-ratio: 1;
   max-width: 100%;
   border-radius: 4px;
@@ -2451,6 +2455,29 @@ html.rsvp-modal-open { overflow: hidden; }
   height: 100%;
   object-fit: cover;
 }
+
+/* the meme caption on top of the photo: white capitals with a black outline, as on the
+   «No bitches?» meme (Impact where the device has it, Anton from Google Fonts where not) */
+.rsvp-modal-meme {
+  position: absolute;
+  top: 3%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 8px;
+  font-family: Impact, Haettenschweiler, 'Anton', 'Arial Narrow Bold', sans-serif;
+  font-size: clamp(2rem, 12vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 -2px 0 #000;
+  pointer-events: none;
+}
+.rsvp-modal-meme:empty,
+.rsvp-modal-photo.is-empty .rsvp-modal-meme { display: none; }
 
 .rsvp-modal-photo.is-empty {
   display: flex;
