@@ -1958,6 +1958,7 @@ button {
    empty below the ground (the last 9% of its height), so the label is pulled up by that much:
    the text starts a few pixels under the painted ground. «Entrada» below reads the same --H. */
 .locations-grid { --H-iglesia: clamp(300px, 90vw, 450px); }
+.location-art-acuarela.is-tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }   /* js/script.js 10f: a tap replays the entrance */
 .location:has(> .entra) > .location-art-acuarela {
   height: var(--H-iglesia);
   margin-bottom: calc(6px - var(--H-iglesia) * 0.09);
@@ -4519,8 +4520,21 @@ html.rsvp-modal-open { overflow: hidden; }
   font-style: italic;
 }
 
-.mapa-views .link-button { font-size: 1.3rem; color: var(--ink-soft); border-bottom-color: transparent; }
-.mapa-views .link-button.is-on { color: var(--terracotta); border-bottom-color: currentColor; }
+/* the places read as links to tap: terracotta with a fine line under each; the one the map
+   is showing is darker, with a thicker line and a soft wash behind */
+.mapa-views .link-button {
+  font-size: 1.3rem;
+  padding: 1px 7px 2px;
+  color: var(--terracotta);
+  border-bottom: 1px solid rgba(179, 97, 63, 0.55);
+  border-radius: 3px 3px 0 0;
+}
+.mapa-views .link-button.is-on {
+  color: var(--terracotta-deep);
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 1px;
+  background: rgba(179, 97, 63, 0.12);
+}
 
 .mapa-card {
   min-height: 132px;
@@ -4590,7 +4604,7 @@ body.mapa-open .lang-toggle { display: none; }
 @media (max-width: 768px) {
   .mapa-canvas { aspect-ratio: 4 / 5; }
   .mapa-frame { margin-bottom: 30px; }
-  .mapa-views { gap: 10px 20px; margin-top: 40px; }
+  .mapa-views { gap: 10px 12px; margin-top: 40px; }
   .mapa-views-top { margin-top: 10px; }
   .mapa-views .link-button { font-size: 1.2rem; }
   .mapa-card { min-height: 150px; }

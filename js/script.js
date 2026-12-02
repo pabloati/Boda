@@ -827,7 +827,11 @@
     vueloAvion.addEventListener('pointercancel', release);
     // the keyboard (and any browser without pointer events) gets a plain click
     vueloAvion.addEventListener('click', function () { if (!drag) board(); });
-    if (vueloSaltar) vueloSaltar.addEventListener('click', land);
+    // «Ver número de cuenta» plays the same trip (the couple board, the plane flies); a second
+    // tap while it is on its way skips to the landing
+    if (vueloSaltar) vueloSaltar.addEventListener('click', function () {
+      if (boarding || vuelo.classList.contains('is-flying')) land(); else board();
+    });
 
     place(START);
     vuelo.classList.add('is-ready');
@@ -1041,6 +1045,9 @@
     };
     if (document.readyState === 'complete') entraWatch();
     else window.addEventListener('load', function () { window.setTimeout(entraWatch, 300); });
+    // a tap on the church plays it again
+    entraArt.classList.add('is-tap');
+    entraArt.addEventListener('click', entraPlay);
   }
 
   // --- 10g. ¿NOS ACOMPAÑAS?: the couple peek over the top edge of the form ---
