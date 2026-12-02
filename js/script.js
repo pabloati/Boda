@@ -1129,9 +1129,69 @@
 
   // --- 10i. PLAYLIST: the couple dance lindy hop on top of the playlist's sheet ---
   // Copies of the two figures stand on the top edge of the sheet; the whole dance (closed
-  // position, swing out, hand to hand, sugar push, butterfly) is timed in css/styles.css
+  // position, hip swing, swing out, hand to hand, sugar push, butterfly) is timed in css/styles.css
   // («Bailan») and runs while the scene is in view. Each figure gets the wrappers that the CSS
   // moves: .lh-fig > .lh-vuelta > .lh-espejo > svg. With reduced motion they hold the closed position.
+  // For the hip swing the front drawings need joints they do not have: his two legs become
+  // groups that open from the hip, and her skirt is cut in two at the knee (the same skirt
+  // drawn twice, each half clipped) so that it folds at the hips and at the knees.
+  const lindyFront = function (svg, isHim) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const body = svg.querySelector('.frente .fb-cuerpo');
+    if (!body) return;
+    const group = function (cls, origin) {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', cls);
+      g.style.transformOrigin = origin;
+      return g;
+    };
+    const kids = Array.prototype.filter.call(body.children, function (n) { return n.tagName !== 'g'; });
+    if (isHim) {
+      const legs = kids.filter(function (n) { return n.tagName === 'rect' && n.getAttribute('height') === '56'; });
+      const shoes = kids.filter(function (n) { return n.tagName === 'ellipse' && parseFloat(n.getAttribute('cy')) > 110; });
+      if (legs.length !== 2 || shoes.length !== 2) return;
+      [['fb-pierna-i', '27px 62px'], ['fb-pierna-d', '33px 62px']].forEach(function (d, k) {
+        const g = group(d[0], d[1]);
+        body.insertBefore(g, legs[k]);
+        g.appendChild(legs[k]);
+        g.appendChild(shoes[k]);
+      });
+      return;
+    }
+    const skirt = body.querySelector(':scope > path[d^="M24 51"]');
+    const folds = body.querySelector(':scope > path[d^="M30 53"]');
+    const shoes = kids.filter(function (n) { return n.tagName === 'ellipse' && parseFloat(n.getAttribute('cy')) > 110; });
+    if (!skirt || !folds) return;
+    const clip = function (id, y, h) {
+      const c = document.createElementNS(NS, 'clipPath');
+      c.setAttribute('id', id);
+      c.setAttribute('clipPathUnits', 'userSpaceOnUse');
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', '-20'); r.setAttribute('y', String(y)); r.setAttribute('width', '100'); r.setAttribute('height', String(h));
+      c.appendChild(r);
+      svg.appendChild(c);
+    };
+    clip('lh-corte-muslos', 40, 44.5);
+    clip('lh-corte-espinillas', 84, 50);
+    const falda = group('fb-falda', '30px 52px');
+    const espinillas = group('fb-espinillas', '30px 84px');
+    const muslos = group('fb-muslos', '30px 52px');
+    espinillas.setAttribute('clip-path', 'url(#lh-corte-espinillas)');
+    muslos.setAttribute('clip-path', 'url(#lh-corte-muslos)');
+    body.insertBefore(falda, skirt);
+    shoes.forEach(function (n) { espinillas.appendChild(n); });
+    espinillas.appendChild(skirt.cloneNode(true));
+    espinillas.appendChild(folds.cloneNode(true));
+    const rodilla = document.createElementNS(NS, 'ellipse');   // fills the fold at the knees
+    rodilla.setAttribute('class', 'fb-rodilla');
+    rodilla.setAttribute('cx', '30'); rodilla.setAttribute('cy', '84'); rodilla.setAttribute('rx', '13.2'); rodilla.setAttribute('ry', '10');
+    rodilla.setAttribute('fill', '#f3ecdd');
+    muslos.appendChild(skirt);
+    muslos.appendChild(folds);
+    falda.appendChild(espinillas);
+    falda.appendChild(rodilla);
+    falda.appendChild(muslos);
+  };
   const plCard = document.querySelector('.playlist-card');
   if (plCard && asomaSrc.length === 2) {
     const bailan = document.createElement('div');
@@ -1147,7 +1207,9 @@
       vuelta.className = 'lh-vuelta';
       const espejo = document.createElement('div');
       espejo.className = 'lh-espejo';
-      espejo.appendChild(q[1].cloneNode(true));
+      const copia = q[1].cloneNode(true);
+      lindyFront(copia, i === 0);
+      espejo.appendChild(copia);
       vuelta.appendChild(espejo);
       fig.appendChild(vuelta);
       par.appendChild(fig);

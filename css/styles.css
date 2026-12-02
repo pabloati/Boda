@@ -2275,15 +2275,20 @@ button {
 /* «Bailan»: the couple dance lindy hop on the top edge of the playlist's sheet (js/script.js
    10i builds .bailan as the sheet's first child from copies of the countdown's figures).
    Seen from the side, facing each other (she is mirrored by .lh-espejo), then from the front
-   for the end. One loop is 28 counts of --c; the keyframes below are written in counts
-   (generated: a count is 100/28 = 3.57%):
-     0-4    closed position, close together, pulsing
-     4-12   swing out: rock step, the pair turns once as a unit (.lh-par, scaleX 1 > -1 > 1,
+   for the hip swing and the end. One loop is 34 counts of --c; the keyframes below are written
+   in counts (generated: a count is 100/34 = 2.94%):
+     0-2    closed position, close together, one rock step
+     2-10   hip swing, seen from the front (.lh-vuelta, the drawing swaps to .frente): both bend
+            (2-4), she jumps onto his hip on her side (4-6), swings across his front in a low
+            arc to the other hip (6-8) and back, landing on both feet (8-10). He stands with
+            his feet wide and leans away from her; her drawing hangs from her chest and her
+            skirt folds at the hips and the knees (.fb-falda, .fb-espinillas, made by the script)
+     10-18  swing out: rock step, the pair turns once as a unit (.lh-par, scaleX 1 > -1 > 1,
             which is what a turn of the couple looks like from the side) and she is let out
-     12-16  open position, hand to hand, leaning away from each other
-     16-22  sugar push: she comes in, the arms fold (compression), he sends her back out
-     22-28  butterfly: both turn to the front (.lh-vuelta, the drawing swaps to .frente), side by
-            side, inner hands joined up high and outer arms spread like wings; then back to closed
+     18-22  open position, hand to hand, leaning away from each other
+     22-28  sugar push: she comes in, the arms fold (compression), he sends her back out
+     28-34  butterfly: both turn to the front again, side by side, inner hands joined up high
+            and outer arms spread like wings; then back to closed
    Feet: see the note above the leg rules.
    Each figure: .lh-fig (where it stands) > .lh-vuelta (its own turn) > .lh-espejo > svg.
    The rules outside .is-on are the closed position, held when the scene is out of view or
@@ -2291,7 +2296,7 @@ button {
 .playlist-card.has-bailan { position: relative; margin-top: 112px; }
 .bailan {
   --c: 0.42s;
-  --L: calc(var(--c) * 28);
+  --L: calc(var(--c) * 34);
   position: absolute;
   left: 50%;
   bottom: calc(100% + 1px);
@@ -2309,6 +2314,9 @@ button {
 .lh-fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .lh-fig .espalda, .lh-fig .paseo-sombra { display: none; }
 .lh-fig .frente { opacity: 0; }
+.lh-el .frente { transform-origin: 30px 118px; }
+.lh-ella .frente { transform-origin: 30px 44px; }
+.lh-fig .fb-rodilla { opacity: 0; }
 .lh-fig .salto { transform-origin: 30px 118px; transform: rotate(3deg); }
 .lh-fig .brazo-a { transform: rotate(-78deg); }
 .lh-fig .brazo-a .antebrazo { transform: rotate(-25deg); }
@@ -2337,7 +2345,13 @@ button {
 .bailan.is-on .lh-vuelta { animation: lh-vuelta var(--L) ease-in-out infinite; }
 .bailan.is-on .lh-ella .lh-espejo { animation: lh-espejo var(--L) step-end infinite; }
 .bailan.is-on .salto { animation: lh-perfil var(--L) step-end infinite, lh-peso var(--L) ease-in-out infinite; }
-.bailan.is-on .frente { animation: lh-frente var(--L) step-end infinite; }
+.bailan.is-on .lh-el .frente { animation: lh-frente var(--L) step-end infinite, lh-apoyo var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-ella .frente { animation: lh-frente var(--L) step-end infinite, lh-colgada var(--L) ease-in-out infinite; }
+.bailan.is-on .fb-pierna-i { animation: lh-pierna-i var(--L) ease-in-out infinite; }
+.bailan.is-on .fb-pierna-d { animation: lh-pierna-d var(--L) ease-in-out infinite; }
+.bailan.is-on .fb-falda { animation: lh-falda-f var(--L) ease-in-out infinite; }
+.bailan.is-on .fb-espinillas { animation: lh-rodillas var(--L) ease-in-out infinite; }
+.bailan.is-on .fb-rodilla { animation: lh-rodilla var(--L) linear infinite; }
 .bailan.is-on .brazo-a { animation: lh-brazo-a var(--L) ease-in-out infinite; }
 .bailan.is-on .brazo-a .antebrazo { animation: lh-ante-a var(--L) ease-in-out infinite; }
 .bailan.is-on .brazo-b { animation: lh-brazo-b var(--L) ease-in-out infinite; }
@@ -2345,264 +2359,387 @@ button {
 /* the pulse goes on all the time, one bounce a count. The feet follow the lindy rhythm
    (lh-muslo-*, lh-esp-*, one knee lift and landing per step): rock step, triple step, step
    step, triple step in the eight counts of the swing out; rock step, triple step, triple step
-   in the six of the sugar push; rock step, triple step in the four-count stretches */
+   in the six of the sugar push; rock step, triple step in the four counts hand to hand, and
+   one rock step in the two counts of closed position */
 .bailan.is-on .cuerpo, .bailan.is-on .frente .fb-cuerpo { animation: lh-pulso var(--c) ease-in-out infinite; }
 .bailan.is-on .pierna-a .muslo { animation: lh-muslo-a var(--L) ease-out infinite; }
 .bailan.is-on .pierna-b .muslo { animation: lh-muslo-b var(--L) ease-out infinite; }
 .bailan.is-on .pierna-a .espinilla { animation: lh-esp-a var(--L) ease-out infinite; }
 .bailan.is-on .pierna-b .espinilla { animation: lh-esp-b var(--L) ease-out infinite; }
 .bailan.is-on .falda { animation: lh-falda var(--L) ease-out infinite; }   /* her steps: the skirt swings on each one */
-.bailan.is-on .lh-el .fb-brazo-i { animation: lh-ala-i calc(var(--c) * 2) ease-in-out infinite; }
-.bailan.is-on .lh-ella .fb-brazo-d { animation: lh-ala-d calc(var(--c) * 2) ease-in-out infinite; }
+.bailan.is-on .lh-el .fb-brazo-i { animation: lh-fb-el-i var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-el .fb-brazo-d { animation: lh-fb-el-d var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-ella .fb-brazo-i { animation: lh-fb-ella-i var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-ella .fb-brazo-d { animation: lh-fb-ella-d var(--L) ease-in-out infinite; }
 .bailan.is-on .bl-nota { animation: bl-nota calc(var(--c) * 6) ease-out infinite; }
 .bailan.is-on .bl-nota-2 { animation-delay: calc(var(--c) * 2); }
 .bailan.is-on .bl-nota-3 { animation-delay: calc(var(--c) * 4); }
 
 @keyframes lh-x-el {
-  0%, 28.57% { transform: translateX(-11px); }
-  42.86%, 57.14% { transform: translateX(-23px); }
-  64.29%, 71.43% { transform: translateX(-15px); }
-  78.57% { transform: translateX(-23px); }
-  83.93%, 96.43% { transform: translateX(-21px); }
+  0%, 5.88% { transform: translateX(-11px); }
+  11.76%, 26.47% { transform: translateX(-2px); }
+  29.41%, 41.18% { transform: translateX(-11px); }
+  52.94%, 64.71% { transform: translateX(-23px); }
+  70.59%, 76.47% { transform: translateX(-15px); }
+  82.35% { transform: translateX(-23px); }
+  86.76%, 97.06% { transform: translateX(-21px); }
   100% { transform: translateX(-11px); }
 }
 @keyframes lh-x-ella {
-  0%, 28.57% { transform: translateX(11px); }
-  42.86%, 57.14% { transform: translateX(23px); }
-  64.29%, 71.43% { transform: translateX(15px); }
-  78.57% { transform: translateX(23px); }
-  83.93%, 96.43% { transform: translateX(21px); }
+  0%, 11.76% { transform: translateX(11px); }
+  15.88% { transform: translateX(12px); }
+  19.41% { transform: translateX(-2px); }
+  22.35% { transform: translateX(-16px); }
+  24.41% { transform: translateX(-2px); }
+  26.47% { transform: translateX(12px); }
+  28.24%, 41.18% { transform: translateX(11px); }
+  52.94%, 64.71% { transform: translateX(23px); }
+  70.59%, 76.47% { transform: translateX(15px); }
+  82.35% { transform: translateX(23px); }
+  86.76%, 97.06% { transform: translateX(21px); }
   100% { transform: translateX(11px); }
 }
 @keyframes lh-par {
-  0%, 21.43% { transform: scaleX(1); }
-  28.57% { transform: scaleX(-1); }
-  35.71%, 100% { transform: scaleX(1); }
+  0%, 35.29% { transform: scaleX(1); }
+  41.18% { transform: scaleX(-1); }
+  47.06%, 100% { transform: scaleX(1); }
 }
 @keyframes lh-vuelta {
-  0%, 78.57% { transform: scaleX(1); }
-  81.25% { transform: scaleX(0.08); }
-  83.93%, 96.43% { transform: scaleX(1); }
-  98.21% { transform: scaleX(0.08); }
+  0%, 4.41% { transform: scaleX(1); }
+  5.88% { transform: scaleX(0.08); }
+  7.35%, 28.53% { transform: scaleX(1); }
+  29.41% { transform: scaleX(0.08); }
+  30.29%, 82.35% { transform: scaleX(1); }
+  84.56% { transform: scaleX(0.08); }
+  86.76%, 97.06% { transform: scaleX(1); }
+  98.53% { transform: scaleX(0.08); }
   100% { transform: scaleX(1); }
 }
 @keyframes lh-perfil {
   0% { opacity: 1; }
-  81.25% { opacity: 0; }
-  98.21%, 100% { opacity: 1; }
+  5.88% { opacity: 0; }
+  29.41% { opacity: 1; }
+  84.56% { opacity: 0; }
+  98.53%, 100% { opacity: 1; }
 }
 @keyframes lh-frente {
   0% { opacity: 0; }
-  81.25% { opacity: 1; }
-  98.21%, 100% { opacity: 0; }
+  5.88% { opacity: 1; }
+  29.41% { opacity: 0; }
+  84.56% { opacity: 1; }
+  98.53%, 100% { opacity: 0; }
 }
 @keyframes lh-espejo {
   0% { transform: scaleX(-1); }
-  81.25% { transform: scaleX(1); }
-  98.21%, 100% { transform: scaleX(-1); }
+  5.88% { transform: scaleX(1); }
+  29.41% { transform: scaleX(-1); }
+  84.56% { transform: scaleX(1); }
+  98.53%, 100% { transform: scaleX(-1); }
 }
 @keyframes lh-peso {
-  0%, 14.29% { transform: rotate(3deg); }
-  21.43% { transform: rotate(-4deg); }
-  28.57% { transform: rotate(2deg); }
-  42.86% { transform: rotate(-9deg); }
-  57.14% { transform: rotate(-7deg); }
-  64.29% { transform: rotate(0deg); }
-  71.43% { transform: rotate(4deg); }
-  78.57% { transform: rotate(-9deg); }
-  83.93%, 96.43% { transform: rotate(0deg); }
+  0%, 29.41% { transform: rotate(3deg); }
+  35.29% { transform: rotate(-4deg); }
+  41.18% { transform: rotate(2deg); }
+  52.94% { transform: rotate(-9deg); }
+  64.71% { transform: rotate(-7deg); }
+  70.59% { transform: rotate(0deg); }
+  76.47% { transform: rotate(4deg); }
+  82.35% { transform: rotate(-9deg); }
+  86.76%, 97.06% { transform: rotate(0deg); }
   100% { transform: rotate(3deg); }
 }
 @keyframes lh-brazo-a {
-  0%, 28.57% { transform: rotate(-78deg); }
-  42.86%, 57.14% { transform: rotate(-86deg); }
-  64.29%, 71.43% { transform: rotate(-48deg); }
-  78.57%, 96.43% { transform: rotate(-86deg); }
+  0%, 41.18% { transform: rotate(-78deg); }
+  52.94%, 64.71% { transform: rotate(-86deg); }
+  70.59%, 76.47% { transform: rotate(-48deg); }
+  82.35%, 97.06% { transform: rotate(-86deg); }
   100% { transform: rotate(-78deg); }
 }
 @keyframes lh-ante-a {
-  0%, 28.57% { transform: rotate(-25deg); }
-  42.86%, 57.14% { transform: rotate(0deg); }
-  64.29%, 71.43% { transform: rotate(-75deg); }
-  78.57%, 96.43% { transform: rotate(0deg); }
+  0%, 41.18% { transform: rotate(-25deg); }
+  52.94%, 64.71% { transform: rotate(0deg); }
+  70.59%, 76.47% { transform: rotate(-75deg); }
+  82.35%, 97.06% { transform: rotate(0deg); }
   100% { transform: rotate(-25deg); }
 }
 @keyframes lh-brazo-b {
-  0%, 28.57% { transform: rotate(-45deg); }
-  42.86% { transform: rotate(35deg); }
-  57.14% { transform: rotate(30deg); }
-  64.29%, 71.43% { transform: rotate(-48deg); }
-  78.57%, 96.43% { transform: rotate(35deg); }
+  0%, 41.18% { transform: rotate(-45deg); }
+  52.94% { transform: rotate(35deg); }
+  64.71% { transform: rotate(30deg); }
+  70.59%, 76.47% { transform: rotate(-48deg); }
+  82.35%, 97.06% { transform: rotate(35deg); }
   100% { transform: rotate(-45deg); }
 }
 @keyframes lh-ante-b {
-  0%, 28.57% { transform: rotate(-70deg); }
-  42.86%, 57.14% { transform: rotate(-15deg); }
-  64.29%, 71.43% { transform: rotate(-75deg); }
-  78.57%, 96.43% { transform: rotate(-15deg); }
+  0%, 41.18% { transform: rotate(-70deg); }
+  52.94%, 64.71% { transform: rotate(-15deg); }
+  70.59%, 76.47% { transform: rotate(-75deg); }
+  82.35%, 97.06% { transform: rotate(-15deg); }
   100% { transform: rotate(-70deg); }
+}
+@keyframes lh-colgada {
+  0%, 5.88% { transform: translateY(0px) rotate(0deg); }
+  10.29%, 11.76% { transform: translateY(3px) rotate(0deg); }
+  15.88% { transform: translateY(-9px) rotate(-22deg); }
+  19.41% { transform: translateY(7px) rotate(0deg); }
+  22.35% { transform: translateY(-9px) rotate(22deg); }
+  24.41% { transform: translateY(7px) rotate(0deg); }
+  26.47% { transform: translateY(-8px) rotate(-20deg); }
+  28.24% { transform: translateY(2px) rotate(0deg); }
+  28.82%, 100% { transform: translateY(0px) rotate(0deg); }
+}
+@keyframes lh-falda-f {
+  0%, 11.76% { transform: rotate(0deg) scaleY(1); }
+  15.88% { transform: rotate(-58deg) scaleY(1); }
+  19.41% { transform: rotate(0deg) scaleY(0.82); }
+  22.35% { transform: rotate(58deg) scaleY(1); }
+  24.41% { transform: rotate(0deg) scaleY(0.82); }
+  26.47% { transform: rotate(-55deg) scaleY(1); }
+  28.24%, 100% { transform: rotate(0deg) scaleY(1); }
+}
+@keyframes lh-rodillas {
+  0%, 11.76% { transform: rotate(0deg); }
+  15.88% { transform: rotate(80deg); }
+  19.41% { transform: rotate(0deg); }
+  22.35% { transform: rotate(-80deg); }
+  24.41% { transform: rotate(0deg); }
+  26.47% { transform: rotate(75deg); }
+  28.24%, 100% { transform: rotate(0deg); }
+}
+@keyframes lh-rodilla {
+  0%, 12.65% { opacity: 0; }
+  13.53%, 18.24% { opacity: 1; }
+  19.41% { opacity: 0; }
+  20.59%, 23.24% { opacity: 1; }
+  24.41% { opacity: 0; }
+  25.29%, 27.35% { opacity: 1; }
+  28.24%, 100% { opacity: 0; }
+}
+@keyframes lh-apoyo {
+  0%, 5.88% { transform: rotate(0deg) scaleY(1); }
+  10.29%, 11.76% { transform: rotate(0deg) scaleY(0.95); }
+  15.88% { transform: rotate(-7deg) scaleY(1); }
+  19.41% { transform: rotate(0deg) scaleY(0.97); }
+  22.35% { transform: rotate(7deg) scaleY(1); }
+  24.41% { transform: rotate(0deg) scaleY(0.97); }
+  26.47% { transform: rotate(-6deg) scaleY(1); }
+  28.24% { transform: rotate(0deg) scaleY(0.95); }
+  29.41%, 100% { transform: rotate(0deg) scaleY(1); }
+}
+@keyframes lh-pierna-i {
+  0%, 8.82% { transform: rotate(0deg); }
+  11.76%, 27.65% { transform: rotate(11deg); }
+  29.41%, 100% { transform: rotate(0deg); }
+}
+@keyframes lh-pierna-d {
+  0%, 8.82% { transform: rotate(0deg); }
+  11.76%, 27.65% { transform: rotate(-11deg); }
+  29.41%, 100% { transform: rotate(0deg); }
+}
+@keyframes lh-fb-el-d {
+  0%, 11.76% { transform: rotate(-30deg); }
+  15.88% { transform: rotate(-68deg); }
+  19.41% { transform: rotate(-15deg); }
+  22.35% { transform: rotate(32deg); }
+  24.41% { transform: rotate(-15deg); }
+  26.47% { transform: rotate(-68deg); }
+  28.24% { transform: rotate(-30deg); }
+  32.35%, 100% { transform: rotate(-150deg); }
+}
+@keyframes lh-fb-el-i {
+  0%, 11.76% { transform: rotate(-22deg); }
+  15.88% { transform: rotate(-32deg); }
+  19.41% { transform: rotate(15deg); }
+  22.35% { transform: rotate(68deg); }
+  24.41% { transform: rotate(15deg); }
+  26.47% { transform: rotate(-32deg); }
+  28.24% { transform: rotate(-22deg); }
+  32.35%, 82.35% { transform: rotate(104deg); }
+  83.82% { transform: rotate(92deg); }
+  85.29% { transform: rotate(104deg); }
+  86.76% { transform: rotate(92deg); }
+  88.24% { transform: rotate(104deg); }
+  89.71% { transform: rotate(92deg); }
+  91.18% { transform: rotate(104deg); }
+  92.65% { transform: rotate(92deg); }
+  94.12% { transform: rotate(104deg); }
+  95.59% { transform: rotate(92deg); }
+  97.06% { transform: rotate(104deg); }
+  98.53% { transform: rotate(92deg); }
+  100% { transform: rotate(104deg); }
+}
+@keyframes lh-fb-ella-i {
+  0%, 15.88% { transform: rotate(112deg); }
+  19.41% { transform: rotate(30deg); }
+  22.35% { transform: rotate(-48deg); }
+  24.41% { transform: rotate(30deg); }
+  26.47%, 28.24% { transform: rotate(112deg); }
+  32.35%, 100% { transform: rotate(150deg); }
+}
+@keyframes lh-fb-ella-d {
+  0%, 15.88% { transform: rotate(42deg); }
+  19.41% { transform: rotate(-30deg); }
+  22.35% { transform: rotate(-112deg); }
+  24.41% { transform: rotate(-30deg); }
+  26.47%, 28.24% { transform: rotate(42deg); }
+  32.35%, 82.35% { transform: rotate(-104deg); }
+  83.82% { transform: rotate(-92deg); }
+  85.29% { transform: rotate(-104deg); }
+  86.76% { transform: rotate(-92deg); }
+  88.24% { transform: rotate(-104deg); }
+  89.71% { transform: rotate(-92deg); }
+  91.18% { transform: rotate(-104deg); }
+  92.65% { transform: rotate(-92deg); }
+  94.12% { transform: rotate(-104deg); }
+  95.59% { transform: rotate(-92deg); }
+  97.06% { transform: rotate(-104deg); }
+  98.53% { transform: rotate(-92deg); }
+  100% { transform: rotate(-104deg); }
 }
 @keyframes lh-falda {
   0%, 0% { transform: rotate(0deg); }
-  1.07%, 3.57% { transform: rotate(5deg); }
-  4.64%, 7.14% { transform: rotate(-5deg); }
-  8.21%, 9.36% { transform: rotate(5deg); }
-  10.43%, 10.71% { transform: rotate(-5deg); }
-  11.79%, 14.29% { transform: rotate(5deg); }
-  15.36%, 17.86% { transform: rotate(-5deg); }
-  18.93%, 21.43% { transform: rotate(5deg); }
-  22.5%, 23.64% { transform: rotate(-5deg); }
-  24.71%, 25% { transform: rotate(5deg); }
-  26.07%, 28.57% { transform: rotate(-5deg); }
-  29.64%, 32.14% { transform: rotate(5deg); }
-  33.21%, 35.71% { transform: rotate(-5deg); }
-  36.79%, 37.93% { transform: rotate(5deg); }
-  39%, 39.29% { transform: rotate(-5deg); }
-  40.36%, 42.86% { transform: rotate(5deg); }
-  43.93%, 46.43% { transform: rotate(-5deg); }
-  47.5%, 50% { transform: rotate(5deg); }
-  51.07%, 52.21% { transform: rotate(-5deg); }
-  53.29%, 53.57% { transform: rotate(5deg); }
-  54.64%, 57.14% { transform: rotate(-5deg); }
-  58.21%, 60.71% { transform: rotate(5deg); }
-  61.79%, 64.29% { transform: rotate(-5deg); }
-  65.36%, 66.5% { transform: rotate(5deg); }
-  67.57%, 67.86% { transform: rotate(-5deg); }
-  68.93%, 71.43% { transform: rotate(5deg); }
-  72.5%, 73.64% { transform: rotate(-5deg); }
-  74.71%, 75% { transform: rotate(5deg); }
-  76.07%, 78.57% { transform: rotate(-5deg); }
-  80.36%, 100% { transform: rotate(0deg); }
+  0.88%, 2.94% { transform: rotate(5deg); }
+  3.82%, 29.41% { transform: rotate(-5deg); }
+  30.29%, 32.35% { transform: rotate(5deg); }
+  33.24%, 35.29% { transform: rotate(-5deg); }
+  36.18%, 37.12% { transform: rotate(5deg); }
+  38%, 38.24% { transform: rotate(-5deg); }
+  39.12%, 41.18% { transform: rotate(5deg); }
+  42.06%, 44.12% { transform: rotate(-5deg); }
+  45%, 47.06% { transform: rotate(5deg); }
+  47.94%, 48.88% { transform: rotate(-5deg); }
+  49.76%, 50% { transform: rotate(5deg); }
+  50.88%, 52.94% { transform: rotate(-5deg); }
+  53.82%, 55.88% { transform: rotate(5deg); }
+  56.76%, 58.82% { transform: rotate(-5deg); }
+  59.71%, 60.65% { transform: rotate(5deg); }
+  61.53%, 61.76% { transform: rotate(-5deg); }
+  62.65%, 64.71% { transform: rotate(5deg); }
+  65.59%, 67.65% { transform: rotate(-5deg); }
+  68.53%, 70.59% { transform: rotate(5deg); }
+  71.47%, 72.41% { transform: rotate(-5deg); }
+  73.29%, 73.53% { transform: rotate(5deg); }
+  74.41%, 76.47% { transform: rotate(-5deg); }
+  77.35%, 78.29% { transform: rotate(5deg); }
+  79.18%, 79.41% { transform: rotate(-5deg); }
+  80.29%, 82.35% { transform: rotate(5deg); }
+  83.82%, 100% { transform: rotate(0deg); }
 }
 @keyframes lh-muslo-a {
   0% { transform: rotate(0deg); }
-  0.29% { transform: rotate(6deg); }
-  1.07%, 6.64% { transform: rotate(15deg); }
-  7.43% { transform: rotate(-14deg); }
-  8.21%, 10.21% { transform: rotate(5deg); }
-  11% { transform: rotate(-14deg); }
-  11.79%, 17.36% { transform: rotate(5deg); }
-  18.14% { transform: rotate(-14deg); }
-  18.93%, 23.14% { transform: rotate(-3deg); }
-  23.93% { transform: rotate(-14deg); }
-  24.71%, 28.07% { transform: rotate(-5deg); }
-  28.86% { transform: rotate(-14deg); }
-  29.64%, 35.21% { transform: rotate(-8deg); }
-  36% { transform: rotate(-14deg); }
-  36.79%, 38.79% { transform: rotate(5deg); }
-  39.57% { transform: rotate(-14deg); }
-  40.36%, 45.93% { transform: rotate(5deg); }
-  46.71% { transform: rotate(-14deg); }
-  47.5%, 51.71% { transform: rotate(-3deg); }
-  52.5% { transform: rotate(-14deg); }
-  53.29%, 56.64% { transform: rotate(-5deg); }
-  57.43% { transform: rotate(6deg); }
-  58.21%, 63.79% { transform: rotate(15deg); }
-  64.57% { transform: rotate(-14deg); }
-  65.36%, 67.36% { transform: rotate(5deg); }
-  68.14% { transform: rotate(-14deg); }
-  68.93%, 73.14% { transform: rotate(5deg); }
-  73.93% { transform: rotate(-14deg); }
-  74.71%, 78.57% { transform: rotate(-5deg); }
-  80.36%, 100% { transform: rotate(0deg); }
+  0.24% { transform: rotate(6deg); }
+  0.88%, 29% { transform: rotate(15deg); }
+  29.65% { transform: rotate(6deg); }
+  30.29%, 34.88% { transform: rotate(15deg); }
+  35.53% { transform: rotate(-14deg); }
+  36.18%, 37.82% { transform: rotate(5deg); }
+  38.47% { transform: rotate(-14deg); }
+  39.12%, 43.71% { transform: rotate(5deg); }
+  44.35% { transform: rotate(-14deg); }
+  45%, 48.47% { transform: rotate(8deg); }
+  49.12% { transform: rotate(-14deg); }
+  49.76%, 52.53% { transform: rotate(-5deg); }
+  53.18% { transform: rotate(6deg); }
+  53.82%, 58.41% { transform: rotate(15deg); }
+  59.06% { transform: rotate(-14deg); }
+  59.71%, 61.35% { transform: rotate(5deg); }
+  62% { transform: rotate(-14deg); }
+  62.65%, 67.24% { transform: rotate(5deg); }
+  67.88% { transform: rotate(-14deg); }
+  68.53%, 72% { transform: rotate(-3deg); }
+  72.65% { transform: rotate(-14deg); }
+  73.29%, 76.06% { transform: rotate(-5deg); }
+  76.71% { transform: rotate(-14deg); }
+  77.35%, 79% { transform: rotate(5deg); }
+  79.65% { transform: rotate(-14deg); }
+  80.29%, 82.35% { transform: rotate(5deg); }
+  83.82%, 100% { transform: rotate(0deg); }
 }
 @keyframes lh-esp-a {
   0% { transform: rotate(0deg); }
-  0.29% { transform: rotate(36deg); }
-  1.07%, 6.64% { transform: rotate(0deg); }
-  7.43% { transform: rotate(36deg); }
-  8.21%, 10.21% { transform: rotate(0deg); }
-  11% { transform: rotate(36deg); }
-  11.79%, 17.36% { transform: rotate(0deg); }
-  18.14% { transform: rotate(36deg); }
-  18.93%, 23.14% { transform: rotate(0deg); }
-  23.93% { transform: rotate(36deg); }
-  24.71%, 28.07% { transform: rotate(0deg); }
-  28.86% { transform: rotate(36deg); }
-  29.64%, 35.21% { transform: rotate(0deg); }
-  36% { transform: rotate(36deg); }
-  36.79%, 38.79% { transform: rotate(0deg); }
-  39.57% { transform: rotate(36deg); }
-  40.36%, 45.93% { transform: rotate(0deg); }
-  46.71% { transform: rotate(36deg); }
-  47.5%, 51.71% { transform: rotate(0deg); }
-  52.5% { transform: rotate(36deg); }
-  53.29%, 56.64% { transform: rotate(0deg); }
-  57.43% { transform: rotate(36deg); }
-  58.21%, 63.79% { transform: rotate(0deg); }
-  64.57% { transform: rotate(36deg); }
-  65.36%, 67.36% { transform: rotate(0deg); }
-  68.14% { transform: rotate(36deg); }
-  68.93%, 73.14% { transform: rotate(0deg); }
-  73.93% { transform: rotate(36deg); }
-  74.71%, 78.57%, 80.36%, 100% { transform: rotate(0deg); }
+  0.24% { transform: rotate(36deg); }
+  0.88%, 29% { transform: rotate(0deg); }
+  29.65% { transform: rotate(36deg); }
+  30.29%, 34.88% { transform: rotate(0deg); }
+  35.53% { transform: rotate(36deg); }
+  36.18%, 37.82% { transform: rotate(0deg); }
+  38.47% { transform: rotate(36deg); }
+  39.12%, 43.71% { transform: rotate(0deg); }
+  44.35% { transform: rotate(36deg); }
+  45%, 48.47% { transform: rotate(0deg); }
+  49.12% { transform: rotate(36deg); }
+  49.76%, 52.53% { transform: rotate(0deg); }
+  53.18% { transform: rotate(36deg); }
+  53.82%, 58.41% { transform: rotate(0deg); }
+  59.06% { transform: rotate(36deg); }
+  59.71%, 61.35% { transform: rotate(0deg); }
+  62% { transform: rotate(36deg); }
+  62.65%, 67.24% { transform: rotate(0deg); }
+  67.88% { transform: rotate(36deg); }
+  68.53%, 72% { transform: rotate(0deg); }
+  72.65% { transform: rotate(36deg); }
+  73.29%, 76.06% { transform: rotate(0deg); }
+  76.71% { transform: rotate(36deg); }
+  77.35%, 79% { transform: rotate(0deg); }
+  79.65% { transform: rotate(36deg); }
+  80.29%, 82.35%, 83.82%, 100% { transform: rotate(0deg); }
 }
 @keyframes lh-muslo-b {
-  0%, 3.07% { transform: rotate(0deg); }
-  3.86% { transform: rotate(-14deg); }
-  4.64%, 8.86% { transform: rotate(-3deg); }
-  9.64% { transform: rotate(-14deg); }
-  10.43%, 13.79% { transform: rotate(-5deg); }
-  14.57% { transform: rotate(6deg); }
-  15.36%, 20.93% { transform: rotate(15deg); }
-  21.71% { transform: rotate(-14deg); }
-  22.5%, 24.5% { transform: rotate(5deg); }
-  25.29% { transform: rotate(-14deg); }
-  26.07%, 31.64% { transform: rotate(5deg); }
-  32.43% { transform: rotate(-14deg); }
-  33.21%, 37.43% { transform: rotate(8deg); }
-  38.21% { transform: rotate(-14deg); }
-  39%, 42.36% { transform: rotate(-5deg); }
-  43.14% { transform: rotate(6deg); }
-  43.93%, 49.5% { transform: rotate(15deg); }
-  50.29% { transform: rotate(-14deg); }
-  51.07%, 53.07% { transform: rotate(5deg); }
-  53.86% { transform: rotate(-14deg); }
-  54.64%, 60.21% { transform: rotate(5deg); }
-  61% { transform: rotate(-14deg); }
-  61.79%, 66% { transform: rotate(-3deg); }
-  66.79% { transform: rotate(-14deg); }
-  67.57%, 70.93% { transform: rotate(-5deg); }
-  71.71% { transform: rotate(-14deg); }
-  72.5%, 74.5% { transform: rotate(5deg); }
-  75.29% { transform: rotate(-14deg); }
-  76.07%, 78.57% { transform: rotate(5deg); }
-  80.36%, 100% { transform: rotate(0deg); }
+  0%, 2.53% { transform: rotate(0deg); }
+  3.18% { transform: rotate(-14deg); }
+  3.82%, 31.94% { transform: rotate(-3deg); }
+  32.59% { transform: rotate(-14deg); }
+  33.24%, 36.71% { transform: rotate(-3deg); }
+  37.35% { transform: rotate(-14deg); }
+  38%, 40.76% { transform: rotate(-5deg); }
+  41.41% { transform: rotate(-14deg); }
+  42.06%, 46.65% { transform: rotate(-8deg); }
+  47.29% { transform: rotate(-14deg); }
+  47.94%, 49.59% { transform: rotate(5deg); }
+  50.24% { transform: rotate(-14deg); }
+  50.88%, 55.47% { transform: rotate(5deg); }
+  56.12% { transform: rotate(-14deg); }
+  56.76%, 60.24% { transform: rotate(-3deg); }
+  60.88% { transform: rotate(-14deg); }
+  61.53%, 64.29% { transform: rotate(-5deg); }
+  64.94% { transform: rotate(6deg); }
+  65.59%, 70.18% { transform: rotate(15deg); }
+  70.82% { transform: rotate(-14deg); }
+  71.47%, 73.12% { transform: rotate(5deg); }
+  73.76% { transform: rotate(-14deg); }
+  74.41%, 77.88% { transform: rotate(5deg); }
+  78.53% { transform: rotate(-14deg); }
+  79.18%, 82.35% { transform: rotate(-5deg); }
+  83.82%, 100% { transform: rotate(0deg); }
 }
 @keyframes lh-esp-b {
-  0%, 3.07% { transform: rotate(0deg); }
-  3.86% { transform: rotate(36deg); }
-  4.64%, 8.86% { transform: rotate(0deg); }
-  9.64% { transform: rotate(36deg); }
-  10.43%, 13.79% { transform: rotate(0deg); }
-  14.57% { transform: rotate(36deg); }
-  15.36%, 20.93% { transform: rotate(0deg); }
-  21.71% { transform: rotate(36deg); }
-  22.5%, 24.5% { transform: rotate(0deg); }
-  25.29% { transform: rotate(36deg); }
-  26.07%, 31.64% { transform: rotate(0deg); }
-  32.43% { transform: rotate(36deg); }
-  33.21%, 37.43% { transform: rotate(0deg); }
-  38.21% { transform: rotate(36deg); }
-  39%, 42.36% { transform: rotate(0deg); }
-  43.14% { transform: rotate(36deg); }
-  43.93%, 49.5% { transform: rotate(0deg); }
-  50.29% { transform: rotate(36deg); }
-  51.07%, 53.07% { transform: rotate(0deg); }
-  53.86% { transform: rotate(36deg); }
-  54.64%, 60.21% { transform: rotate(0deg); }
-  61% { transform: rotate(36deg); }
-  61.79%, 66% { transform: rotate(0deg); }
-  66.79% { transform: rotate(36deg); }
-  67.57%, 70.93% { transform: rotate(0deg); }
-  71.71% { transform: rotate(36deg); }
-  72.5%, 74.5% { transform: rotate(0deg); }
-  75.29% { transform: rotate(36deg); }
-  76.07%, 78.57%, 80.36%, 100% { transform: rotate(0deg); }
+  0%, 2.53% { transform: rotate(0deg); }
+  3.18% { transform: rotate(36deg); }
+  3.82%, 31.94% { transform: rotate(0deg); }
+  32.59% { transform: rotate(36deg); }
+  33.24%, 36.71% { transform: rotate(0deg); }
+  37.35% { transform: rotate(36deg); }
+  38%, 40.76% { transform: rotate(0deg); }
+  41.41% { transform: rotate(36deg); }
+  42.06%, 46.65% { transform: rotate(0deg); }
+  47.29% { transform: rotate(36deg); }
+  47.94%, 49.59% { transform: rotate(0deg); }
+  50.24% { transform: rotate(36deg); }
+  50.88%, 55.47% { transform: rotate(0deg); }
+  56.12% { transform: rotate(36deg); }
+  56.76%, 60.24% { transform: rotate(0deg); }
+  60.88% { transform: rotate(36deg); }
+  61.53%, 64.29% { transform: rotate(0deg); }
+  64.94% { transform: rotate(36deg); }
+  65.59%, 70.18% { transform: rotate(0deg); }
+  70.82% { transform: rotate(36deg); }
+  71.47%, 73.12% { transform: rotate(0deg); }
+  73.76% { transform: rotate(36deg); }
+  74.41%, 77.88% { transform: rotate(0deg); }
+  78.53% { transform: rotate(36deg); }
+  79.18%, 82.35%, 83.82%, 100% { transform: rotate(0deg); }
 }
 @keyframes lh-pulso { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
-@keyframes lh-ala-i { 0%, 100% { transform: rotate(104deg); } 50% { transform: rotate(92deg); } }
-@keyframes lh-ala-d { 0%, 100% { transform: rotate(-104deg); } 50% { transform: rotate(-92deg); } }
 @keyframes bl-nota {
   0% { opacity: 0; transform: translate(0, 8px) rotate(-8deg); }
   20% { opacity: 0.9; }
