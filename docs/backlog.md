@@ -39,7 +39,7 @@ This is the couple's to-do list. Tick or delete a row when it is delivered.
 
 - [ ] Final run-through on two real phones (Android + iPhone) from a WhatsApp link: envelope, music, RSVP save, playlist vote, language toggle.
 - [ ] Check the Google Sheet receives a test reply and delete it.
-- [ ] Restore the Supabase project (paused on purpose since 2026-11-02, the keep-alive pings did not stop the pause): Supabase dashboard → project → Restore. Then open the site and check the ranking loads.
+- [ ] Restore the Supabase project (paused since 2026-11-02; restorable from the dashboard for 90 days, so before 2027-01-31): Supabase dashboard → project → Restore. Then run the "Keep the playlist database awake" workflow by hand and check the ranking loads on the site. The workflow now pings every day and fails loudly when the database does not answer.
 - [ ] Remove the olive quote band if the couple's intro text replaces it.
 
 ## E. Known maintenance

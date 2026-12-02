@@ -1,16 +1,19 @@
 # Free Supabase projects pause after ~7 days without traffic. This pings the
-# public ranking function every three days so the playlist stays awake.
+# public ranking function every day so the playlist stays awake. `shell: bash` turns on
+# pipefail, so a database that does not answer makes the run fail (and GitHub emails) instead
+# of passing in silence, as it did while the project was paused in November 2026.
 # The anon key is public by design (it is also in js/playlist-config.js).
 name: Keep the playlist database awake
 on:
   schedule:
-    - cron: '17 6 */3 * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
       - name: Call get_ranking
+        shell: bash
         run: |
           KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRtZmVudmZwemJvZWFyYXl6ZG9qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEzOTgyNjYsImV4cCI6MjEwNjk3NDI2Nn0.qmiFXxpsL3G1Dxftd15wgS6loIyNFu3xSfXGGLB90bE'
           curl --fail --silent --show-error -X POST \
