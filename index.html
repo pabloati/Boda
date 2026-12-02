@@ -28,8 +28,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <!-- Main Stylesheet. ?v= busts browser caches after each deploy: bump it whenever css/js change -->
-  <link rel="stylesheet" href="css/styles.css?v=202611301800-embarque">
-  <link rel="stylesheet" href="css/editor.css?v=202611301800-embarque">
+  <link rel="stylesheet" href="css/styles.css?v=202612021700-entrada3">
+  <link rel="stylesheet" href="css/editor.css?v=202612021700-entrada3">
 
   <!-- The envelope is the first thing on screen, so fetch its two images early -->
   <link rel="preload" as="image" href="assets/sobre.jpg?v=20261110v">
@@ -38,8 +38,8 @@
 <body>
   <!--
     Photo credits (Unsplash licence, free to use), placeholders until the couple's own photos arrive:
-    assets/hero-mobile.jpg    the couple's own photo, the hero on every screen
-    assets/hero-desktop.jpg   the dance photo, now only the farewell photo in the footer
+    assets/hero-desktop.jpg   the couple's own photo (wide screens)
+    assets/hero-mobile.jpg    the couple's own photo, Granada (phones)
     assets/eucalyptus.jpg     Iain Robertson    https://unsplash.com/photos/whLbVUIw7JE
     assets/olive.jpg          Sixteen Miles Out https://unsplash.com/photos/IVCI2rmcJE8
     assets/foto-envio.jpg     the couple's own photo (shown on the RSVP sending card)
@@ -147,7 +147,9 @@
     <header class="hero-section" id="hero">
       <div class="hero-stage">
         <picture class="hero-photo" aria-hidden="true">
-          <img src="assets/hero-mobile.jpg?v=20261120a" alt="" loading="eager" decoding="async">
+          <!-- the canyon photo on every screen (hero-desktop.jpg, the dance photo, is no longer shown) -->
+          <source media="all" srcset="assets/hero-mobile.jpg?v=20261120a">
+          <img src="assets/hero-desktop.jpg" alt="" loading="eager" decoding="async">
         </picture>
 
         <div class="hero-veil" id="hero-veil">
@@ -238,7 +240,7 @@
     <!-- COUNTDOWN -->
     <section class="section band-sage countdown-section" id="countdown">
       <div class="container narrow text-center">
-        <h2 class="h-script" data-i18n="countdown.title">Faltan  pocos días</h2>
+        <h2 class="h-script" data-i18n="countdown.title">Con ganas de que llegue el día...</h2>
 
         <div class="countdown-grid" id="countdown-clock" data-target-date="2027-03-13T12:30:00">
           <div class="countdown-item">
@@ -261,26 +263,315 @@
 
         <button id="btn-add-calendar" class="link-button" data-i18n="countdown.calendar">Añadir al calendario</button>
       </div>
+
+      <!-- Two little figures along the bottom of the section, Pablo and Meri: the groom walks in from the left,
+           the bride from the right, and they kiss in the middle (css/styles.css «Paseo»,
+           js/script.js 10e). Without JavaScript or with reduced motion they are shown kissing.
+           Joints (hip 30,64 · knee 30,89 · shoulder · elbow) are the transform origins. -->
+      <div class="paseo" id="paseo" aria-hidden="true">
+        <svg class="paseo-defs" width="0" height="0" focusable="false">
+          <defs>
+            <radialGradient id="pz-piel" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#f9dec5"/><stop offset="1" stop-color="#d49b77"/></radialGradient>
+            <linearGradient id="pz-piel-l"><stop offset="0" stop-color="#cc916d"/><stop offset=".45" stop-color="#f5d5b8"/><stop offset="1" stop-color="#c08560"/></linearGradient>
+            <linearGradient id="pz-piel-b"><stop offset="0" stop-color="#b57a57"/><stop offset=".5" stop-color="#dcae8c"/><stop offset="1" stop-color="#a9704f"/></linearGradient>
+            <linearGradient id="pz-traje"><stop offset="0" stop-color="#1a1b1e"/><stop offset=".45" stop-color="#43454b"/><stop offset="1" stop-color="#151619"/></linearGradient>
+            <linearGradient id="pz-traje-b"><stop offset="0" stop-color="#0f1012"/><stop offset=".5" stop-color="#2a2b30"/><stop offset="1" stop-color="#0d0e10"/></linearGradient>
+            <linearGradient id="pz-pantalon"><stop offset="0" stop-color="#6a6c66"/><stop offset=".45" stop-color="#a7a9a1"/><stop offset="1" stop-color="#5e605a"/></linearGradient>
+            <linearGradient id="pz-pantalon-b"><stop offset="0" stop-color="#4b4d48"/><stop offset=".5" stop-color="#7c7e77"/><stop offset="1" stop-color="#434540"/></linearGradient>
+            <linearGradient id="pz-chaleco"><stop offset="0" stop-color="#9c9d95"/><stop offset=".5" stop-color="#d3d4cc"/><stop offset="1" stop-color="#8f9088"/></linearGradient>
+            <linearGradient id="pz-negro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34302c"/><stop offset="1" stop-color="#0c0b0a"/></linearGradient>
+            <linearGradient id="pz-rubio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d58e"/><stop offset="1" stop-color="#c9994b"/></linearGradient>
+            <linearGradient id="pz-vestido"><stop offset="0" stop-color="#dacdb6"/><stop offset=".42" stop-color="#fffdf7"/><stop offset="1" stop-color="#cfc0a5"/></linearGradient>
+            <linearGradient id="pz-pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4c34"/><stop offset="1" stop-color="#38261a"/></linearGradient>
+            <linearGradient id="pz-zapato" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a43"/><stop offset="1" stop-color="#0d0d0b"/></linearGradient>
+          </defs>
+        </svg>
+
+        <div class="paseo-fig paseo-novio">
+          <svg viewBox="0 0 60 120" focusable="false">
+            <ellipse class="paseo-sombra" cx="30" cy="118.6" rx="14" ry="2.2"/>
+            <g class="salto"><g class="cuerpo">
+              <g class="pierna-b">
+                <g class="muslo" style="transform-origin:30px 64px">
+                  <rect x="26" y="61" width="8" height="30" rx="4" fill="url(#pz-traje-b)"/>
+                  <g class="espinilla" style="transform-origin:30px 89px">
+                    <rect x="26.4" y="87" width="7.2" height="29" rx="3.6" fill="url(#pz-traje-b)"/>
+                    <path d="M26 113.5h7.5c5 0 7.5 1.8 7.5 3.6 0 .9-.7 1.4-1.6 1.4H26z" fill="url(#pz-zapato)"/>
+                  </g>
+                </g>
+              </g>
+              <g class="pierna-a">
+                <g class="muslo" style="transform-origin:30px 64px">
+                  <rect x="26" y="61" width="8" height="30" rx="4" fill="url(#pz-traje)"/>
+                  <g class="espinilla" style="transform-origin:30px 89px">
+                    <rect x="26.4" y="87" width="7.2" height="29" rx="3.6" fill="url(#pz-traje)"/>
+                    <path d="M26 113.5h7.5c5 0 7.5 1.8 7.5 3.6 0 .9-.7 1.4-1.6 1.4H26z" fill="url(#pz-zapato)"/>
+                  </g>
+                </g>
+              </g>
+              <g class="torso" style="transform-origin:30px 64px">
+                <g class="brazo-b" style="transform-origin:30px 33px">
+                  <rect x="26.6" y="30" width="6.8" height="19" rx="3.4" fill="url(#pz-traje-b)"/>
+                  <g class="antebrazo" style="transform-origin:30px 48px">
+                    <rect x="27" y="46" width="6" height="15" rx="3" fill="url(#pz-traje-b)"/>
+                    <rect x="27.2" y="59.4" width="5.6" height="2" rx=".8" fill="#e9e4d8"/>
+                    <circle cx="30" cy="63.2" r="2.9" fill="url(#pz-piel)"/>
+                  </g>
+                </g>
+                <rect x="27" y="24" width="6" height="7" rx="2" fill="#d9a27e"/>
+                <!-- semichaqué: trousers like the jacket, a longer black jacket cut away in
+                     front and falling behind, a light grey waistcoat and a tie -->
+                <rect x="22" y="53" width="17" height="13" rx="5" fill="url(#pz-traje)"/>
+                <path d="M21 35c0-4.5 3.5-7 9-7s9 2.5 9 7l.6 15c.3 5-3 10-8.5 13.5-3 2-6 6-8.3 15.5-1.8-4-2.4-9-2.8-14z" fill="url(#pz-traje)"/>
+                <path d="M35 33l4.2 1 .4 16c-2.1 4-4.6 6-6.6 7z" fill="url(#pz-chaleco)"/>
+                <path d="M34.5 29.2c2.4.5 4 1.8 4.4 3.6L36 35z" fill="#f6f2e8"/>
+                <path d="M37.4 31.2h1.6l.7 8.6-1.3 1.6-1.1-1.6z" fill="#9c5a48"/>
+                <circle cx="34.6" cy="37.4" r="1.7" fill="#c66b4e"/>
+                <g class="cabeza" style="transform-origin:30px 26px">
+                  <circle cx="30" cy="16.5" r="10" fill="url(#pz-piel)"/>
+                  <path d="M39.4 14.8c2.6 1 2.8 3 .2 3.6z" fill="#e7b392"/>
+                  <ellipse cx="26.5" cy="17.5" rx="1.9" ry="2.7" fill="#cf9470"/>
+                  <path d="M20 18.5C18.6 9.5 23 5.5 30 5.5c6.2 0 10.2 3.4 10.4 8.2-3.4-2.3-7.4-2.6-11-1.4-2 .7-2.8 2.4-3.1 4.6-.3 2.6-1.4 4-3.2 4.1z" fill="url(#pz-negro)"/>
+                  <ellipse cx="35.8" cy="15.6" rx="1" ry="1.3" fill="#2b241d"/>
+                  <path d="M34.3 12.9c1-.6 2.2-.6 3.2 0" stroke="#15130f" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                  <circle cx="34.8" cy="19.6" r="1.9" fill="#e98a75" opacity=".3"/>
+                  <!-- Pablo's beard: a thin line from the sideburn along the jaw to the chin, and a
+                       moustache over the lip -->
+                  <path d="M28.6 19.2C28.4 22.6 29.6 25.8 33 26.4c2.4.4 4.6-.4 5.8-2.6l-.7-.6c-1.3 1.5-3 2-4.8 1.7-2.3-.4-3.5-2.6-3.6-5.5z" fill="#1a1714" opacity=".88"/>
+                  <path d="M35.2 20.5c1.3-.6 2.7-.5 3.9.1" stroke="#1a1714" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+                  <path d="M35.6 21.4c1 .6 2.1.5 3-.3" stroke="#8a4a3a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                </g>
+                <g class="brazo-a" style="transform-origin:30px 33px">
+                  <rect x="26.6" y="30" width="6.8" height="19" rx="3.4" fill="url(#pz-traje)"/>
+                  <g class="antebrazo" style="transform-origin:30px 48px">
+                    <rect x="27" y="46" width="6" height="15" rx="3" fill="url(#pz-traje)"/>
+                    <rect x="27.2" y="59.4" width="5.6" height="2" rx=".8" fill="#f6f2e8"/>
+                    <circle cx="30" cy="63.2" r="2.9" fill="url(#pz-piel)"/>
+                  </g>
+                </g>
+              </g>
+            </g></g>
+            <!-- seen from the front and from the back (shoulders 19.5,33 and 40.5,33) -->
+            <g class="frente"><g class="fb-cuerpo" style="transform-origin:30px 118px">
+              <rect x="24.5" y="60" width="5" height="56" rx="2.5" fill="url(#pz-traje)"/>
+              <rect x="30.5" y="60" width="5" height="56" rx="2.5" fill="url(#pz-traje)"/>
+              <ellipse cx="26.2" cy="116.8" rx="3.8" ry="1.8" fill="url(#pz-zapato)"/>
+              <ellipse cx="33.8" cy="116.8" rx="3.8" ry="1.8" fill="url(#pz-zapato)"/>
+              <rect x="27" y="24" width="6" height="7" rx="2" fill="#d9a27e"/>
+              <path d="M19.5 36c0-5 4-8 10.5-8s10.5 3 10.5 8l.8 26c0 3-4 5-11.3 5s-11.3-2-11.3-5z" fill="url(#pz-traje)"/>
+              <path d="M25.5 30l4.5 1 4.5-1-.5 22c-2.6 1.4-5.4 1.4-8 0z" fill="url(#pz-chaleco)"/>
+              <path d="M27 28.5l3 4.5 3-4.5z" fill="#f6f2e8"/>
+              <path d="M29.2 31h1.6l.6 10-1.4 1.6-1.4-1.6z" fill="#9c5a48"/>
+              <path d="M25.5 30l3.5 11M34.5 30l-3.5 11" stroke="#0d0e10" stroke-width=".8" fill="none"/>
+              <circle cx="24.6" cy="36" r="1.6" fill="#c66b4e"/>
+              <ellipse cx="20" cy="17.5" rx="1.6" ry="2.6" fill="#cf9470"/>
+              <ellipse cx="40" cy="17.5" rx="1.6" ry="2.6" fill="#cf9470"/>
+              <circle cx="30" cy="16.5" r="10" fill="url(#pz-piel)"/>
+              <path d="M20 16C19.5 8 24 5.5 30 5.5s10.5 2.5 10 10.5c-2-4.5-5.5-5.5-10-5.5s-8 1-10 5.5z" fill="url(#pz-negro)"/>
+              <ellipse cx="26.3" cy="16.4" rx="1" ry="1.3" fill="#2b241d"/>
+              <ellipse cx="33.7" cy="16.4" rx="1" ry="1.3" fill="#2b241d"/>
+              <path d="M24.8 13.6c1-.6 2.2-.6 3.2 0M32 13.6c1-.6 2.2-.6 3.2 0" stroke="#15130f" stroke-width=".7" fill="none" stroke-linecap="round"/>
+              <circle cx="23.8" cy="20" r="1.8" fill="#e98a75" opacity=".3"/>
+              <circle cx="36.2" cy="20" r="1.8" fill="#e98a75" opacity=".3"/>
+              <!-- the same thin beard and moustache, seen from the front -->
+              <path d="M20.8 19c.2 5.5 4.2 8 9.2 8s9-2.5 9.2-8l-1.1.3c-.5 3.6-3.4 5.9-8.1 5.9s-7.6-2.3-8.1-5.9z" fill="#1a1714" opacity=".88"/>
+              <path d="M26.6 23.1c1-1 2.4-1.2 3.4-.4 1-.8 2.4-.6 3.4.4" stroke="#1a1714" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+              <path d="M27.6 24.3c1.6 1 3.2 1 4.8 0" stroke="#c07a66" stroke-width=".8" fill="none" stroke-linecap="round"/>
+              <g class="fb-brazo-i" style="transform-origin:19.5px 33px">
+                <rect x="17" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje)"/>
+                <circle cx="19.5" cy="62.8" r="2.8" fill="url(#pz-piel)"/>
+              </g>
+              <g class="fb-brazo-d" style="transform-origin:40.5px 33px">
+                <rect x="38" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje)"/>
+                <circle cx="40.5" cy="62.8" r="2.8" fill="url(#pz-piel)"/>
+              </g>
+            </g></g>
+            <g class="espalda"><g class="fb-cuerpo" style="transform-origin:30px 118px">
+              <rect x="24.5" y="60" width="5" height="56" rx="2.5" fill="url(#pz-traje)"/>
+              <rect x="30.5" y="60" width="5" height="56" rx="2.5" fill="url(#pz-traje)"/>
+              <ellipse cx="26.2" cy="116.8" rx="3.4" ry="1.8" fill="url(#pz-zapato)"/>
+              <ellipse cx="33.8" cy="116.8" rx="3.4" ry="1.8" fill="url(#pz-zapato)"/>
+              <rect x="27" y="22" width="6" height="9" rx="2" fill="#d9a27e"/>
+              <path d="M19.5 36c0-5 4-8 10.5-8s10.5 3 10.5 8l.8 26c.2 6-.5 12-2.3 16l-8.2-12h-1.6l-8.2 12c-1.8-4-2.5-10-2.3-16z" fill="url(#pz-traje)"/>
+              <path d="M30 30v36" stroke="#000" stroke-opacity=".3" stroke-width=".6"/>
+              <path d="M26.5 28.6c2.3-.8 4.7-.8 7 0" stroke="#f6f2e8" stroke-width="1.2" fill="none"/>
+              <circle cx="30" cy="16.5" r="10" fill="url(#pz-piel)"/>
+              <path d="M19.8 18C19 8 24 5.5 30 5.5s11 2.5 10.2 12.5c-.2 4-3.2 7-10.2 7.5-7-.5-10-3.5-10.2-7.5z" fill="url(#pz-negro)"/>
+              <ellipse cx="19.9" cy="18" rx="1.6" ry="2.6" fill="#cf9470"/>
+              <ellipse cx="40.1" cy="18" rx="1.6" ry="2.6" fill="#cf9470"/>
+              <g class="fb-brazo-i" style="transform-origin:19.5px 33px">
+                <rect x="17" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje)"/>
+                <circle cx="19.5" cy="62.8" r="2.8" fill="url(#pz-piel)"/>
+              </g>
+              <g class="fb-brazo-d" style="transform-origin:40.5px 33px">
+                <rect x="38" y="31" width="5" height="30" rx="2.5" fill="url(#pz-traje)"/>
+                <circle cx="40.5" cy="62.8" r="2.8" fill="url(#pz-piel)"/>
+              </g>
+            </g></g>
+          </svg>
+        </div>
+
+        <div class="paseo-fig paseo-novia">
+          <svg viewBox="0 0 60 120" focusable="false">
+            <ellipse class="paseo-sombra" cx="30" cy="118.6" rx="13" ry="2.1"/>
+            <g class="salto"><g class="cuerpo">
+              <g class="pierna-b">
+                <g class="muslo" style="transform-origin:30px 64px">
+                  <rect x="27" y="61" width="6" height="30" rx="3" fill="url(#pz-piel-b)"/>
+                  <g class="espinilla" style="transform-origin:30px 89px">
+                    <rect x="27.3" y="87" width="5.4" height="28.5" rx="2.7" fill="url(#pz-piel-b)"/>
+                    <path d="M27 113.3h5c3.6 0 6 1.7 6 3.4 0 1-.7 1.6-1.6 1.6H27.2z" fill="#efe7d6" stroke="#c9bca2" stroke-width=".5"/>
+                  </g>
+                </g>
+              </g>
+              <g class="pierna-a">
+                <g class="muslo" style="transform-origin:30px 64px">
+                  <rect x="27" y="61" width="6" height="30" rx="3" fill="url(#pz-piel-l)"/>
+                  <g class="espinilla" style="transform-origin:30px 89px">
+                    <rect x="27.3" y="87" width="5.4" height="28.5" rx="2.7" fill="url(#pz-piel-l)"/>
+                    <path d="M27 113.3h5c3.6 0 6 1.7 6 3.4 0 1-.7 1.6-1.6 1.6H27.2z" fill="#fbf7ee" stroke="#c9bca2" stroke-width=".5"/>
+                  </g>
+                </g>
+              </g>
+              <g class="torso" style="transform-origin:30px 64px">
+                <path class="velo" style="transform-origin:24px 14px" d="M23.5 13C15 18 11 30 10.5 50c4.2-.6 8-2.5 11-5.2C20 33 21 22 25.5 15.5z" fill="#fff" opacity=".72"/>
+                <g class="brazo-b" style="transform-origin:30px 36px">
+                  <rect x="27.5" y="34" width="5" height="16" rx="2.5" fill="url(#pz-piel-b)"/>
+                  <g class="antebrazo" style="transform-origin:30px 49.5px">
+                    <rect x="27.7" y="48" width="4.6" height="14" rx="2.3" fill="url(#pz-piel-b)"/>
+                    <circle cx="30" cy="62.5" r="2.5" fill="url(#pz-piel)"/>
+                  </g>
+                </g>
+                <g class="falda" style="transform-origin:30px 51px">
+                  <path d="M24 51c4-1.6 8-1.6 12 0l15.5 63.5c-3.6 2-7.2 2.4-10.8 1.2-3.6 1.4-7.2 1.4-10.8 0-3.6 1.4-7.2 1.4-10.8 0-3.6 1.2-7.2.8-10.6-1.2z" fill="url(#pz-vestido)"/>
+                  <path d="M30 53.5l-.4 61.5M27 53.5l-8 61M33 53.5l8.4 61" stroke="#bfae8f" stroke-opacity=".45" stroke-width=".5" fill="none"/>
+                </g>
+                <rect x="27.6" y="27" width="4.8" height="6.5" rx="2" fill="#d9a27e"/>
+                <path d="M23.4 38c0-3.8 2.8-6 6.6-6s6.6 2.2 6.6 6l-.6 14c-4 1.2-8 1.2-12 0z" fill="url(#pz-vestido)"/>
+                <path d="M23.6 49.8c4.3 1.1 8.5 1.1 12.8 0v2.6c-4.3 1.1-8.5 1.1-12.8 0z" fill="#a9ad7f"/>
+                <g class="cabeza" style="transform-origin:30px 30px">
+                  <circle cx="21.3" cy="15.5" r="4.6" fill="url(#pz-rubio)"/>
+                  <path d="M18.6 13.4c1.4-1.2 3.4-1.4 5-.6M18 16.6c1.8-.6 3.6-.4 5.2.6" stroke="#fff3cf" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                  <circle cx="30" cy="21" r="9.5" fill="url(#pz-piel)"/>
+                  <path d="M39 19.6c2.3.9 2.5 2.8.2 3.3z" fill="#e7b392"/>
+                  <ellipse cx="26.8" cy="22" rx="1.7" ry="2.4" fill="#cf9470"/>
+                  <path d="M20.6 22.5C19.4 14.4 23.5 10.8 30 10.8c5.8 0 9.6 3 9.9 7.5-3.4-2-7-2.3-10.2-1-1.8.8-2.6 2.6-2.9 4.6-.3 2-1.3 3.3-3 3.6z" fill="url(#pz-rubio)"/>
+                  <!-- blonde highlights -->
+                  <path d="M23 19.5c.4-3.6 2.4-6.2 6-7M25.8 13.2c3-1.4 7-1.2 10.4 1.4M22 16.4c.8-2.2 2-3.6 3.6-4.4" stroke="#fff3cf" stroke-width=".75" fill="none" stroke-linecap="round"/>
+                  <circle cx="24.6" cy="12.6" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                  <circle cx="26.7" cy="11.5" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                  <circle cx="28.9" cy="11" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                  <path d="M34.3 19.6c.9.9 2.1.9 3 0M37.3 19.6l.7-.5" stroke="#2b241d" stroke-width=".75" fill="none" stroke-linecap="round"/>
+                  <circle cx="34.4" cy="23.6" r="1.8" fill="#e98a75" opacity=".4"/>
+                  <path d="M35.2 25.4c.9.5 1.9.4 2.7-.3" stroke="#8a4a3a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                </g>
+                <g class="brazo-a" style="transform-origin:30px 36px">
+                  <rect x="27.5" y="34" width="5" height="16" rx="2.5" fill="url(#pz-piel-l)"/>
+                  <g class="antebrazo" style="transform-origin:30px 49.5px">
+                    <rect x="27.7" y="48" width="4.6" height="14" rx="2.3" fill="url(#pz-piel-l)"/>
+                    <path d="M30.6 64l-.8 5M31.8 64l.3 5" stroke="#7d8456" stroke-width=".8" stroke-linecap="round"/>
+                    <path d="M31 65.6l-1.6 3.4M31.2 65.6l1.4 3.2" stroke="#fffdf7" stroke-width=".6" stroke-linecap="round"/>
+                    <ellipse cx="28.6" cy="65.4" rx="1.8" ry=".9" fill="#7d8456" transform="rotate(-30 28.6 65.4)"/>
+                    <circle cx="31.5" cy="63" r="3" fill="#c66b4e"/>
+                    <circle cx="29.1" cy="61.4" r="2.2" fill="#e8b49b"/>
+                    <circle cx="33.9" cy="61.6" r="2.2" fill="#f3e3d2"/>
+                    <circle cx="32.1" cy="65.2" r="2" fill="#b85a40"/>
+                    <circle cx="30" cy="62.5" r="2.4" fill="url(#pz-piel)"/>
+                  </g>
+                </g>
+              </g>
+            </g></g>
+            <!-- seen from the front and from the back (shoulders 23.5,36 and 36.5,36) -->
+            <g class="frente"><g class="fb-cuerpo" style="transform-origin:30px 118px">
+              <path d="M21 14C14 28 12 50 13 70h34c1-20-1-42-8-56z" fill="#fff" opacity=".55"/>
+              <ellipse cx="26.6" cy="117" rx="2.6" ry="1.4" fill="#fbf7ee" stroke="#c9bca2" stroke-width=".5"/>
+              <ellipse cx="33.4" cy="117" rx="2.6" ry="1.4" fill="#fbf7ee" stroke="#c9bca2" stroke-width=".5"/>
+              <path d="M24 51c4-1.5 8-1.5 12 0l14 63.5c-6 2-12 2-20 1.5-8 .5-14 .5-20-1.5z" fill="url(#pz-vestido)"/>
+              <path d="M30 53v62M27 53l-8 61.5M33 53l8 61.5" stroke="#bfae8f" stroke-opacity=".45" stroke-width=".5" fill="none"/>
+              <rect x="27.6" y="27" width="4.8" height="6.5" rx="2" fill="#d9a27e"/>
+              <path d="M23 38c0-4 3-6 7-6s7 2 7 6l-.7 14c-4 1.2-8.6 1.2-12.6 0z" fill="url(#pz-vestido)"/>
+              <path d="M23.4 49.8c4.4 1.1 8.8 1.1 13.2 0v2.6c-4.4 1.1-8.8 1.1-13.2 0z" fill="#a9ad7f"/>
+              <circle cx="30" cy="10.8" r="4.4" fill="url(#pz-rubio)"/>
+              <circle cx="30" cy="21" r="9.5" fill="url(#pz-piel)"/>
+              <path d="M20.5 23c-1-10 3.5-12.2 9.5-12.2s10.5 2.2 9.5 12.2c-1-5-3.5-7.5-9.5-7.2-6-.3-8.5 2.2-9.5 7.2z" fill="url(#pz-rubio)"/>
+              <path d="M24 13.6c2-1.4 4-1.8 6-1.8M31.5 12c2.4.2 4.2 1 5.6 2.6M22 18c.6-1.6 1.6-2.6 3-3.2" stroke="#fff3cf" stroke-width=".75" fill="none" stroke-linecap="round"/>
+              <circle cx="26.2" cy="12.4" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+              <circle cx="30" cy="11.7" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+              <circle cx="33.8" cy="12.4" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+              <path d="M25 21.2c.9.9 2.1.9 3 0M32 21.2c.9.9 2.1.9 3 0" stroke="#2b241d" stroke-width=".75" fill="none" stroke-linecap="round"/>
+              <circle cx="24.6" cy="24.4" r="1.7" fill="#e98a75" opacity=".4"/>
+              <circle cx="35.4" cy="24.4" r="1.7" fill="#e98a75" opacity=".4"/>
+              <path d="M28 26.2c1.3.9 2.7.9 4 0" stroke="#8a4a3a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+              <g class="fb-brazo-i" style="transform-origin:23.5px 36px">
+                <rect x="21.2" y="34" width="4.6" height="28" rx="2.3" fill="url(#pz-piel-l)"/>
+                <circle cx="23.5" cy="62.5" r="2.4" fill="url(#pz-piel)"/>
+              </g>
+              <g class="fb-brazo-d" style="transform-origin:36.5px 36px">
+                <rect x="34.2" y="34" width="4.6" height="28" rx="2.3" fill="url(#pz-piel-l)"/>
+                <circle cx="38" cy="63" r="3" fill="#c66b4e"/>
+                <circle cx="35.6" cy="61.4" r="2.2" fill="#e8b49b"/>
+                <circle cx="40.2" cy="61.8" r="2" fill="#f3e3d2"/>
+                <circle cx="38.4" cy="65.4" r="1.9" fill="#b85a40"/>
+                <circle cx="36.5" cy="62.5" r="2.4" fill="url(#pz-piel)"/>
+              </g>
+            </g></g>
+            <g class="espalda"><g class="fb-cuerpo" style="transform-origin:30px 118px">
+              <ellipse cx="26.6" cy="117" rx="2.4" ry="1.4" fill="#efe7d6" stroke="#c9bca2" stroke-width=".5"/>
+              <ellipse cx="33.4" cy="117" rx="2.4" ry="1.4" fill="#efe7d6" stroke="#c9bca2" stroke-width=".5"/>
+              <path d="M24 51c4-1.5 8-1.5 12 0l14 63.5c-6 2-12 2-20 1.5-8 .5-14 .5-20-1.5z" fill="url(#pz-vestido)"/>
+              <path d="M30 53v62M27 53l-8 61.5M33 53l8 61.5" stroke="#bfae8f" stroke-opacity=".45" stroke-width=".5" fill="none"/>
+              <rect x="27.6" y="26" width="4.8" height="7.5" rx="2" fill="#d9a27e"/>
+              <path d="M23 38c0-4 3-6 7-6s7 2 7 6l-.7 14c-4 1.2-8.6 1.2-12.6 0z" fill="url(#pz-vestido)"/>
+              <path d="M23.4 49.8c4.4 1.1 8.8 1.1 13.2 0v2.6c-4.4 1.1-8.8 1.1-13.2 0z" fill="#a9ad7f"/>
+              <path d="M30 51l-4.4-2.4v4.8zM30 51l4.4-2.4v4.8zM29.4 52l-1.8 6.5M30.6 52l1.8 6.5" fill="#a9ad7f" stroke="#a9ad7f" stroke-width=".9" stroke-linejoin="round"/>
+              <circle cx="30" cy="21" r="9.5" fill="url(#pz-piel)"/>
+              <path d="M20.5 23c-1-10 3.5-12.2 9.5-12.2s10.5 2.2 9.5 12.2c-.5 5-4.5 7.5-9.5 7.5s-9-2.5-9.5-7.5z" fill="url(#pz-rubio)"/>
+              <circle cx="30" cy="18.5" r="4.6" fill="url(#pz-rubio)"/>
+              <path d="M23.5 16c1.4-2.6 3.4-4 6.5-4.4M27.6 17.4c1.4-1.2 3.4-1.4 5-.6M33.5 13.4c1.8 1.2 3.4 3.4 3.8 6M27 25.5c2 1 4 1 6 0" stroke="#fff3cf" stroke-width=".75" fill="none" stroke-linecap="round"/>
+              <path d="M26 18c-6 12-10 32-11 54h30c-1-22-5-42-11-54z" fill="#fff" opacity=".5"/>
+              <g class="fb-brazo-i" style="transform-origin:23.5px 36px">
+                <rect x="21.2" y="34" width="4.6" height="28" rx="2.3" fill="url(#pz-piel-l)"/>
+                <circle cx="23.5" cy="62.5" r="2.4" fill="url(#pz-piel)"/>
+              </g>
+              <g class="fb-brazo-d" style="transform-origin:36.5px 36px">
+                <rect x="34.2" y="34" width="4.6" height="28" rx="2.3" fill="url(#pz-piel-l)"/>
+                <circle cx="38" cy="63" r="3" fill="#c66b4e"/>
+                <circle cx="35.6" cy="61.4" r="2.2" fill="#e8b49b"/>
+                <circle cx="40.2" cy="61.8" r="2" fill="#f3e3d2"/>
+                <circle cx="36.5" cy="62.5" r="2.4" fill="url(#pz-piel)"/>
+              </g>
+            </g></g>
+          </svg>
+        </div>
+      </div>
     </section>
 
     <!-- WHERE & WHEN -->
     <section class="section band-paper locations-section" id="locations">
       <div class="container narrow text-center">
         <h2 class="h-script" data-i18n="loc.title">Dónde y cuándo</h2>
+        <p class="locations-date" data-i18n="hero.date">Sábado, 13 de marzo de 2027</p>
 
         <div class="locations-grid">
           <article class="location">
             <!-- Drawing of the church: drop the file in assets/ with this name and it appears -->
-            <img class="location-art" src="assets/dibujo-iglesia.png?v=20261105b" alt="" onerror="this.remove()">
-            <p class="hand-label" data-i18n="loc.ceremony">Ceremonia</p>
+            <img class="location-art location-art-acuarela" src="assets/acuarela-iglesia.webp" alt="" onerror="this.remove()">
+            <!-- The groom walks in from the left along the foot of the church, turns his back to us
+                 at the door and steps inside (css/styles.css «Entrada», js/script.js 10f). The
+                 script puts a copy of the countdown's groom figure in here; with no JavaScript or
+                 with reduced motion it stays empty. -->
+            <div class="entra" id="entra" aria-hidden="true"></div>
+            <!-- and the bride, a second later, the same way from the right -->
+            <div class="entra entra-novia" id="entra-novia" aria-hidden="true"></div>
+            <p class="hand-label" data-i18n="loc.ceremony">Ceremonia · 12:30</p>
             <h3 class="location-name">Parroquia de <span class="nowrap">San José</span></h3>
             <p class="location-address">C. Alcalá, 43<br>Madrid</p>
             <a href="https://share.google/moPjthgGraOJOiUeF" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="loc.map">Ver en el mapa</a>
           </article>
 
           <article class="location">
-            <img class="location-art location-art-cover" src="assets/dibujo-convite.png?v=20261105b" alt="" onerror="this.remove()">
-            <p class="hand-label" data-i18n="loc.reception">Convite</p>
+            <img class="location-art location-art-acuarela" src="assets/acuarela-finca.webp" alt="" onerror="this.remove()">
+            <p class="hand-label" data-i18n="loc.reception">Convite · 14:30</p>
             <h3 class="location-name">Complejo <span class="nowrap">La Cigüeña</span></h3>
             <p class="location-address">Ctra. Puente de Arganda a Chinchón, km&nbsp;2<br>Arganda del Rey</p>
             <a href="https://share.google/xqutfRoSoisIk9tlh" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="loc.map">Ver en el mapa</a>
@@ -294,14 +585,15 @@
       <div class="container">
         <h2 class="h-script text-center" data-i18n="tl.title">Hoja de ruta</h2>
 
-        <!-- The day as a little route: stops alternate sides, a dashed path with
-             an arrow runs from each drawing to the next. Drawings are
-             assets/ruta-<stop>.png in the style of the venue sketches; a stop
+        <!-- The day as a little route: stops alternate sides,
+             one close under the other. Drawings are
+             the watercolours assets/acuarela-*.webp (the pencil ones, ruta-<stop>.png,
+             are still in assets/ and on the bus map); a stop
              whose file is missing shows an empty frame (data-slot names it). -->
         <ol class="ruta">
           <li class="ruta-stop">
-            <div class="ruta-art" data-slot="ruta-ceremonia.png">
-              <img src="assets/ruta-ceremonia.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
+            <div class="ruta-art ruta-art-acuarela" data-slot="acuarela-iglesia.webp">
+              <img src="assets/acuarela-iglesia.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
             </div>
             <div class="ruta-text">
               <span class="ruta-time">12:30</span>
@@ -310,8 +602,8 @@
             </div>
           </li>
           <li class="ruta-stop">
-            <div class="ruta-art" data-slot="ruta-convite.png">
-              <img src="assets/ruta-convite.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
+            <div class="ruta-art ruta-art-acuarela" data-slot="acuarela-salon.webp">
+              <img src="assets/acuarela-salon.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
             </div>
             <div class="ruta-text">
               <span class="ruta-time">14:30</span>
@@ -320,8 +612,8 @@
             </div>
           </li>
           <li class="ruta-stop">
-            <div class="ruta-art" data-slot="ruta-fiesta.png">
-              <img src="assets/ruta-fiesta.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
+            <div class="ruta-art ruta-art-acuarela" data-slot="acuarela-baile.webp">
+              <img src="assets/acuarela-baile.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
             </div>
             <div class="ruta-text">
               <span class="ruta-time">19:00</span>
@@ -330,8 +622,8 @@
             </div>
           </li>
           <li class="ruta-stop">
-            <div class="ruta-art" data-slot="ruta-buses.png">
-              <img src="assets/ruta-buses.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
+            <div class="ruta-art ruta-art-acuarela" data-slot="acuarela-bus.webp">
+              <img src="assets/acuarela-bus.webp" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty'); this.remove()">
             </div>
             <div class="ruta-text">
               <span class="ruta-time">23:00</span>
@@ -348,7 +640,192 @@
          The two lines under it say the same without the map. -->
     <section class="section mapa-section" id="mapa">
       <div class="container">
-        <h2 class="h-script text-center" data-i18n="map.title">El mapa</h2>
+        <!-- The title with the bride and groom, in their wedding clothes, looking for the way
+             («Guiris», css/styles.css; they were two tourists in jeans first, hence the name): he
+             holds a street map, both look at it and around, and they walk to one end of the
+             title's row and to the other; at one end he points somewhere, at the other she does.
+             Each has two drawings, front (standing) and side (walking), redrawn here from the
+             countdown's figures (#paseo), whose gradients they use, with a plain colour to fall
+             back on. The figures stay outside the h2 because the language switch rewrites
+             what is inside it. -->
+        <div class="mapa-titulo">
+          <h2 class="h-script" data-i18n="map.title">El mapa</h2>
+          <div class="guiris" aria-hidden="true">
+            <div class="guiri guiri-el"><div class="guiri-giro">
+              <svg viewBox="0 0 60 120" focusable="false">
+                <ellipse class="paseo-sombra" cx="30" cy="118.6" rx="13" ry="2.1"/>
+                <!-- standing, seen from the front, the street map in his hands -->
+                <g class="gz-frente">
+                  <rect x="24.5" y="60" width="5" height="56" rx="2.5" fill="url(#pz-traje) #2f3035"/>
+                  <rect x="30.5" y="60" width="5" height="56" rx="2.5" fill="url(#pz-traje) #2f3035"/>
+                  <ellipse cx="26.2" cy="116.8" rx="3.8" ry="1.8" fill="url(#pz-zapato) #1a1a18"/>
+                  <ellipse cx="33.8" cy="116.8" rx="3.8" ry="1.8" fill="url(#pz-zapato) #1a1a18"/>
+                  <rect x="27" y="24" width="6" height="7" rx="2" fill="#d9a27e"/>
+                  <path d="M19.5 36c0-5 4-8 10.5-8s10.5 3 10.5 8l.8 26c0 3-4 5-11.3 5s-11.3-2-11.3-5z" fill="url(#pz-traje) #2f3035"/>
+                  <path d="M25.5 30l4.5 1 4.5-1-.5 22c-2.6 1.4-5.4 1.4-8 0z" fill="url(#pz-chaleco) #bfc0b8"/>
+                  <path d="M27 28.5l3 4.5 3-4.5z" fill="#f6f2e8"/>
+                  <path d="M29.2 31h1.6l.6 10-1.4 1.6-1.4-1.6z" fill="#9c5a48"/>
+                  <path d="M25.5 30l3.5 11M34.5 30l-3.5 11" stroke="#0d0e10" stroke-width=".8" fill="none"/>
+                  <circle cx="24.6" cy="36" r="1.6" fill="#c66b4e"/>
+                  <!-- the arm that stays on the map, and the other one: on the map (.gz-sujeta) or
+                       stretched out to point (.gz-senala) -->
+                  <path d="M40.4 34l3 13-5.6 6" stroke="url(#pz-traje) #2f3035" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path class="gz-sujeta" d="M19.6 34L16.6 47l5.6 6" stroke="url(#pz-traje) #2f3035" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g class="gz-senala" style="transform-origin:19.5px 33px">
+                    <rect x="17" y="31" width="5" height="29" rx="2.5" fill="url(#pz-traje) #2f3035"/>
+                    <rect x="17.200" y="58.600" width="4.600" height="2" rx=".8" fill="#f6f2e8"/>
+                    <circle cx="19.5" cy="62.8" r="2.8" fill="url(#pz-piel) #e9bd9b"/>
+                  </g>
+                  <g class="guiri-plano" style="transform-origin:30px 51px">
+                    <path d="M18.5 45.5l7.7-1.6 7.6 1.6 7.7-1.6v13.6l-7.7 1.6-7.6-1.6-7.7 1.6z" fill="#fdfaf0" stroke="#b9ad92" stroke-width=".6" stroke-linejoin="round"/>
+                    <path d="M26.2 43.9v13.6M33.8 45.5v13.6" stroke="#cfc5ad" stroke-width=".5"/>
+                    <path d="M20.5 55c3-4 5-1.500 8-4.500s5 1.500 10-3" stroke="#b3613f" stroke-width=".8" fill="none" stroke-dasharray="1.2 1.2"/>
+                    <circle cx="38.300" cy="47.600" r="1.1" fill="#b3613f"/>
+                    <circle class="gz-sujeta" cx="20.2" cy="52.6" r="2.3" fill="url(#pz-piel) #e9bd9b"/>
+                    <circle cx="39.8" cy="52.6" r="2.3" fill="url(#pz-piel) #e9bd9b"/>
+                  </g>
+                  <g class="guiri-cabeza" style="transform-origin:30px 27px">
+                    <ellipse cx="20" cy="17.5" rx="1.6" ry="2.6" fill="#cf9470"/>
+                    <ellipse cx="40" cy="17.5" rx="1.6" ry="2.6" fill="#cf9470"/>
+                    <circle cx="30" cy="16.5" r="10" fill="url(#pz-piel) #e9bd9b"/>
+                    <path d="M20 16C19.5 8 24 5.5 30 5.5s10.5 2.5 10 10.5c-2-4.5-5.5-5.5-10-5.5s-8 1-10 5.5z" fill="url(#pz-negro) #1c1916"/>
+                    <g class="guiri-cara">
+                      <ellipse cx="26.3" cy="16.4" rx="1" ry="1.3" fill="#2b241d"/>
+                      <ellipse cx="33.7" cy="16.4" rx="1" ry="1.3" fill="#2b241d"/>
+                      <path d="M24.8 13.6c1-.6 2.2-.6 3.200 0M32 13.600c1-.6 2.200-.6 3.200 0" stroke="#15130f" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                      <circle cx="23.8" cy="20" r="1.8" fill="#e98a75" opacity=".3"/>
+                      <circle cx="36.2" cy="20" r="1.8" fill="#e98a75" opacity=".3"/>
+                      <path d="M26.6 23.1c1-1 2.4-1.2 3.4-.4 1-.8 2.4-.6 3.4.4" stroke="#1a1714" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+                      <path d="M27.6 24.3c1.6 1 3.2 1 4.8 0" stroke="#c07a66" stroke-width=".8" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <path d="M20.8 19c.2 5.5 4.2 8 9.2 8s9-2.5 9.2-8l-1.1.3c-.5 3.6-3.4 5.900-8.100 5.900s-7.600-2.300-8.100-5.900z" fill="#1a1714" opacity=".88"/>
+                  </g>
+                </g>
+                <!-- walking, seen from the side (facing right; .guiri-giro mirrors it) -->
+                <g class="gz-perfil"><g class="gz-bote">
+                  <g class="gz-muslo gz-b" style="transform-origin:30px 64px">
+                    <rect x="26" y="61" width="8" height="30" rx="4.0" fill="url(#pz-traje-b) #1b1c1f"/>
+                    <g class="gz-espinilla" style="transform-origin:30px 89px">
+                      <rect x="26.3" y="87" width="7.4" height="29" rx="3.7" fill="url(#pz-traje-b) #1b1c1f"/>
+                      <path d="M26.4 113.5h6.6c4.6 0 7 1.8 7 3.5 0 .9-.7 1.5-1.6 1.5H26.400z" fill="url(#pz-zapato) #1a1a18"/>
+                    </g>
+                  </g>
+                  <g class="gz-muslo gz-a" style="transform-origin:30px 64px">
+                    <rect x="26" y="61" width="8" height="30" rx="4.0" fill="url(#pz-traje) #2f3035"/>
+                    <g class="gz-espinilla" style="transform-origin:30px 89px">
+                      <rect x="26.3" y="87" width="7.4" height="29" rx="3.7" fill="url(#pz-traje) #2f3035"/>
+                      <path d="M26.4 113.5h6.6c4.6 0 7 1.8 7 3.5 0 .9-.7 1.5-1.6 1.5H26.400z" fill="url(#pz-zapato) #1a1a18"/>
+                    </g>
+                  </g>
+                  <rect x="27" y="24" width="6" height="7" rx="2" fill="#d9a27e"/>
+                  <rect x="22" y="53" width="17" height="13" rx="5" fill="url(#pz-traje) #2f3035"/>
+                  <path d="M21 35c0-4.5 3.5-7 9-7s9 2.5 9 7l.6 15c.3 5-3 10-8.5 13.5-3 2-6 6-8.3 15.500-1.800-4-2.400-9-2.800-14z" fill="url(#pz-traje) #2f3035"/>
+                  <path d="M35 33l4.2 1 .4 16c-2.1 4-4.6 6-6.6 7z" fill="url(#pz-chaleco) #bfc0b8"/>
+                  <path d="M34.5 29.2c2.4.5 4 1.8 4.4 3.6L36 35z" fill="#f6f2e8"/>
+                  <path d="M37.4 31.2h1.6l.7 8.6-1.3 1.6-1.1-1.6z" fill="#9c5a48"/>
+                  <circle cx="34.6" cy="37.4" r="1.7" fill="#c66b4e"/>
+                  <circle cx="30" cy="16.5" r="10" fill="url(#pz-piel) #e9bd9b"/>
+                  <path d="M39.4 14.8c2.6 1 2.8 3 .2 3.6z" fill="#e7b392"/>
+                  <ellipse cx="26.5" cy="17.5" rx="1.9" ry="2.7" fill="#cf9470"/>
+                  <path d="M20 18.5C18.6 9.5 23 5.5 30 5.5c6.2 0 10.2 3.4 10.4 8.2-3.4-2.3-7.4-2.6-11-1.4-2 .7-2.8 2.4-3.1 4.6-.3 2.6-1.4 4-3.2 4.1z" fill="url(#pz-negro) #1c1916"/>
+                  <ellipse cx="35.8" cy="15.6" rx="1" ry="1.3" fill="#2b241d"/>
+                  <path d="M34.3 12.9c1-.6 2.2-.6 3.2 0" stroke="#15130f" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                  <path d="M28.6 19.2C28.4 22.6 29.6 25.8 33 26.4c2.4.4 4.6-.4 5.8-2.6l-.7-.6c-1.3 1.5-3 2-4.8 1.7-2.3-.4-3.5-2.6-3.6-5.5z" fill="#1a1714" opacity=".88"/>
+                  <path d="M35.2 20.5c1.3-.6 2.7-.5 3.9.1" stroke="#1a1714" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".88"/>
+                  <!-- the near arm, bent forward, with the folded map in the hand -->
+                  <rect x="26.600" y="30" width="6.800" height="19" rx="3.400" fill="url(#pz-traje) #2f3035"/>
+                  <path d="M30 47.200l12.500 2" stroke="url(#pz-traje) #2f3035" stroke-width="5.600" stroke-linecap="round"/>
+                  <path d="M42.500 41.500l6.300-1.300 1.200 12.600-6.300 1.300z" fill="#fdfaf0" stroke="#b9ad92" stroke-width=".6" stroke-linejoin="round"/>
+                  <circle cx="44.300" cy="49.400" r="2.500" fill="url(#pz-piel) #e9bd9b"/>
+                </g></g>
+              </svg>
+            </div></div>
+            <div class="guiri guiri-ella"><div class="guiri-giro">
+              <svg viewBox="0 0 60 120" focusable="false">
+                <ellipse class="paseo-sombra" cx="30" cy="118.6" rx="13" ry="2.1"/>
+                <!-- standing, seen from the front: the bouquet at her hip, the other arm free to point -->
+                <g class="gz-frente">
+                  <path d="M21 14C14 28 12 50 13 70h34c1-20-1-42-8-56z" fill="#fff" opacity=".55"/>
+                  <ellipse cx="26.6" cy="117" rx="2.6" ry="1.4" fill="#fbf7ee" stroke="#c9bca2" stroke-width=".5"/>
+                  <ellipse cx="33.4" cy="117" rx="2.6" ry="1.4" fill="#fbf7ee" stroke="#c9bca2" stroke-width=".5"/>
+                  <path d="M24 51c4-1.5 8-1.5 12 0l14 63.5c-6 2-12 2-20 1.5-8 .5-14 .5-20-1.5z" fill="url(#pz-vestido) #f6f0e2"/>
+                  <path d="M30 53v62M27 53l-8 61.5M33 53l8 61.5" stroke="#bfae8f" stroke-opacity=".45" stroke-width=".5" fill="none"/>
+                  <rect x="27.6" y="27" width="4.8" height="6.5" rx="2" fill="#d9a27e"/>
+                  <g class="guiri-brazo" style="transform-origin:36.5px 36px">
+                    <rect x="34.2" y="34" width="4.6" height="28" rx="2.3" fill="url(#pz-piel-l) #e3b594"/>
+                    <circle cx="36.5" cy="62.5" r="2.4" fill="url(#pz-piel) #e9bd9b"/>
+                  </g>
+                  <path d="M23 38c0-4 3-6 7-6s7 2 7 6l-.7 14c-4 1.2-8.6 1.2-12.6 0z" fill="url(#pz-vestido) #f6f0e2"/>
+                  <path d="M23.4 49.8c4.4 1.1 8.8 1.1 13.2 0v2.6c-4.4 1.1-8.8 1.1-13.2 0z" fill="#a9ad7f"/>
+                  <path d="M23.600 37L18.200 46.500l5.600 6.300" stroke="url(#pz-piel-l) #e3b594" stroke-width="4.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g transform="translate(-14.200 -9.800)"><circle cx="38" cy="63" r="3" fill="#c66b4e"/><circle cx="35.6" cy="61.4" r="2.2" fill="#e8b49b"/><circle cx="40.2" cy="61.8" r="2" fill="#f3e3d2"/><circle cx="38.4" cy="65.4" r="1.9" fill="#b85a40"/></g>
+                  <g class="guiri-cabeza" style="transform-origin:30px 31px">
+                    <circle cx="30" cy="10.8" r="4.4" fill="url(#pz-rubio) #e2bd72"/>
+                    <circle cx="30" cy="21" r="9.5" fill="url(#pz-piel) #e9bd9b"/>
+                    <path d="M20.5 23c-1-10 3.5-12.2 9.5-12.2s10.5 2.2 9.5 12.2c-1-5-3.5-7.5-9.5-7.2-6-.3-8.5 2.2-9.5 7.2z" fill="url(#pz-rubio) #e2bd72"/>
+                    <path d="M24 13.6c2-1.4 4-1.8 6-1.8M31.5 12c2.4.2 4.2 1 5.6 2.6M22 18c.6-1.6 1.6-2.6 3-3.2" stroke="#fff3cf" stroke-width=".75" fill="none" stroke-linecap="round"/>
+                    <circle cx="26.2" cy="12.4" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                    <circle cx="30" cy="11.7" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                    <circle cx="33.8" cy="12.4" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                    <g class="guiri-cara">
+                      <path d="M25 21.2c.9.9 2.1.9 3 0M32 21.2c.9.9 2.1.9 3 0" stroke="#2b241d" stroke-width=".75" fill="none" stroke-linecap="round"/>
+                      <circle cx="24.6" cy="24.4" r="1.7" fill="#e98a75" opacity=".4"/>
+                      <circle cx="35.4" cy="24.4" r="1.7" fill="#e98a75" opacity=".4"/>
+                      <path d="M28 26.2c1.3.9 2.7.9 4 0" stroke="#8a4a3a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </g>
+                <!-- walking, seen from the side (facing right; .guiri-giro mirrors it) -->
+                <g class="gz-perfil"><g class="gz-bote">
+                  <g class="gz-muslo gz-b" style="transform-origin:30px 64px">
+                    <rect x="27" y="61" width="6" height="30" rx="3.0" fill="url(#pz-piel-b) #c99a78"/>
+                    <g class="gz-espinilla" style="transform-origin:30px 89px">
+                      <rect x="27.3" y="87" width="5.4" height="29" rx="2.7" fill="url(#pz-piel-b) #c99a78"/>
+                      <path d="M26.4 113.5h6.6c4.6 0 7 1.8 7 3.5 0 .9-.7 1.5-1.6 1.5H26.400z" fill="#efe7d6" stroke="#c9bca2" stroke-width=".5"/>
+                    </g>
+                  </g>
+                  <g class="gz-muslo gz-a" style="transform-origin:30px 64px">
+                    <rect x="27" y="61" width="6" height="30" rx="3.0" fill="url(#pz-piel-l) #e3b594"/>
+                    <g class="gz-espinilla" style="transform-origin:30px 89px">
+                      <rect x="27.3" y="87" width="5.4" height="29" rx="2.7" fill="url(#pz-piel-l) #e3b594"/>
+                      <path d="M26.4 113.5h6.6c4.6 0 7 1.8 7 3.5 0 .9-.7 1.5-1.6 1.5H26.400z" fill="#fbf7ee" stroke="#c9bca2" stroke-width=".5"/>
+                    </g>
+                  </g>
+                  <path class="gz-velo" style="transform-origin:24px 14px" d="M23.5 13C15 18 11 30 10.5 50c4.2-.6 8-2.5 11-5.2C20 33 21 22 25.5 15.5z" fill="#fff" opacity=".72"/>
+                  <g class="gz-brazo-s gz-b" style="transform-origin:30px 36px">
+                    <rect x="27.700" y="34" width="4.600" height="27" rx="2.300" fill="url(#pz-piel-b) #c99a78"/>
+                    <circle cx="30" cy="62" r="2.400" fill="url(#pz-piel) #e9bd9b"/>
+                  </g>
+                  <g class="gz-falda" style="transform-origin:30px 51px">
+                    <path d="M24 51c4-1.6 8-1.6 12 0l15.5 63.5c-3.6 2-7.2 2.4-10.8 1.2-3.6 1.4-7.2 1.4-10.8 0-3.6 1.4-7.2 1.4-10.8 0-3.6 1.2-7.2.8-10.6-1.2z" fill="url(#pz-vestido) #f6f0e2"/>
+                    <path d="M30 53.5l-.4 61.5M27 53.5l-8 61M33 53.5l8.4 61" stroke="#bfae8f" stroke-opacity=".45" stroke-width=".5" fill="none"/>
+                  </g>
+                  <rect x="27.6" y="27" width="4.8" height="6.5" rx="2" fill="#d9a27e"/>
+                  <path d="M23.4 38c0-3.8 2.8-6 6.6-6s6.6 2.2 6.6 6l-.6 14c-4 1.2-8 1.2-12 0z" fill="url(#pz-vestido) #f6f0e2"/>
+                  <path d="M23.6 49.8c4.3 1.1 8.5 1.1 12.8 0v2.6c-4.3 1.1-8.5 1.1-12.8 0z" fill="#a9ad7f"/>
+                  <circle cx="21.3" cy="15.5" r="4.6" fill="url(#pz-rubio) #e2bd72"/>
+                  <circle cx="30" cy="21" r="9.5" fill="url(#pz-piel) #e9bd9b"/>
+                  <path d="M39 19.6c2.3.9 2.5 2.8.2 3.3z" fill="#e7b392"/>
+                  <ellipse cx="26.8" cy="22" rx="1.7" ry="2.4" fill="#cf9470"/>
+                  <path d="M20.6 22.5C19.4 14.4 23.5 10.8 30 10.8c5.8 0 9.6 3 9.9 7.5-3.4-2-7-2.3-10.2-1-1.8.8-2.6 2.6-2.9 4.6-.3 2-1.3 3.3-3 3.6z" fill="url(#pz-rubio) #e2bd72"/>
+                  <path d="M23 19.5c.4-3.6 2.4-6.2 6-7M25.8 13.2c3-1.4 7-1.2 10.4 1.4M22 16.4c.8-2.2 2-3.6 3.6-4.4" stroke="#fff3cf" stroke-width=".75" fill="none" stroke-linecap="round"/>
+                  <circle cx="24.6" cy="12.6" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                  <circle cx="26.7" cy="11.5" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                  <circle cx="28.9" cy="11" r=".8" fill="#fff" stroke="#d8cdb6" stroke-width=".3"/>
+                  <path d="M34.3 19.6c.9.9 2.1.9 3 0M37.3 19.6l.7-.5" stroke="#2b241d" stroke-width=".75" fill="none" stroke-linecap="round"/>
+                  <circle cx="34.4" cy="23.6" r="1.8" fill="#e98a75" opacity=".4"/>
+                  <path d="M35.2 25.4c.9.5 1.9.4 2.7-.3" stroke="#8a4a3a" stroke-width=".7" fill="none" stroke-linecap="round"/>
+                  <g class="gz-brazo-s gz-a" style="transform-origin:30px 36px">
+                    <rect x="27.700" y="34" width="4.600" height="27" rx="2.300" fill="url(#pz-piel-l) #e3b594"/>
+                    <g transform="translate(-6.500 0)"><circle cx="38" cy="63" r="3" fill="#c66b4e"/><circle cx="35.6" cy="61.4" r="2.2" fill="#e8b49b"/><circle cx="40.2" cy="61.8" r="2" fill="#f3e3d2"/><circle cx="38.4" cy="65.4" r="1.9" fill="#b85a40"/></g><circle cx="30" cy="62" r="2.400" fill="url(#pz-piel) #e9bd9b"/>
+                  </g>
+                </g></g>
+              </svg>
+            </div></div>
+          </div>
+        </div>
+        </div>
+        </div>
         <div class="mapa-shell">
           <!-- above the map: the whole-day view and the hint (js/mapa.js fills #mapa-hint) -->
           <div class="mapa-views mapa-views-top">
@@ -622,11 +1099,9 @@
 
     <!-- EXTRA 1 (added with the site editor) -->
     <section class="section extra-section" id="extra-1">
-      <!-- wide screens: the blurred sides of the hero photo go on here (css/styles.css, "Frase") -->
-      <div class="frase-lados" aria-hidden="true"></div>
       <div class="container narrow text-center">
         <h2 class="h-script" data-i18n="extra1.title">Frase</h2>
-        <p class="section-lead" data-i18n="extra1.text">Por encima de todo esto, revestíos de amor,<br>que es el vínculo de la perfección.<br><span class="frase-cita">- Colosenses 3:14 -</span></p>
+        <p class="section-lead" data-i18n="extra1.text">Por encima de todo, vístanse de amor, <br>que es el vínculo perfecto.<br><span class="frase-cita">- Colosenses 3:14 -</span></p>
       </div>
     </section>
 
@@ -644,13 +1119,13 @@
 
   </main>
 
-  <script src="js/i18n.js?v=202611301800-embarque"></script>
-  <script src="js/rsvp-config.js?v=202611301800-embarque"></script>
-  <script src="js/script.js?v=202611301800-embarque"></script>
-  <script src="js/playlist-config.js?v=202611301800-embarque"></script>
-  <script src="js/playlist.js?v=202611301800-embarque"></script>
-  <script src="js/mapa.js?v=202611301800-embarque"></script>
-  <script src="js/flores-layout.js?v=202611301800-embarque"></script>
-  <script src="js/flores.js?v=202611301800-embarque"></script>
+  <script src="js/i18n.js?v=202612021700-entrada3"></script>
+  <script src="js/rsvp-config.js?v=202612021700-entrada3"></script>
+  <script src="js/script.js?v=202612021700-entrada3"></script>
+  <script src="js/playlist-config.js?v=202612021700-entrada3"></script>
+  <script src="js/playlist.js?v=202612021700-entrada3"></script>
+  <script src="js/mapa.js?v=202612021700-entrada3"></script>
+  <script src="js/flores-layout.js?v=202612021700-entrada3"></script>
+  <script src="js/flores.js?v=202612021700-entrada3"></script>
 </body>
 </html>

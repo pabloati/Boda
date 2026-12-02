@@ -667,6 +667,11 @@
     socialSection.hidden = true;
   }
 
+  // Photos: without an album link in the HTML the section hides
+  if (socialSection && albumLink && !/^https:\/\//.test(albumLink.getAttribute('href') || '')) {
+    socialSection.hidden = true;
+  }
+
   // --- 9. PLAYLIST: see js/playlist.js ---
 
   // --- 10. BACK TO TOP (appears once the footer is in view) ---
@@ -730,15 +735,6 @@
     };
     const markEdges = function () {
       const pageBg = solid(document.body) || solid(document.documentElement);
-      // a pale green band cannot carry the light text the editor gives to green sections:
-      // those sections get .is-light-band, which turns that text dark (css/styles.css)
-      const probe = document.createElement('i');
-      probe.style.cssText = 'position:absolute;visibility:hidden;background:var(--olive)';
-      document.body.appendChild(probe);
-      const green = getComputedStyle(probe).backgroundColor;
-      document.body.removeChild(probe);
-      const rgb = (green.match(/[\d.]+/g) || []).map(Number);
-      const paleGreen = rgb.length >= 3 && (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 > 0.8;
       let prev = '';
       let prevEl = null;
       let n = 0;
@@ -750,8 +746,6 @@
         const el = item.el;
         if (!/^(SECTION|FOOTER)$/.test(el.tagName) || !el.offsetHeight) return;
         const bg = solid(el) || pageBg;
-        const lightBand = paleGreen && solid(el) === green;
-        if (el.classList.contains('is-light-band') !== lightBand) el.classList.toggle('is-light-band', lightBand);
         const torn = !!prev && bg !== prev;
         if (el.classList.contains('has-edge') !== torn) el.classList.toggle('has-edge', torn);
         if (torn) { if (el.style.getPropertyValue('--edge-bg') !== prev) el.style.setProperty('--edge-bg', prev); }
@@ -787,6 +781,195 @@
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
       mo.observe(edgeHost, { childList: true, attributes: true, attributeFilter: ['class', 'hidden'] , subtree: false });
     }
+  }
+
+  // --- 10e. COUNTDOWN: the two little figures walk in and kiss ---
+  // css/styles.css («Paseo») draws the kiss by default; here they wait off screen and start
+  // dancing the first time the bottom of the countdown is seen.
+  const paseo = document.getElementById('paseo');
+  const paseoFig = paseo ? paseo.querySelector('.paseo-fig') : null;
+  if (paseo && paseoFig && !lessMotion && 'IntersectionObserver' in window) {
+    let paseoTotal = 9;
+    const paseoMeasure = function () {
+      const half = paseo.clientWidth / 2;
+      paseo.style.setProperty('--from', (-half) + 'px');
+      // the dance (css/styles.css, «Paseo», the short routine) takes 4.5 s on phones and 5.5 s
+      // on wider screens, where the way is longer; the step cycles are about 0.5 s each
+      const phone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+      const total = phone ? 4.5 : 5.5;
+      paseoTotal = total;
+      const n = Math.max(3, Math.round(total / 0.5));
+      paseo.style.setProperty('--n', String(n));
+      paseo.style.setProperty('--ciclo', (total / n).toFixed(3) + 's');
+    };
+    paseoMeasure();
+    paseo.classList.add('is-waiting');
+    const paseoWatcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        paseoWatcher.disconnect();
+        paseoMeasure();
+        paseo.classList.remove('is-waiting');
+        paseo.classList.add('is-on');
+        // fireworks when they meet
+        window.setTimeout(paseoFuegos, paseoTotal * 1000 + 200);
+      });
+    }, { threshold: 0.9 });
+    paseoWatcher.observe(paseo);
+  }
+
+  // --- 10f. DÓNDE Y CUÁNDO: the groom, then the bride, walk to the church door and go in ---
+  // A copy of the countdown's groom figure goes into #entra (css/styles.css «Entrada»). The
+  // When the foot of the church comes into view he walks in from the left, turns and steps inside.
+  const entra = document.getElementById('entra');
+  const entraArt = entra && entra.parentNode ? entra.parentNode.querySelector('.location-art-acuarela') : null;
+  if (entra && entraArt && !lessMotion && 'IntersectionObserver' in window) {
+    // [the box, the figure to copy, the side it comes from, seconds it waits]
+    const entraQuien = [
+      [entra, document.querySelector('#paseo .paseo-novio svg'), -1, 0],
+      [document.getElementById('entra-novia'), document.querySelector('#paseo .paseo-novia svg'), 1, 1]
+    ].filter(function (q) { return q[0] && q[1]; });
+    entraQuien.forEach(function (q) {
+      const fig = document.createElement('div');
+      fig.className = 'entra-fig';
+      fig.appendChild(q[1].cloneNode(true));
+      q[0].appendChild(fig);
+    });
+    // It plays every time the foot of the church comes back into view, not only the first
+    // time: played once, a guest (or the site editor, which reloads the page where it was)
+    // could have it run while the church was not really being looked at and never see it.
+    // The watcher starts once the page has loaded, so a layout still settling does not set it off.
+    let entraBusy = false;
+    const entraPlay = function () {
+      if (entraBusy) return;
+      entraBusy = true;
+      let longest = 0;
+      entraQuien.forEach(function (q) {
+        q[0].classList.remove('is-on');
+        window.setTimeout(function () {
+          // from the edge of the screen on that side, or from 340 px away on wide screens;
+          // one step cycle covers about 0.9 of the figure's height, so the feet do not slide
+          const box = q[0].getBoundingClientRect();
+          const room = q[2] < 0 ? box.right : document.documentElement.clientWidth - box.left;
+          const way = Math.min(room + 4, 340);
+          const n = Math.max(3, Math.round(way / (box.height * 0.9)));
+          q[0].style.setProperty('--from', (q[2] * way) + 'px');
+          q[0].style.setProperty('--n', String(n));
+          void q[0].offsetWidth;   // so the animations start again from the beginning
+          q[0].classList.add('is-on');
+        }, q[3] * 1000 + 50);
+        longest = Math.max(longest, q[3] + 5.5 * 0.62 + 2);
+      });
+      // free again when both are inside (the walk is at most 9 cycles of 0.62 s, then 1.4 s)
+      window.setTimeout(function () { entraBusy = false; }, (longest + 4) * 1000);
+    };
+    const entraWatch = function () {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) entraPlay(); });
+      }, { threshold: 0.6 }).observe(entra);
+    };
+    if (document.readyState === 'complete') entraWatch();
+    else window.addEventListener('load', function () { window.setTimeout(entraWatch, 300); });
+  }
+
+  // Fireworks over the whole countdown section: a canvas laid over it (css .fuegos) for about
+  // five seconds, rockets rising from the bottom and bursting in colours; then it is removed.
+  // Only called from the dance above, so guests who asked for less motion never get it.
+  function paseoFuegos() {
+    const host = paseo && paseo.closest ? paseo.closest('section') : null;
+    if (!host || !window.requestAnimationFrame) return;
+    const cv = document.createElement('canvas');
+    const ctx = cv.getContext ? cv.getContext('2d') : null;
+    if (!ctx) return;
+    cv.className = 'fuegos';
+    cv.setAttribute('aria-hidden', 'true');
+    host.appendChild(cv);
+    const W = host.clientWidth;
+    const H = host.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.scale(dpr, dpr);
+    const COLORS = ['#e0503c', '#f2a531', '#d9a21c', '#5bb36a', '#3f8fd2', '#9b5fc0', '#e5679a', '#c66b4e'];
+    const pick = function () { return COLORS[Math.floor(Math.random() * COLORS.length)]; };
+    const size = Math.max(0.7, Math.min(W, H) / 420);
+    const LAUNCH_MS = 4500;
+    const rockets = [];
+    const sparks = [];
+    const launch = function (x) {
+      const sx = typeof x === 'number' ? x : W * (0.08 + Math.random() * 0.84);
+      rockets.push({
+        sx: sx, x: sx, y: H,
+        tx: sx + (Math.random() - 0.5) * W * 0.08,
+        ty: H * (0.08 + Math.random() * 0.45),
+        t: 0, dur: 550 + Math.random() * 400, color: pick()
+      });
+    };
+    const burst = function (r) {
+      const n = 40 + Math.floor(Math.random() * 30);
+      const second = Math.random() < 0.4 ? pick() : r.color;
+      for (let i = 0; i < n; i += 1) {
+        const a = (Math.PI * 2 * i) / n + Math.random() * 0.2;
+        const v = (1.4 + Math.random() * 2.4) * size;
+        sparks.push({
+          x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+          life: 1, decay: 0.011 + Math.random() * 0.01, color: i % 2 ? second : r.color
+        });
+      }
+    };
+    const start = performance.now();
+    let last = start;
+    let nextLaunch = 0;
+    launch(W / 2);   // the first one goes up right above the kiss
+    const frame = function (now) {
+      const dt = Math.min(3, (now - last) / 16.7);
+      last = now;
+      const el = now - start;
+      if (el < LAUNCH_MS && el >= nextLaunch) {
+        launch();
+        if (Math.random() < 0.35) launch();
+        nextLaunch = el + 220 + Math.random() * 320;
+      }
+      ctx.clearRect(0, 0, W, H);
+      for (let i = rockets.length - 1; i >= 0; i -= 1) {
+        const r = rockets[i];
+        r.t += 16.7 * dt;
+        const p = Math.min(1, r.t / r.dur);
+        const e = 1 - Math.pow(1 - p, 3);   // slows down as it reaches the top
+        const px = r.x, py = r.y;
+        r.x = r.sx + (r.tx - r.sx) * e;
+        r.y = H + (r.ty - H) * e;
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 3.6 * size;
+        ctx.beginPath();
+        ctx.moveTo(px, py + 6 * size);
+        ctx.lineTo(r.x, r.y);
+        ctx.stroke();
+        if (p >= 1) { burst(r); rockets.splice(i, 1); }
+      }
+      for (let i = sparks.length - 1; i >= 0; i -= 1) {
+        const s = sparks[i];
+        s.vx *= Math.pow(0.985, dt);
+        s.vy = s.vy * Math.pow(0.985, dt) + 0.035 * size * dt;   // friction and a little gravity
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.life -= s.decay * dt;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(0, s.life) * (0.75 + Math.random() * 0.25);   // a little twinkle
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 3.4 * size;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.x - s.vx * 2.2, s.y - s.vy * 2.2);
+        ctx.lineTo(s.x, s.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (el < LAUNCH_MS || rockets.length || sparks.length) window.requestAnimationFrame(frame);
+      else if (cv.parentNode) cv.parentNode.removeChild(cv);
+    };
+    window.requestAnimationFrame(frame);
   }
 
   // --- 10c. OUR STORY: the three prints turn over ---
@@ -929,7 +1112,7 @@
   }
 
   // --- 11. HERO VEIL ---
-  // The hero stage is sticky inside a section two screens tall. Over the first
+  // The hero stage is sticky inside a section 1.45 screens tall. Over the first
   // 80% of that extra scroll the veil (names, date, gold wavy line) slides up
   // off the photo; then the photo holds a moment and the page moves on.
   const heroSection = document.getElementById('hero');
@@ -952,5 +1135,233 @@
     window.addEventListener('resize', queueVeil);
     placeVeil();
   }
+
+  // --- 12. «FRASE»: A SHADE BEHIND THE LETTERS OVER THE LIGHTEST SAND ---
+  // css/styles.css draws, behind the quote, a copy of its words (::before, content from
+  // data-shade) with a dark glow, masked to the lightest bands of the sand. Here: the
+  // words of the quote (before the reference line), one line per <br>, and where the
+  // quote starts inside the section (--lead-top), so the mask lines up with the bands
+  // on any screen. Run again on resize, on a language change and when the text changes.
+  const fraseSection = document.getElementById('extra-1');
+  const frase = fraseSection ? fraseSection.querySelector('.section-lead') : null;
+  if (frase) {
+    const syncShade = function () {
+      let txt = '';
+      for (let n = frase.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 1 && n.classList.contains('frase-cita')) break;
+        if (n.nodeName === 'BR') {
+          // a break the CSS hides (desktop: the quote on one line) is no break in the copy either
+          if (getComputedStyle(n).display !== 'none') txt += '\n';
+        } else txt += n.textContent;
+      }
+      txt = txt.replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\s+$/, '');
+      if (frase.getAttribute('data-shade') !== txt) frase.setAttribute('data-shade', txt);
+      const top = frase.getBoundingClientRect().top - fraseSection.getBoundingClientRect().top;
+      frase.style.setProperty('--lead-top', top.toFixed(1) + 'px');
+    };
+    let shadeQueued = false;
+    const queueShade = function () {
+      if (!shadeQueued) { shadeQueued = true; requestAnimationFrame(function () { shadeQueued = false; syncShade(); }); }
+    };
+    syncShade();
+    window.addEventListener('load', queueShade);
+    window.addEventListener('resize', queueShade);
+    document.addEventListener('langchange', queueShade);
+    if (window.MutationObserver) new MutationObserver(queueShade).observe(frase, { childList: true, characterData: true, subtree: true });
+  }
+
+  // --- 13. «DÓNDE Y CUÁNDO»: FALLING FLOWERS ---
+  // Small white flowers drift down the section, three or four
+  // at a time at different heights, slowly, rocking and swaying from side to side as they
+  // fall, and pile up at the bottom like the sand of an hourglass. Where a flower lands it
+  // rests on the ones already there (a height per 4px column); once the pile is as high as
+  // it may be, new flowers settle on it for a moment and fade. A <canvas> behind the content
+  // (css/styles.css), running only while the section is on screen.
+  // The same rain runs, on its own, in each section listed at the end (rainSections).
+  const flowerRain = function (rainHost) {
+    const rainCanvas = document.createElement('canvas');
+    const rainCtx = rainCanvas.getContext ? rainCanvas.getContext('2d') : null;
+    if (!rainCtx) return;
+    rainCanvas.className = 'arena-canvas flores-lluvia';
+    rainCanvas.setAttribute('aria-hidden', 'true');
+    rainHost.insertBefore(rainCanvas, rainHost.firstChild);
+
+    // one flower drawn once, then stamped: five round white petals with a cream edge,
+    // a golden centre and a faint shadow
+    const SPRITE = 64;
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = SPRITE;
+    const sc = sprite.getContext('2d');
+    if (sc) {
+      sc.translate(SPRITE / 2, SPRITE / 2);
+      sc.shadowColor = 'rgba(40, 52, 28, 0.25)';
+      sc.shadowBlur = 3;
+      sc.shadowOffsetY = 1.5;
+      for (let i = 0; i < 5; i++) {
+        sc.save();
+        sc.rotate(i * Math.PI * 2 / 5);
+        const g = sc.createRadialGradient(0, -10, 1, 0, -11, 11);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.75, '#fcf8ef');
+        g.addColorStop(1, '#eee5d1');
+        sc.fillStyle = g;
+        sc.beginPath();
+        sc.ellipse(0, -11, 8, 11, 0, 0, Math.PI * 2);
+        sc.fill();
+        sc.restore();
+      }
+      sc.shadowColor = 'transparent';
+      const h = sc.createRadialGradient(-1.5, -1.5, 0.5, 0, 0, 5.5);
+      h.addColorStop(0, '#fbe08a');
+      h.addColorStop(1, '#c9922e');
+      sc.fillStyle = h;
+      sc.beginPath();
+      sc.arc(0, 0, 5, 0, Math.PI * 2);
+      sc.fill();
+    }
+
+    const COL = 4;            // px per column of the pile
+    // three or four in the air within each screenful of the section (it is taller than
+    // the screen), so the guest always sees a few on their way
+    let AT_ONCE = 4, GAP_S = 3;
+    let RW = 0, RH = 0, rcols = 0, pile = null, capPx = 0;
+    let falling = [], landed = [], rainRunning = false, rainLast = 0, nextIn = 0, clock = 0;
+
+    const rainSetup = function () {
+      const r = rainHost.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      RW = Math.max(1, Math.round(r.width));
+      RH = Math.max(1, Math.round(r.height));
+      rainCanvas.width = RW * dpr;
+      rainCanvas.height = RH * dpr;
+      rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rcols = Math.ceil(RW / COL) + 1;
+      pile = new Float32Array(rcols);
+      capPx = Math.min(80, RH * 0.1);
+      AT_ONCE = Math.max(4, Math.round(3.5 * RH / Math.max(300, window.innerHeight)));
+      GAP_S = (RH / 34) / AT_ONCE;   // fall time (about 34 px/s) shared out between them
+      falling = [];
+      landed = [];
+      nextIn = 0;
+      // start with the section already sprinkled: one flower at each height on the way down
+      for (let i = 0; i < AT_ONCE; i++) {
+        spawn();
+        falling[falling.length - 1].y = RH * (i + Math.random() * 0.6) / AT_ONCE;
+      }
+    };
+
+    const spawn = function () {
+      const size = 17 + Math.random() * 10;
+      falling.push({
+        bx: RW * (0.06 + Math.random() * 0.88),   // the line it sways around
+        x: 0, y: -size,
+        s: size,
+        vy: 26 + Math.random() * 16,              // slow, but not too slow
+        amp: 10 + Math.random() * 18,             // how far it sways
+        w: 0.7 + Math.random() * 0.6,             // how fast it sways
+        ph: Math.random() * Math.PI * 2,
+        r0: Math.random() * Math.PI * 2,
+        rot: 0
+      });
+    };
+
+    // the top of the pile under a flower of size s at x
+    const groundAt = function (x, s) {
+      const c0 = Math.max(0, Math.floor((x - s * 0.4) / COL));
+      const c1 = Math.min(rcols - 1, Math.floor((x + s * 0.4) / COL));
+      let m = 0;
+      for (let c = c0; c <= c1; c++) if (pile[c] > m) m = pile[c];
+      return RH - m;
+    };
+
+    const stamp = function (f, alpha) {
+      rainCtx.save();
+      rainCtx.globalAlpha = alpha;
+      rainCtx.translate(f.x, f.y);
+      rainCtx.rotate(f.rot);
+      rainCtx.drawImage(sprite, -f.s / 2, -f.s / 2, f.s, f.s);
+      rainCtx.restore();
+    };
+
+    const rainStep = function (t) {
+      if (!rainRunning) return;
+      const dt = Math.min(0.05, rainLast ? (t - rainLast) / 1000 : 0.016);
+      rainLast = t;
+      clock += dt;
+      // a new one now and then, so three or four are on their way at different heights
+      nextIn -= dt;
+      if (nextIn <= 0 && falling.length < AT_ONCE) {
+        spawn();
+        nextIn = GAP_S * (0.6 + Math.random() * 0.8);
+      }
+      const still = [];
+      for (let i = 0; i < falling.length; i++) {
+        const f = falling[i];
+        f.y += f.vy * dt;
+        const sway = Math.sin(clock * f.w + f.ph);
+        f.x = f.bx + f.amp * sway;
+        f.rot = f.r0 + 0.55 * Math.sin(clock * f.w + f.ph + 0.6);   // rocking as it swings
+        const g = groundAt(f.x, f.s);
+        if (f.y + f.s * 0.3 >= g) {
+          f.y = g - f.s * 0.3;
+          const full = RH - g >= capPx;
+          landed.push({ x: f.x, y: f.y, s: f.s, rot: f.rot, fade: full ? 1 : 0 });
+          if (!full) {
+            const c0 = Math.max(0, Math.floor((f.x - f.s * 0.45) / COL));
+            const c1 = Math.min(rcols - 1, Math.floor((f.x + f.s * 0.45) / COL));
+            const top = RH - (f.y - f.s * 0.12);
+            for (let c = c0; c <= c1; c++) if (pile[c] < top) pile[c] = top;
+          }
+        } else still.push(f);
+      }
+      falling = still;
+      rainCtx.clearRect(0, 0, RW, RH);
+      const kept = [];
+      for (let i = 0; i < landed.length; i++) {
+        const l = landed[i];
+        if (l.fade) {
+          l.fade += dt;                     // a flower that found the pile full fades in 2.5s
+          if (l.fade > 3.5) continue;
+          stamp(l, Math.max(0, 1 - (l.fade - 1) / 2.5));
+        } else stamp(l, 1);
+        kept.push(l);
+      }
+      landed = kept;
+      for (let i = 0; i < falling.length; i++) stamp(falling[i], 1);
+      requestAnimationFrame(rainStep);
+    };
+
+    const rainStart = function () {
+      if (rainRunning) return;
+      rainRunning = true;
+      rainLast = 0;
+      requestAnimationFrame(rainStep);
+    };
+
+    rainSetup();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) rainStart(); else rainRunning = false;
+      }, { threshold: 0 }).observe(rainHost);
+    } else rainStart();
+
+    let rainResize = 0;
+    const rainResized = function () {
+      clearTimeout(rainResize);
+      rainResize = setTimeout(function () {
+        const r = rainHost.getBoundingClientRect();
+        if (Math.round(r.width) === RW && Math.round(r.height) === RH) return;
+        rainSetup();
+      }, 200);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(rainResized).observe(rainHost);
+    else window.addEventListener('resize', rainResized);
+  };
+  // «Dónde y cuándo» (add 'intro' here to have it in «Nuestra historia» too)
+  const rainSections = ['locations'];
+  rainSections.forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) flowerRain(el);
+  });
 
 })();

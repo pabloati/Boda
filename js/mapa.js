@@ -35,15 +35,15 @@
   //     href opens the place in Google Maps; dest is what «Cómo llegar» asks the route to (from
   //     wherever the guest is: Google Maps fills in the starting point).
   const STOPS = [
-    { id: 'iglesia', lat: 40.41905, lon: -3.69742, art: 'assets/ruta-ceremonia.png', dx: -52, dy: -6, below: true,
+    { id: 'iglesia', lat: 40.41905, lon: -3.69742, art: 'assets/acuarela-iglesia.webp', dx: -52, dy: -6, below: true,
       narrow: { dx: -36, dy: -40, below: false },
       href: 'https://share.google/moPjthgGraOJOiUeF', dest: 'Parroquia de San José, Calle de Alcalá 43, Madrid' },
-    { id: 'cibeles', lat: 40.41930, lon: -3.69310, art: 'assets/ruta-buses.png', dx: -2, dy: 52, below: true,
+    { id: 'cibeles', lat: 40.41930, lon: -3.69310, art: 'assets/acuarela-bus.webp', dx: -2, dy: 52, below: true,
       href: 'https://www.google.com/maps/search/?api=1&query=Plaza+de+Cibeles%2C+Madrid', dest: 'Plaza de Cibeles, Madrid' },
-    { id: 'avamerica', lat: 40.43800, lon: -3.67650, art: 'assets/ruta-buses.png', dx: 50, dy: -12, below: true,
+    { id: 'avamerica', lat: 40.43800, lon: -3.67650, art: 'assets/acuarela-bus.webp', dx: 50, dy: -12, below: true,
       narrow: { dx: 46, dy: -24, below: false },
       href: 'https://maps.app.goo.gl/Po6qnfdf63FTc8Pr8', dest: '40.43832,-3.67645' },    // the couple's link: «Estación de Avenida de América»; directions go to its exact point
-    { id: 'ciguena', lat: 40.29114, lon: -3.51444, art: 'assets/ruta-convite.png', dx: -52, dy: 12,
+    { id: 'ciguena', lat: 40.29114, lon: -3.51444, art: 'assets/acuarela-finca.webp', dx: -52, dy: 12,
       narrow: { dx: -30, dy: 46, below: true },
       href: 'https://share.google/xqutfRoSoisIk9tlh', dest: 'Complejo La Cigüeña, Arganda del Rey' }
   ];

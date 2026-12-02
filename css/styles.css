@@ -151,8 +151,9 @@ button {
    _dev/papel_build.py), laid over whatever colour the section has. !important keeps it when a
    later rule, like the ones the site editor writes, sets the colour with the `background`
    shorthand. Cards, fields and the map sit on top and stay clean.
-   Two sections keep a background of their own instead: «Nuestra historia» (.historia, the
-   sandstone strata) and «Frase» (#extra-1, the sand of the hero photo). */
+   Some sections keep a background of their own instead: «Nuestra historia» (.historia, the
+   sandstone strata), the countdown (#countdown, the same strata mirrored over its colour)
+   and, on phones, «Frase» (#extra-1, the sand of the hero photo). */
 .section,
 .footer-section,
 .has-edge::before {
@@ -192,30 +193,28 @@ button {
   mask: var(--torn) repeat-x 0 0 / 1200px 100%;
 }
 
-/* Sections whose background is a picture and not a flat colour («Nuestra historia», and «Frase»
-   on phones) tear their own bottom edge instead: the section hangs 14px over the next one and
+/* Sections whose background is a picture and not a flat colour («Nuestra historia», the
+   countdown with its strata, and «Frase» on phones) tear their own bottom edge instead: the section hangs 14px over the next one and
    is cut with the same torn shape, so the edge shows its own background. js/script.js (10d)
    gives the upper section .is-torn-below and the lower one data-edge-from="<id of the upper>". */
-.historia.is-torn-below {
+.historia.is-torn-below,
+#countdown.is-torn-below {
   z-index: var(--edge-z, 1);   /* higher the earlier the section is seen, so it lies over the next one */
   margin-bottom: -14px;
   -webkit-mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
   mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
 }
-.has-edge[data-edge-from="intro"]::before { display: none; }
+.has-edge[data-edge-from="intro"]::before,
+.has-edge[data-edge-from="countdown"]::before { display: none; }
 
-/* «¿Nos acompañas?» stays on one line on phones: it shrinks just enough to fit the narrow ones */
-@media (max-width: 768px) {
-  #rsvp .h-script {
-    white-space: nowrap;
-    font-size: min(calc(4rem * var(--font-script-scale, 1)), calc((100vw - 44px) / 5.3));
-  }
+/* The hero (a <header>, so 10d skips it) ends in the same torn edge over the section below:
+   the photo hangs 14px over it, cut with the torn shape. */
+#hero {
+  z-index: 20;
+  margin-bottom: -14px;
+  -webkit-mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
+  mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
 }
-
-/* A pale green band (js/script.js, 10d): the light text of the green sections turns dark */
-.is-light-band { --cream-text: var(--ink); }
-/* ...but links and handwritten labels keep their terracotta, as on the paper sections */
-#main-content .is-light-band :is(.text-link, .link-button, .hand-label):not(.paper-panel *) { color: var(--terracotta); }
 
 /* Script heading with a soft wash behind it, like a watercolour blot */
 .h-script {
@@ -224,7 +223,7 @@ button {
   font-family: var(--font-script);
   font-weight: 400;
   /* --font-script-scale: set by the site editor (css/editor.css) when it swaps the script font */
-  font-size: calc(clamp(4rem, 13vw, 5.8rem) * var(--font-script-scale, 1));
+  font-size: calc(clamp(3.2rem, 11vw, 4.6rem) * var(--font-script-scale, 1));
   line-height: 1;
   color: var(--ink);
   margin-bottom: 28px;
@@ -287,129 +286,164 @@ button {
   margin-top: 0.45em;
   font-size: calc(1.2rem + 9px);
 }
-/* Phones: the quote shrinks with the screen so each of its two lines fits on
-   one line (no wrapping), and the reference stays a bit smaller under it */
-@media (max-width: 768px) {
-  #extra-1 .container { padding: 0 8px; }
-  #extra-1 .section-lead {
-    font-size: min(calc(1.2rem + 15px), 6.9vw);
-    white-space: nowrap;
-  }
-  #extra-1 .frase-cita { font-size: min(calc(1.2rem + 9px), 5.6vw); }
+/* Desktop: the quote on one line (its first line break hidden; the text keeps a space
+   before it), 3px larger, in a wider column; the reference stays on the line below */
+@media (min-width: 769px) {
+  #main-content #extra-1 { padding-top: 26px; }   /* a little less room on top than the editor's spacing gives */
+  #extra-1 .container.narrow { max-width: 1040px; }
+  #extra-1 .section-lead { max-width: none; font-size: calc(1.2rem + 31px); }
+  #extra-1 .frase-cita { font-size: calc(1.2rem + 13px); }
+  #extra-1 .section-lead br:first-of-type { display: none; }
 }
 
-/* Every screen: the "Frase" section continues the canyon floor at the bottom of that photo, as if
-   the photo went on. Same width and horizontal place as the hero photo (cover on
-   a 100svh stage, 3:4 photo, object-position 40%), unstretched.
-   The bottom strip of the photo (--sh: its last 5.6%, the sand below the feet)
-   is laid in bands of its own height, alternately upside down and upright, so
-   every join meets the same row of pixels on both sides and no seam shows:
-   band 0 starts with the photo's last row (continuing the hero), band 1 is the
-   strip upright, band 2 upside down again, and so on (8 bands).
-   ::before paints the upside-down bands (the whole layer is flipped), ::after the
-   upright ones, masked to the odd bands. In both, each band is a copy of the whole
-   photo whose bottom edge sits at the band's end; the copies are stacked so each
-   band shows only its own strip (the copy ending highest is on top).
-   Dark text on the sand. #main-content so it wins over the editor's background. */
-#main-content #extra-1 {
-  --fw: max(100vw, 75svh);            /* width of the hero photo on screen */
-  --fh: calc(var(--fw) * 4 / 3);      /* its height (3:4 photo) */
-  --sh: calc(var(--fh) * 0.056);      /* the sand strip: last 5.6% of the photo */
-  position: relative;
-  isolation: isolate;
-  background: #cd8a4e;   /* the sand's own colour: it only shows in the torn edge over the next section */
-}
-#main-content #extra-1::before,
-#main-content #extra-1::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg');
-  background-repeat: no-repeat;
-  background-size: var(--fw) var(--fh);
-}
-/* bands 0, 2, 4, 6 (upside down): inside the flipped layer they are counted from its bottom */
-#main-content #extra-1::before {
-  transform: scaleY(-1);
-  background-position:
-    left 40% bottom calc(var(--sh) * 6),
-    left 40% bottom calc(var(--sh) * 4),
-    left 40% bottom calc(var(--sh) * 2),
-    left 40% bottom 0px;
-}
-/* bands 1, 3, 5, 7 (upright): each copy ends at the bottom of its band */
-#main-content #extra-1::after {
-  background-position:
-    left 40% top calc(var(--sh) * 2 - var(--fh)),
-    left 40% top calc(var(--sh) * 4 - var(--fh)),
-    left 40% top calc(var(--sh) * 6 - var(--fh)),
-    left 40% top calc(var(--sh) * 8 - var(--fh));
-  -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
-  mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
-}
-/* the sand needs both pseudo-elements whole: no paper tile and no torn edge on them */
-#main-content #extra-1::before,
-#main-content #extra-1::after {
-  background-image: url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg') !important;
-  background-repeat: no-repeat !important;
-  background-size: var(--fw) var(--fh) !important;
-  background-color: transparent;
-}
-#main-content #extra-1::before {
-  height: auto;
-  -webkit-mask: none;
-  mask: none;
-}
-#main-content #extra-1.has-edge { box-shadow: none; }
-/* its bottom edge is torn out of the sand itself (see .is-torn-below above) */
-#main-content #extra-1.is-torn-below {
-  z-index: var(--edge-z, 1);
-  margin-bottom: -14px;
-  -webkit-mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
-  mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
-}
-#main-content .has-edge[data-edge-from="extra-1"]::before { display: none; }
-#main-content #extra-1 .section-lead,
-#main-content #extra-1 .section-lead * {
-  color: var(--cream-text);   /* the same light letters as the hero, with a stronger shadow for the light sand */
-  text-shadow: 0 1px 2px rgba(40, 18, 8, 0.7), 0 2px 6px rgba(40, 18, 8, 0.55), 0 0 22px rgba(40, 18, 8, 0.45);
-}
-
-/* Wide screens: the hero shows the whole photo as a centred column (75svh wide) between
-   blurred sides, so the sand is the same column and the sides go on too: .frase-lados is a
-   copy of the hero's blurred layer, upside down, so both meet on the same row of pixels. */
-@media (min-width: 769px) and (orientation: landscape) {
+/* "Frase" continues the canyon floor at the bottom of the hero photo (hero-mobile.jpg,
+   on every screen): the photo's bottom strip (--sh, the sand below the shoes) at the
+   same width and horizontal place as in the hero (--fw, --fx), melting into a plain
+   sand ground. Light text with a shadow. #main-content so it wins over the editor's
+   background. */
+@media all {
   #main-content #extra-1 {
-    --fw: 75svh;
-    overflow: hidden;
+    --fw: max(100cqw, 75svh);           /* width of the hero photo on screen (cqw: the section's real width, like the hero's) */
+    container-type: inline-size;
+    --fh: calc(var(--fw) * 4 / 3);      /* its height (3:4 photo) */
+    --sh: calc(var(--fh) * 0.056);      /* the sand strip: last 5.6% of the photo */
+    --fx: 40%;                          /* its horizontal place, as the hero's object-position */
+    --d: 0px;                           /* how much of the photo's bottom the hero cuts off */
+    position: relative;
+    isolation: isolate;
+    background: #cd8a4e;   /* the sand's own colour: it only shows in the torn edge over the next section */
   }
-  #main-content #extra-1 > .frase-lados {
+  /* The bottom strip of the photo (--sh, the sand below the shoes) laid in bands of
+     its own height, alternately upside down and upright, so every join meets the same
+     row of pixels on both sides: band 0 starts with the photo's last row upside down,
+     band 1 is the strip upright, band 2 upside down again, and so on (8 bands).
+     ::before paints the upside-down bands (the whole layer is flipped), ::after the
+     upright ones, masked to the odd bands. In both, each band is a copy of the whole
+     photo whose bottom edge sits at the band's end; the copies are stacked so each band
+     shows only its own strip (the copy ending highest is on top). The !important ones
+     win over the paper tile every section gets. */
+  #main-content #extra-1 { background: #cd8a4e; }
+  #main-content #extra-1::before,
+  #main-content #extra-1::after {
+    content: "";
     position: absolute;
-    z-index: -2;
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
-    left: -60px;
-    right: -60px;
-    top: -60px;
-    height: calc(100svh + 120px);
-    background: url('../assets/hero-mobile.jpg?v=202611182322-bd384c6') 50% 50% / cover no-repeat;
-    filter: blur(30px) brightness(0.72);
-    transform: scaleY(-1);
+    background-image: url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg') !important;
+    background-repeat: no-repeat !important;
+    background-size: var(--fw) var(--fh) !important;
+    background-color: transparent;
   }
+  /* bands 0, 2, 4, 6 (upside down): inside the flipped layer they are counted from its bottom */
   #main-content #extra-1::before {
+    height: auto;
+    -webkit-mask: none;
+    mask: none;
+    transform: scaleY(-1);
     background-position:
-      left 50% bottom calc(var(--sh) * 6),
-      left 50% bottom calc(var(--sh) * 4),
-      left 50% bottom calc(var(--sh) * 2),
-      left 50% bottom 0px;
+      left var(--fx) bottom calc(var(--sh) * 6),
+      left var(--fx) bottom calc(var(--sh) * 4),
+      left var(--fx) bottom calc(var(--sh) * 2),
+      left var(--fx) bottom 0px;
   }
+  /* bands 1, 3, 5, 7 (upright): each copy ends at the bottom of its band */
   #main-content #extra-1::after {
     background-position:
-      left 50% top calc(var(--sh) * 2 - var(--fh)),
-      left 50% top calc(var(--sh) * 4 - var(--fh)),
-      left 50% top calc(var(--sh) * 6 - var(--fh)),
-      left 50% top calc(var(--sh) * 8 - var(--fh));
+      left var(--fx) top calc(var(--sh) * 2 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 4 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 6 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 8 - var(--fh));
+    -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
+    mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
+  }
+  #main-content #extra-1.has-edge { box-shadow: none; }
+  /* its bottom edge is torn out of the sand itself (see .is-torn-below above) */
+  #main-content #extra-1.is-torn-below {
+    z-index: var(--edge-z, 1);
+    margin-bottom: -14px;
+    -webkit-mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
+    mask: var(--torn) repeat-x 0 100% / 1200px 14px, linear-gradient(#000, #000) no-repeat 0 0 / 100% calc(100% - 13px);
+  }
+  #main-content .has-edge[data-edge-from="extra-1"]::before { display: none; }
+  /* wide screens: centred like the hero, and the bands the other way round. The hero
+     stops at 93.6% of the photo, just below the shoes (see "Wide screens" below), so the
+     strip is exactly what is left of the photo under that cut (6.4%) and band 0 is that
+     strip upright: the section starts with the very next row of the photo. Band 1 is the
+     strip upside down, band 2 upright again, and so on. */
+  /* Band 1 (and the ones after it) is moved up by --o, so it starts under the end of
+     band 0, and band 0 fades out over that overlap: the two blend there instead of
+     meeting at a hard mirror line. The section is kept low (see the padding below) so
+     that this is the only join on screen. */
+  @media (min-width: 769px) and (orientation: landscape) {
+    #main-content #extra-1 {
+      --fx: 50%;
+      --sh: calc(var(--fh) * 0.064);
+      --o: calc(var(--sh) * 0.4);
+      padding-bottom: 30px;
+    }
+    /* upside-down copies, bands 1, 3, 5, 7, each starting --o higher */
+    #main-content #extra-1::before {
+      background-position:
+        left var(--fx) bottom calc(var(--sh) * 7 - var(--o)),
+        left var(--fx) bottom calc(var(--sh) * 5 - var(--o)),
+        left var(--fx) bottom calc(var(--sh) * 3 - var(--o)),
+        left var(--fx) bottom calc(var(--sh) - var(--o));
+    }
+    /* upright copies, bands 0, 2, 4, 6, over the others; band 0 fades out over the overlap */
+    #main-content #extra-1::after {
+      background-position:
+        left var(--fx) top calc(var(--sh) * 1 - var(--fh)),
+        left var(--fx) top calc(var(--sh) * 3 - var(--o) - var(--fh)),
+        left var(--fx) top calc(var(--sh) * 5 - var(--o) - var(--fh)),
+        left var(--fx) top calc(var(--sh) * 7 - var(--o) - var(--fh));
+      --m: linear-gradient(to bottom,
+        #000 0, #000 calc(var(--sh) - var(--o)), transparent var(--sh),
+        transparent calc(var(--sh) * 2 - var(--o)), #000 calc(var(--sh) * 2 - var(--o)), #000 calc(var(--sh) * 3 - var(--o)),
+        transparent calc(var(--sh) * 3 - var(--o)), transparent calc(var(--sh) * 4 - var(--o)), #000 calc(var(--sh) * 4 - var(--o)),
+        #000 calc(var(--sh) * 5 - var(--o)), transparent calc(var(--sh) * 5 - var(--o)), transparent calc(var(--sh) * 6 - var(--o)),
+        #000 calc(var(--sh) * 6 - var(--o)), #000 calc(var(--sh) * 7 - var(--o)), transparent calc(var(--sh) * 7 - var(--o)));
+      -webkit-mask-image: var(--m);
+      mask-image: var(--m);
+    }
+  }
+  /* the light letters of the hero names, with a dark shadow */
+  @media all {
+    #main-content #extra-1 .section-lead,
+    #main-content #extra-1 .section-lead * {
+      color: var(--cream-text);
+      text-shadow: 0 1px 2px rgba(40, 18, 8, 0.75), 0 2px 6px rgba(40, 18, 8, 0.6), 0 0 18px rgba(40, 18, 8, 0.5);
+    }
+    /* A subtle dark glow right behind the letters, only where they cross the lightest
+       sand: the photo's last row, which the bands bring back at the top of the section
+       and then every two bands (0, 2 x --sh, 4 x --sh...). ::before is a copy of the
+       quote's words (data-shade, js/script.js 12) in transparent letters with a tight
+       dark text-shadow, laid exactly under the real ones, and masked to those light rows.
+       --lead-top (also from the script) is where the quote starts in the section, so
+       the mask lines up with the bands on any screen. */
+    #main-content #extra-1 .section-lead { position: relative; z-index: 0; }
+    #main-content #extra-1 .section-lead[data-shade]::before {
+      --zone: calc(var(--sh) * 0.3);
+      --shade-mask: repeating-linear-gradient(to bottom, #000 0, transparent var(--zone), transparent calc(var(--sh) * 2 - var(--zone)), #000 calc(var(--sh) * 2));
+      content: attr(data-shade);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      white-space: pre-line;
+      color: transparent;
+      text-shadow: 0 0 3px rgba(30, 14, 6, 0.5), 0 0 7px rgba(30, 14, 6, 0.3);
+      pointer-events: none;
+      /* the pattern starts one period (2 x --sh) above --shade-shift, the first light row */
+      --shade-y: calc(var(--shade-shift, 0px) - var(--sh) * 2 - var(--lead-top, 0px));
+      --shade-h: calc(100% + var(--lead-top, 0px) + var(--sh) * 2);
+      -webkit-mask: var(--shade-mask) 0 var(--shade-y) / 100% var(--shade-h) no-repeat;
+      mask: var(--shade-mask) 0 var(--shade-y) / 100% var(--shade-h) no-repeat;
+    }
+    /* wide screens: band 0 is the photo upright and the light rows come where bands 0
+       and 1 blend (--sh - --o), then every two bands */
+    @media (min-width: 769px) and (orientation: landscape) {
+      #main-content #extra-1 { --shade-shift: calc(var(--sh) - var(--o)); }
+    }
   }
 }
 
@@ -451,7 +485,7 @@ button {
 
 /* "Añadir al calendario" stays terracotta even on a green countdown band
    (two ids, so it beats the editor's #countdown colour rule) */
-#countdown #btn-add-calendar { color: var(--terracotta); font-size: 1.4rem; }
+#countdown #btn-add-calendar { color: var(--terracotta); }
 #countdown #btn-add-calendar:hover { color: var(--terracotta-deep); }
 
 .band-olive .link-button {
@@ -496,6 +530,16 @@ button {
   box-shadow: 0 18px 40px -24px rgba(59, 56, 47, 0.35);
 }
 
+/* the sheets of the RSVP form and of the playlist: the green of «Dónde y cuándo» (#d1fdbf) as
+   it is seen there. The section carries the paper texture and these sheets do not, so the
+   colour is mixed with the brown of the texture's shadows (6%, measured on screenshots). If
+   that section's colour changes, change #d1fdbf here too. */
+.rsvp-form.paper-panel,
+.playlist-card.paper-panel {
+  background: #cbf3b6;
+  background: color-mix(in srgb, #d1fdbf 94%, #685231);
+}
+
 /* ========================================================
    1. ENVELOPE OVERLAY (photo-based, see the comment in index.html)
 ======================================================== */
@@ -503,8 +547,10 @@ button {
   position: fixed;
   inset: 0;
   z-index: 9999;
+  /* the sandy yellow #fde6ab over the olive drawing, with the sections' paper texture on top */
   background:
-    linear-gradient(180deg, rgba(243, 238, 227, 0.88) 0%, rgba(233, 226, 209, 0.94) 100%),
+    url('../assets/papel.webp?v=20261124b') 0 0 / 320px 320px repeat,
+    linear-gradient(180deg, rgba(253, 230, 171, 0.88) 0%, rgba(253, 230, 171, 0.94) 100%),
     url('../assets/olive.jpg') center / cover no-repeat;
   display: flex;
   align-items: center;
@@ -565,15 +611,29 @@ button {
   background: url('../assets/sobre.jpg?v=20261103') 0 0 / 100% 100% no-repeat;
 }
 
-/* The envelope in the green of the sections (--olive): the photo keeps its light and
-   texture (luminosity), the colour comes from the token, and the brightness lifts the
-   sage photo up to the token's lightness. */
+/* The envelope is white as a white section is seen: with the paper texture
+   (assets/papel.webp) over it, which darkens it a little (2026-12-02; the sandy yellow
+   #fde6ab it had before is now the colour of the background behind it, .envelope-overlay).
+   The photo keeps its light and folds (luminosity) and the colour comes from --sobre-tinta.
+   --sobre-tinta is not the wanted colour itself: the photo is darker than it, so the tint
+   and the brightness are set until the envelope's face measures, on screenshots, what a
+   section of the wanted colour (--sobre) measures (white: about #f3f2ef). To change the
+   colour, set --sobre and move --sobre-tinta and the brightness until the two match again. */
+.envelope-overlay { --sobre: #ffffff; --sobre-tinta: #d3d3d3; }
 .envelope-front,
 .envelope-flap-top,
 .envelope-back {
-  background-color: var(--olive);
+  background-color: var(--sobre-tinta);
   background-blend-mode: luminosity;
-  filter: brightness(1.19) saturate(0.75);   /* halfway between the sage photo and the token's light green */
+  filter: brightness(1.51);
+}
+
+.envelope-front,
+.envelope-flap-top {
+  background-image: url('../assets/papel.webp?v=20261124b'), url('../assets/sobre.jpg?v=20261103');
+  background-size: 320px 320px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  background-blend-mode: normal, luminosity;
 }
 
 /* z1 — pocket interior, visible once the flap is up: plain paper shifted up and darkened */
@@ -582,8 +642,8 @@ button {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(55, 58, 38, 0.4) 0%, rgba(55, 58, 38, 0.24) 60%),
-    url('../assets/sobre-papel.jpg') center / cover no-repeat var(--olive);
+    linear-gradient(180deg, rgba(74, 56, 30, 0.4) 0%, rgba(74, 56, 30, 0.24) 60%),
+    url('../assets/sobre-papel.jpg') center / cover no-repeat var(--sobre-tinta);
   background-blend-mode: normal, luminosity;   /* the shade on top as is, the paper tinted (see above) */
   box-shadow: 0 30px 60px -22px rgba(59, 56, 47, 0.5);
 }
@@ -666,7 +726,7 @@ button {
   --card-t: 0s;
   --card-ease: ease;
   transform: rotateY(180deg);
-  background: var(--olive-deep) url('../assets/hero-mobile.jpg?v=202611182322-bd384c6') 50% 78% / cover no-repeat;
+  background: var(--olive-deep) url('../assets/hero-mobile.jpg') 40% 100% / cover no-repeat;   /* the hero photo, framed like it */
   transition: border-radius 0.8s ease, box-shadow 0.8s ease;
 }
 
@@ -702,8 +762,8 @@ button {
 .card-back .hero-title { font-size: calc(clamp(3.2rem, min(14vw, 11.5vh), 7.5rem) * var(--s)); margin-bottom: calc(18px * var(--s)); }
 .card-back .hero-date { font-size: calc(1.45rem * var(--s)); letter-spacing: calc(2px * var(--s)); white-space: nowrap; /* no one-frame rewrap mid-growth */ }
 .card-back .hero-location { font-size: calc(1rem * var(--s)); letter-spacing: calc(4px * var(--s)); margin: calc(6px * var(--s)) 0 calc(44px * var(--s)); }
-.card-back .scroll-indicator { font-size: calc(0.8rem * var(--s)); letter-spacing: calc(3px * var(--s)); gap: calc(10px * var(--s)); }
-.card-back .chevron { width: calc(10px * var(--s)); height: calc(10px * var(--s)); }
+.card-back .scroll-indicator { font-size: calc(0.95rem * var(--s)); letter-spacing: calc(3px * var(--s)); gap: calc(10px * var(--s)); }
+.card-back .chevron { width: calc(13px * var(--s)); height: calc(13px * var(--s)); }
 
 /* z3 — the body of the envelope: the photo minus the flap triangle */
 .envelope-front {
@@ -910,9 +970,58 @@ button {
 ======================================================== */
 .hero-section {
   position: relative;
-  height: 200vh;     /* one screen to look at + one screen of scroll that lifts the veil */
-  height: 200svh;
+  height: 125vh;     /* one screen to look at + a quarter of a screen of scroll that lifts the veil */
+  height: 125svh;
   background: var(--paper);
+}
+
+/* Phones and portrait screens: when the browser bar hides while scrolling, the screen grows
+   past 100svh and, under the pinned photo, the hero's own background used to show as a gap
+   before «Frase». That part of the hero (from 100svh to its end) is painted with the same sand
+   as «Frase» (#extra-1 below: the photo's bottom strip in bands, alternately upside down and
+   upright, starting upside down under the photo), so the photo seems to go straight on into
+   the quote. ::before holds the upside-down bands (flipped layer), ::after the upright ones. */
+@media (max-width: 768px), (orientation: portrait) {
+  .hero-section {
+    --fw: max(100vw, 75svh);         /* the photo's width on screen, as in the stage */
+    --fh: calc(var(--fw) * 4 / 3);
+    --sh: calc(var(--fh) * 0.056);
+    --fx: 40%;
+  }
+  .hero-section::before,
+  .hero-section::after {
+    content: "";
+    position: absolute;
+    top: 100vh;
+    top: 100svh;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #cd8a4e;
+    background-image: url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg'), url('../assets/hero-mobile.jpg');
+    background-repeat: no-repeat;
+    background-size: var(--fw) var(--fh);
+  }
+  .hero-section::before {
+    transform: scaleY(-1);
+    background-position:
+      left var(--fx) bottom calc(var(--sh) * 6),
+      left var(--fx) bottom calc(var(--sh) * 4),
+      left var(--fx) bottom calc(var(--sh) * 2),
+      left var(--fx) bottom 0px;
+  }
+  .hero-section::after {
+    background-color: transparent;
+    background-position:
+      left var(--fx) top calc(var(--sh) * 2 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 4 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 6 - var(--fh)),
+      left var(--fx) top calc(var(--sh) * 8 - var(--fh));
+    -webkit-mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
+    mask-image: repeating-linear-gradient(to bottom, transparent 0, transparent var(--sh), #000 var(--sh), #000 calc(var(--sh) * 2));
+  }
 }
 
 .hero-stage {
@@ -922,6 +1031,7 @@ button {
   height: 100svh;
   overflow: hidden;
   background: var(--olive-deep);
+  container-type: inline-size;   /* cqw = its real width (100vw would include the scrollbar) */
 }
 
 .hero-photo {
@@ -934,7 +1044,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 78%;   /* hero-mobile.jpg on wide screens: it is cropped top and bottom, keep the couple from the raised hand to the feet */
+  object-position: 40% 100%;   /* hero-mobile.jpg on wide screens: keep its foot (the couple's feet and the sand), crop the rock above */
   display: block;
 }
 
@@ -956,49 +1066,62 @@ button {
 
 /* Portrait tablets use the phone photo too (see the <source> in index.html) */
 @media (min-width: 769px) and (orientation: portrait) {
-  .hero-photo img { object-position: 50% 30%; }
-  .card-back { background-image: url('../assets/hero-mobile.jpg?v=202611182322-bd384c6'); background-position: 50% 30%; }
+  .card-back { background-image: url('../assets/hero-mobile.jpg?v=202611182322-bd384c6'); background-position: 40% 100%; }
   /* wider than the photo, so it is cropped top and bottom: keep its foot (the
      couple's feet and the sand) and crop the top instead. #hero wins over the
      framing set in the editor's «Fotos» tab, which only matters on phones here. */
   #hero .hero-photo img { object-position: 40% 100%; }
+  /* "Desliza" at the bottom of the screen, centred, as on phones and wide screens (in
+     the flow it fell under the date, over the faces). The veil is --veil-h (64%) of
+     the stage, hence the division. */
+  .veil-sheet .hero-content,
+  .veil-sheet .card-back-content { position: static; }   /* .veil-sheet: the plain .hero-content rule comes later in this file */
+  .veil-sheet .scroll-indicator {
+    position: absolute;
+    left: 50%;
+    top: calc(100% / 0.64 - 56px);
+    transform: translateX(-50%);
+    opacity: calc(1 - var(--veil-p, 0) * 5);
+  }
+  .card-back .veil-sheet .scroll-indicator { top: calc(100% / 0.64 - 56px * var(--s)); }
 }
 
-/* Every screen: the lettering sits at the top, over the rock of hero-mobile.jpg,
-   so it clears the faces */
-.hero-veil .veil-sheet { align-items: flex-start; }
+/* Portrait (phones and tablets): the lettering sits at the top, over the
+   mountains of hero-mobile.jpg, so it clears the faces */
+@media (max-width: 768px), (orientation: portrait) {
+  .hero-veil .veil-sheet { align-items: flex-start; }
+}
 
-/* Wide screens: the same hero as on a phone. The photo is vertical, so it is shown whole,
-   as tall as the screen and centred, and the space at its sides is a blurred, darker copy
-   of itself. The card back repeats it (two pseudo-elements, since a background cannot blur). */
+/* Wide screens: the canyon photo fills the whole width, so only a band of its height
+   shows; the band is taken low (object-position 96%), with the couple from their
+   heads to their feet and a little of the sand cut off at the bottom («Frase» takes
+   that into account). The letters go centred at the top, over the rock, with the
+   shade coming down from there (as on phones). */
 @media (min-width: 769px) and (orientation: landscape) {
-  .hero-photo::before,
-  .card-back::before {
-    content: "";
+  :root { --veil-h: 100%; }
+  /* the bottom of the screen is always at 93.6% of the photo's height, flush with the
+     bottom of the lowest shoe, whatever the screen's shape: the photo is as wide as the
+     stage (100cqw) and 133.33cqw tall, so its top goes at 100svh - 0.936 x 133.33cqw.
+     «Frase» goes on from exactly that row (its --sh is the 6.4% left below). */
+  .hero-photo img { object-position: 50% 88%; object-position: 50% calc(100svh - 124.8cqw); }   /* 0.936 x 133.33cqw */
+  .card-back { background-position: 50% 88%; }
+  /* "Desliza" at the bottom of the screen, centred; it fades as the page moves on */
+  .veil-sheet .hero-content,
+  .veil-sheet .card-back-content { position: static; }   /* .veil-sheet: the plain .hero-content rule comes later in this file */
+  .veil-sheet .scroll-indicator {
     position: absolute;
-    inset: calc(-60px * var(--s, 1));
-    background: url('../assets/hero-mobile.jpg?v=202611182322-bd384c6') 50% 50% / cover no-repeat;
-    filter: blur(calc(30px * var(--s, 1))) brightness(0.72);
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    opacity: calc(1 - var(--veil-p, 0) * 5);
   }
-  #hero .hero-photo img {
-    position: relative;
-    object-fit: contain;
-    object-position: 50% 50%;
+  .card-back .veil-sheet .scroll-indicator { bottom: calc(14px * var(--s)); }
+  .hero-veil .veil-sheet {
+    align-items: flex-start;
+    padding-top: 6vh;
+    background: linear-gradient(180deg, rgba(28, 26, 20, 0.5) 0%, rgba(28, 26, 20, 0.28) 28%, rgba(28, 26, 20, 0) 50%);
   }
-  .card-back { background-image: none; }
-  .card-back::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url('../assets/hero-mobile.jpg?v=202611182322-bd384c6') 50% 50% / contain no-repeat;
-  }
-  /* the lettering keeps the phone's proportions: as wide as a phone screen of this height,
-     so the names break in two lines over the rock above the couple */
-  .hero-veil .veil-sheet .hero-content { max-width: 62svh; }
-  .card-back .card-back-content { max-width: calc(62svh * var(--s)); }
-  #hero .hero-title { font-size: min(6.6svh, 7.5rem); }   /* #hero: the base size is set further down */
-  .hero-title .nowrap { display: block; }   /* always two lines, also while the card grows */
-  .card-back .hero-title { font-size: calc(min(6.6svh, 7.5rem) * var(--s)); }
+  .card-back .hero-veil .veil-sheet { padding-top: calc(6vh * var(--s)); }
 }
 
 .veil-sheet {
@@ -1082,18 +1205,14 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  /* bright, a little bigger and bolder, with a dark halo so it reads over the sand and the shoes */
   color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  /* a soft dark halo so it reads over the light parts of the photo */
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 12px rgba(0, 0, 0, 0.45);
-}
-
-.scroll-indicator .chevron {
-  border-width: 0 2px 2px 0;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+  text-shadow: 0 1px 2px rgba(30, 16, 8, 0.8), 0 0 10px rgba(30, 16, 8, 0.65), 0 0 22px rgba(30, 16, 8, 0.45);
+  filter: drop-shadow(0 0 6px rgba(30, 16, 8, 0.5));
 }
 
 .scroll-indicator:hover {
@@ -1101,17 +1220,32 @@ button {
 }
 
 .chevron {
-  width: 10px;
-  height: 10px;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
+  width: 13px;
+  height: 13px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
   animation: nudge 2.4s ease-in-out infinite;
 }
 
 @keyframes nudge {
   0%, 100% { transform: translateY(0) rotate(45deg); }
-  50% { transform: translateY(6px) rotate(45deg); }
+  50% { transform: translateY(12px) rotate(45deg); }
+}
+
+/* the arrow moves further and quicker, and the word bobs with it a little */
+.scroll-indicator .chevron { animation-duration: 1.6s; }
+.scroll-indicator > span:not(.chevron) {
+  display: inline-block;
+  animation: nudge-word 1.6s ease-in-out infinite;
+}
+@keyframes nudge-word {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator .chevron,
+  .scroll-indicator > span:not(.chevron) { animation: none; }
 }
 
 /* ========================================================
@@ -1229,9 +1363,8 @@ button {
   height: 21cqw;
   margin: 0;
   font-family: var(--font-hand);
-  font-size: 0.9rem;
-  font-size: 8.6cqw;
-  white-space: nowrap;   /* "Copenhague" stays on one line */
+  font-size: 0.72rem;
+  font-size: 6.4cqw;
   color: var(--ink-soft);
 }
 
@@ -1262,10 +1395,9 @@ button {
 .hfoto-city {
   margin: 0 0 4cqw;
   font-family: var(--font-script);
-  font-size: 2.6rem;
-  font-size: 19cqw;
+  font-size: 2rem;
+  font-size: 15cqw;
   line-height: 1;
-  white-space: nowrap;   /* "Copenhague" stays on one line */
   color: var(--olive-deep);
 }
 
@@ -1369,6 +1501,9 @@ button {
   padding: 68px 0 64px;
 }
 
+/* The countdown's colour is the one chosen in the editor's «Secciones» tab (css/editor.css),
+   like any other section, with the paper texture every section gets (.section above). */
+
 .countdown-grid {
   display: flex;
   justify-content: center;
@@ -1404,69 +1539,633 @@ button {
   margin-top: 8px;
 }
 
+/* «Paseo»: two little figures, Pablo and Meri, walk along the bottom of the countdown, the groom
+   from the left and the bride from the right, and kiss in the middle (index.html #paseo, js/script.js 10e).
+   The rules without .is-waiting / .is-on are the final pose (the kiss), so guests without
+   JavaScript or with reduced motion see them already together. While waiting they stand off
+   screen; .is-on plays the walk: --n steps cycles of --ciclo (set by the script from the width,
+   so the feet do not slide), then the legs settle and they lean in.
+   The bottom padding makes room for them (it beats the editor's spacing for this section). */
+#main-content #countdown {
+  --paseo-h: clamp(57px, 14.3vw, 77px);   /* 1.3 times the first size */
+  padding-bottom: calc(var(--paseo-h) + 40px);
+}
+.paseo {
+  --ciclo: 0.84s;
+  --n: 6;
+  --from: -50vw;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13px;
+  height: calc(var(--paseo-h, 100px) + 8px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.paseo-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* the fireworks when they meet (js/script.js, paseoFuegos): a canvas over the whole section */
+.fuegos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.paseo-fig {
+  position: absolute;
+  bottom: 0;
+  width: calc(var(--paseo-h, 100px) / 2);
+  height: var(--paseo-h, 100px);
+}
+.paseo-fig svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(40, 46, 20, 0.22));
+}
+.paseo-sombra { fill: rgba(45, 55, 25, 0.22); }
+/* he is drawn over her, so his hand shows on her waist and her arm goes round behind his neck */
+.paseo-novio { right: 50%; z-index: 2; transform: translateX(25%); }
+.paseo-novia { left: 50%; transform: translateX(-25%); }
+.paseo-novia svg { transform: scaleX(-1); }   /* the same drawing faces +x; she walks the other way */
+
+/* the kiss, as it stays: a passionate one. Both lean in, he tips his head down and she lifts
+   hers until they meet; he holds her waist with both arms, she has both arms round his neck
+   (the bouquet too) and her heel up behind (angles worked out from the joints and the 25%) */
+.paseo-novio .torso { transform: rotate(9deg); }
+.paseo-novio .cabeza { transform: rotate(12deg); }
+.paseo-novio .brazo-a,
+.paseo-novio .brazo-b { transform: rotate(-42deg); }
+.paseo-novio .brazo-a .antebrazo,
+.paseo-novio .brazo-b .antebrazo { transform: rotate(-39deg); }
+.paseo-novia .torso { transform: rotate(7deg); }
+.paseo-novia .cabeza { transform: rotate(-10deg); }
+.paseo-novia .brazo-a,
+.paseo-novia .brazo-b { transform: rotate(-63deg); }
+.paseo-novia .brazo-a .antebrazo,
+.paseo-novia .brazo-b .antebrazo { transform: rotate(-63deg); }
+.paseo-novia .pierna-b .muslo { transform: rotate(8deg); }
+.paseo-novia .pierna-b .espinilla { transform: rotate(55deg); }   /* the heel up behind her long dress */
+
+/* waiting off screen, standing straight */
+.paseo.is-waiting .paseo-novio { transform: translateX(var(--from)); }
+.paseo.is-waiting .paseo-novia { transform: translateX(calc(var(--from) * -1)); }
+.paseo.is-waiting .torso,
+.paseo.is-waiting .cabeza,
+.paseo.is-waiting .brazo-a,
+.paseo.is-waiting .brazo-b,
+.paseo.is-waiting .antebrazo,
+.paseo.is-waiting .muslo,
+.paseo.is-waiting .espinilla { transform: none; }
+
+/* the walk: pierna-a / brazo-b go together, half a cycle away from pierna-b / brazo-a */
+.paseo.is-on {
+  --t: calc(var(--n) * var(--ciclo));   /* walking time */
+  --k: calc(var(--t) - 0.5s);           /* the kiss starts during the last step, so they never stop */
+}
+/* they come dancing disco, both doing the same short routine (a few lively moves, each with
+   time enough). Shares of the way:
+   profile: arms up 0-4%, a twirl with the arms out 4-16% that ends facing us (13%) · FRONT:
+   the point move x2 16-46% (the right arm up to the side and down across, the other hand on
+   the hip) · BACK (48%): both arms up, swaying from side to side twice · profile (81%): arms
+   up, waving, and into the kiss.
+   Profile, front and back are three drawings in each figure (.salto, .frente, .espalda); the
+   figure narrows for a moment when one is swapped for the other, so it reads as a turn.
+   All the way: little hops, knees up, the body rocking to the beat. */
+.paseo .frente,
+.paseo .espalda { opacity: 0; }
+.paseo.is-on .salto { animation: pz-ver-perfil var(--t) linear both; }
+.paseo.is-on .frente { animation: pz-ver-frente var(--t) linear both; }
+.paseo.is-on .espalda { animation: pz-ver-espalda var(--t) linear both; }
+.paseo.is-on .fb-brazo-i { animation: pz-fb-i var(--t) ease-in-out both; }
+.paseo.is-on .fb-brazo-d { animation: pz-fb-d var(--t) ease-in-out both; }
+.paseo.is-on .fb-cuerpo { animation: pz-fb-cadera var(--t) ease-in-out both; }
+.paseo.is-on .paseo-novio { animation: pz-novio var(--t) linear both; }
+.paseo.is-on .paseo-novia { animation: pz-novia var(--t) linear both; }
+.paseo.is-on .paseo-novio svg { animation: pz-vueltas-novio var(--t) ease-in-out both; }
+.paseo.is-on .paseo-novia svg { animation: pz-vueltas-novia var(--t) ease-in-out both; }
+.paseo.is-on .cuerpo { animation: pz-bote calc(var(--ciclo) / 2) ease-out calc(var(--n) * 2); }
+.paseo.is-on .falda { animation: pz-falda var(--ciclo) ease-in-out var(--n); }
+.paseo.is-on .velo { animation: pz-velo calc(var(--ciclo) / 2) ease-in-out calc(var(--n) * 2); }
+.paseo.is-on .pierna-a .muslo {
+  --r0: -22deg;
+  animation: pz-muslo-a var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+.paseo.is-on .pierna-a .espinilla { animation: pz-espinilla-a var(--ciclo) linear var(--n) forwards; }
+.paseo.is-on .pierna-b .muslo {
+  --r0: 20deg;
+  animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+.paseo.is-on .pierna-b .espinilla {
+  --r0: 10deg;
+  animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards;
+}
+/* the arms follow the routine over the whole way (one run of --t), then reach for each other */
+.paseo.is-on .brazo-a { animation: pz-brazo-a var(--t) ease-in-out forwards; }
+.paseo.is-on .brazo-a .antebrazo { animation: pz-ante-a var(--t) ease-in-out forwards; }
+.paseo.is-on .brazo-b { animation: pz-brazo-b var(--t) ease-in-out forwards; }
+.paseo.is-on .brazo-b .antebrazo { animation: pz-ante-b var(--t) ease-in-out forwards; }
+
+/* the kiss, in one go with the dance: the arms reach out during the last steps (pz-hacia starts
+   from wherever the routine is), they lean in as they arrive, and the heads meet; then she
+   lifts her heel */
+.paseo.is-on .torso { --b0: 0deg; animation: pz-beso 0.9s ease-in-out calc(var(--k) + 0.25s) both, pz-baile var(--ciclo) ease-in-out var(--n); }
+.paseo.is-on .paseo-novio .torso { --b1: 9deg; }
+.paseo.is-on .paseo-novia .torso { --b1: 7deg; }
+.paseo.is-on .cabeza { --b0: 0deg; animation: pz-beso 0.8s ease-in-out calc(var(--k) + 0.75s) both; }
+.paseo.is-on .paseo-novio .cabeza { --b1: 12deg; }
+.paseo.is-on .paseo-novia .cabeza { --b1: -10deg; }
+.paseo.is-on .paseo-novio .brazo-a,
+.paseo.is-on .paseo-novio .brazo-b { --b1: -42deg; }
+.paseo.is-on .paseo-novio .antebrazo { --b1: -39deg; }
+.paseo.is-on .paseo-novia .brazo-a,
+.paseo.is-on .paseo-novia .brazo-b,
+.paseo.is-on .paseo-novia .antebrazo { --b1: -63deg; }
+.paseo.is-on .paseo-novio .brazo-a,
+.paseo.is-on .paseo-novia .brazo-a { animation: pz-brazo-a var(--t) ease-in-out forwards, pz-hacia 0.8s ease-in-out var(--k) forwards; }
+.paseo.is-on .paseo-novio .brazo-b,
+.paseo.is-on .paseo-novia .brazo-b { animation: pz-brazo-b var(--t) ease-in-out forwards, pz-hacia 0.8s ease-in-out var(--k) forwards; }
+.paseo.is-on .paseo-novio .brazo-a .antebrazo,
+.paseo.is-on .paseo-novia .brazo-a .antebrazo { animation: pz-ante-a var(--t) ease-in-out forwards, pz-hacia 0.8s ease-in-out var(--k) forwards; }
+.paseo.is-on .paseo-novio .brazo-b .antebrazo,
+.paseo.is-on .paseo-novia .brazo-b .antebrazo { animation: pz-ante-b var(--t) ease-in-out forwards, pz-hacia 0.8s ease-in-out var(--k) forwards; }
+.paseo.is-on .paseo-novia .pierna-b .muslo {
+  --b1: 8deg;
+  animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.6s ease-out calc(var(--t) + 0.4s) forwards;
+}
+.paseo.is-on .paseo-novia .pierna-b .espinilla {
+  --b1: 55deg;
+  animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.3s ease-out var(--t) forwards, pz-hacia 0.6s ease-out calc(var(--t) + 0.4s) forwards;
+}
+
+/* the twirl (4-16%, which swaps to the front view at 13% when the figure is narrowest) and
+   the narrowings where the drawing is swapped (to the back 48%, to profile 81%) */
+@keyframes pz-vueltas-novio {
+  0%, 4% { transform: scaleX(1); } 10% { transform: scaleX(-1); } 16% { transform: scaleX(1); }
+  47.25% { transform: scaleX(1); } 48% { transform: scaleX(0.1); } 48.75% { transform: scaleX(1); }
+  80.25% { transform: scaleX(1); } 81% { transform: scaleX(0.1); } 81.75%, 100% { transform: scaleX(1); }
+}
+@keyframes pz-vueltas-novia {
+  0%, 4% { transform: scaleX(-1); } 10% { transform: scaleX(1); } 16% { transform: scaleX(-1); }
+  47.25% { transform: scaleX(-1); } 48% { transform: scaleX(-0.1); } 48.75% { transform: scaleX(-1); }
+  80.25% { transform: scaleX(-1); } 81% { transform: scaleX(-0.1); } 81.75%, 100% { transform: scaleX(-1); }
+}
+@keyframes pz-ver-perfil { 0%, 12.95% { opacity: 1; } 13%, 80.95% { opacity: 0; } 81%, 100% { opacity: 1; } }
+@keyframes pz-ver-frente { 0%, 12.95% { opacity: 0; } 13%, 47.95% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes pz-ver-espalda { 0%, 47.95% { opacity: 0; } 48%, 80.95% { opacity: 1; } 81%, 100% { opacity: 0; } }
+/* front and back: the point move facing us (fb-brazo-d up to the side at -135 and down across
+   at 30, fb-brazo-i out at the hip at 25), and with their backs to us both arms up, swaying
+   together from one side to the other, the hips answering (165 / -165 = up in a narrow V;
+   +30 = leaning to the right) */
+@keyframes pz-fb-i {
+  0%, 15.5% { transform: rotate(165deg); } 16%, 38.5% { transform: rotate(25deg); } 46%, 49% { transform: rotate(165deg); }
+  56% { transform: rotate(195deg); } 63% { transform: rotate(135deg); } 70% { transform: rotate(195deg); } 77% { transform: rotate(135deg); }
+  79%, 100% { transform: rotate(165deg); }
+}
+@keyframes pz-fb-d {
+  0%, 15.5% { transform: rotate(-165deg); }
+  16% { transform: rotate(-135deg); } 23.5% { transform: rotate(30deg); } 31% { transform: rotate(-135deg); } 38.5% { transform: rotate(30deg); }
+  46%, 49% { transform: rotate(-165deg); }
+  56% { transform: rotate(-135deg); } 63% { transform: rotate(-195deg); } 70% { transform: rotate(-135deg); } 77% { transform: rotate(-195deg); }
+  79%, 100% { transform: rotate(-165deg); }
+}
+@keyframes pz-fb-cadera {
+  0%, 15.5% { transform: rotate(0deg); }
+  16% { transform: rotate(4deg); } 23.5% { transform: rotate(-4deg); } 31% { transform: rotate(4deg); } 38.5% { transform: rotate(-4deg); }
+  46%, 49% { transform: rotate(0deg); }
+  56% { transform: rotate(-4deg); } 63% { transform: rotate(4deg); } 70% { transform: rotate(-4deg); } 77% { transform: rotate(4deg); }
+  79%, 100% { transform: rotate(0deg); }
+}
+/* the arms in profile (hidden while they face us or turn their backs). Negative = forward and
+   up; brazo-a is the near arm, brazo-b the far one. Arms up: waving in turn. Twirls: arms
+   out, one ahead and the other behind, nearly straight. */
+@keyframes pz-brazo-a {
+  0% { transform: rotate(-140deg); } 2% { transform: rotate(-110deg); }
+  4% { transform: rotate(-90deg); } 7% { transform: rotate(-85deg); } 10% { transform: rotate(-90deg); } 13% { transform: rotate(-85deg); }
+  14%, 81% { transform: rotate(-140deg); }
+  85% { transform: rotate(-110deg); } 89% { transform: rotate(-140deg); } 93% { transform: rotate(-115deg); } 97% { transform: rotate(-140deg); } 100% { transform: rotate(-115deg); }
+}
+@keyframes pz-brazo-b {
+  0% { transform: rotate(-100deg); } 2% { transform: rotate(-140deg); }
+  4% { transform: rotate(85deg); } 7% { transform: rotate(95deg); } 10% { transform: rotate(85deg); } 13% { transform: rotate(92deg); }
+  14%, 81% { transform: rotate(-110deg); }
+  85% { transform: rotate(-140deg); } 89% { transform: rotate(-110deg); } 93% { transform: rotate(-140deg); } 97% { transform: rotate(-110deg); } 100% { transform: rotate(-140deg); }
+}
+@keyframes pz-ante-a {
+  0% { transform: rotate(-20deg); } 2% { transform: rotate(-45deg); }
+  4%, 13% { transform: rotate(-6deg); }
+  14%, 81% { transform: rotate(-20deg); }
+  85% { transform: rotate(-45deg); } 89% { transform: rotate(-20deg); } 93% { transform: rotate(-45deg); } 97% { transform: rotate(-20deg); } 100% { transform: rotate(-45deg); }
+}
+@keyframes pz-ante-b {
+  0% { transform: rotate(-45deg); } 2% { transform: rotate(-20deg); }
+  4%, 13% { transform: rotate(-6deg); }
+  14%, 81% { transform: rotate(-45deg); }
+  85% { transform: rotate(-20deg); } 89% { transform: rotate(-45deg); } 93% { transform: rotate(-20deg); } 97% { transform: rotate(-45deg); } 100% { transform: rotate(-20deg); }
+}
+@keyframes pz-novio { from { transform: translateX(var(--from)); } to { transform: translateX(25%); } }
+@keyframes pz-novia { from { transform: translateX(calc(var(--from) * -1)); } to { transform: translateX(-25%); } }
+@keyframes pz-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }   /* a hop on every step */
+@keyframes pz-baile { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(9deg); } 75% { transform: rotate(-9deg); } }
+@keyframes pz-falda { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
+@keyframes pz-velo { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-8deg); } }
+@keyframes pz-muslo-a {
+  0% { transform: rotate(-22deg); }
+  50% { transform: rotate(20deg); }
+  75% { transform: rotate(-36deg); }   /* knee up */
+  100% { transform: rotate(-22deg); }
+}
+@keyframes pz-muslo-b {
+  0% { transform: rotate(20deg); }
+  25% { transform: rotate(-36deg); }
+  50% { transform: rotate(-22deg); }
+  100% { transform: rotate(20deg); }
+}
+@keyframes pz-espinilla-a {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(4deg); }
+  50% { transform: rotate(10deg); }
+  70% { transform: rotate(70deg); }
+  86% { transform: rotate(20deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes pz-espinilla-b {
+  0% { transform: rotate(10deg); }
+  20% { transform: rotate(70deg); }
+  36% { transform: rotate(20deg); }
+  50% { transform: rotate(0deg); }
+  90% { transform: rotate(4deg); }
+  100% { transform: rotate(10deg); }
+}
+@keyframes pz-reposo { from { transform: rotate(var(--r0, 0deg)); } to { transform: rotate(var(--r1, 0deg)); } }
+@keyframes pz-beso { from { transform: rotate(var(--b0, 0deg)); } to { transform: rotate(var(--b1, 0deg)); } }
+@keyframes pz-hacia { to { transform: rotate(var(--b1, 0deg)); } }   /* no start: it blends from the swing */
+
+/* The falling flowers of «Dónde y cuándo» (js/script.js 14): a canvas over the whole section,
+   in front of its content (taps go through: pointer-events none). */
+.arena-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.arena-canvas.flores-lluvia { z-index: -1; }   /* behind the drawings and the text (the section isolates, so still over its background) */
+#locations { isolation: isolate; }   /* the falling flowers stay inside «Dónde y cuándo» */
+
 /* ========================================================
    WHERE & WHEN
 ======================================================== */
+/* The date under the heading, then the two venues: one under the other on phones, side by
+   side on wider screens */
+.locations-date {
+  font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+  color: var(--ink);
+  margin: -6px auto 36px;
+}
+
 .locations-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px 24px;
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: 52px;
 }
 
 .location {
   text-align: center;
 }
 
-/* The two venues share their rows (drawing, time, name, address, link), so the
-   names start at the same height and both "Ver en el mapa" links line up; the
-   shorter address takes the extra space. Older browsers keep the plain columns. */
-@supports (grid-template-rows: subgrid) {
-  .location {
-    display: grid;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    align-content: start;
+/* Desktop: church and reception in two columns, in a wider column than the usual narrow one.
+   They share their rows (drawing, time, name, address, link), so the names start at the
+   same height and both "Ver en el mapa" links line up; the shorter address takes the extra
+   space. Browsers without subgrid keep the plain columns. */
+@media (min-width: 769px) {
+  #locations .container.narrow { max-width: 980px; }
+  .locations-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 56px;
+    align-items: start;
   }
-  .location > .location-art { grid-row: 1; }
-  .location > .hand-label { grid-row: 2; }
-  .location > .location-name { grid-row: 3; }
-  .location > .location-address { grid-row: 4; align-self: center; }
-  .location > .text-link { grid-row: 5; justify-self: center; align-self: start; }
+  @supports (grid-template-rows: subgrid) {
+    .location {
+      display: grid;
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+    .location > .location-art { grid-row: 1; justify-self: center; align-self: end; }
+    .location > .hand-label { grid-row: 2; }
+    .location > .location-name { grid-row: 3; }
+    .location > .location-address { grid-row: 4; align-self: center; }
+    .location > .text-link { grid-row: 5; justify-self: center; align-self: start; }
+  }
 }
 
-/* Both drawings sit in a round medallion like the stops of the bus map: a plain
-   paper disc with no ring, the engraving reaching its edge */
+/* Both drawings share one box height and rest on its bottom edge, so the labels line up */
 .location-art {
   display: block;
-  box-sizing: border-box;
-  width: clamp(132px, 36vw, 210px);
-  aspect-ratio: 1;
-  height: auto;
-  border-radius: 50%;
-  background: var(--paper);
-  object-fit: cover;
-  object-position: center 38%;
+  width: 100%;
+  height: clamp(150px, 40vw, 230px);
+  object-fit: contain;
+  object-position: center bottom;
   margin: 0 auto 18px;
 }
 
-/* Wide drawing: crop the sides, keeping the house centred */
-.location-art-cover {
-  object-position: 52% center;
+/* The church (a line drawing, 528 x 640, drawn whole and centred by "contain", so
+   its width is 0.825 of the box height --h): a faint white sheet behind it, cut to
+   the outline of the building (wings, pediment and cross) with a small margin.
+   Each x is the middle of the box plus a share of --h, so the cut follows the
+   drawing at any width. */
+.location-art:not(.location-art-cover):not(.location-art-acuarela) {
+  --h: clamp(150px, 40vw, 230px);
+  background: rgba(255, 255, 255, 0.3);
+  clip-path: polygon(
+    calc(50% - 0.437 * var(--h)) 100%,
+    calc(50% - 0.437 * var(--h)) 22%,
+    calc(50% - 0.239 * var(--h)) 22%,
+    calc(50% - 0.239 * var(--h)) 17%,
+    calc(50% - 0.206 * var(--h)) 11%,
+    calc(50% - 0.083 * var(--h)) 7%,
+    calc(50% - 0.041 * var(--h)) 6%,
+    calc(50% - 0.041 * var(--h)) 0%,
+    calc(50% + 0.008 * var(--h)) 0%,
+    calc(50% + 0.008 * var(--h)) 6%,
+    calc(50% + 0.050 * var(--h)) 7%,
+    calc(50% + 0.182 * var(--h)) 11%,
+    calc(50% + 0.215 * var(--h)) 17%,
+    calc(50% + 0.215 * var(--h)) 22%,
+    calc(50% + 0.437 * var(--h)) 22%,
+    calc(50% + 0.437 * var(--h)) 100%
+  );
 }
+
+/* Wide drawing: fill the box height and crop the sides, keeping the house centred */
+.location-art-cover {
+  object-fit: cover;
+  object-position: 52% bottom;
+  /* a square picture: rounded into a soft oval, with a faint white rim */
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 42%;
+}
+
+/* Watercolours (assets/acuarela-*.webp): they bring their own torn, painted edge,
+   so they are drawn whole, a little taller, with no sheet, rim or cut behind them */
+.location-art-acuarela {
+  height: clamp(200px, 60vw, 300px);
+}
+
+/* «Guiris»: the bride and groom at the map's title, in their wedding clothes, finding their
+   way with a street map (index.html, .mapa-titulo; they were tourists in jeans at first). A loop
+   of 18 s along the title's row, starting at the left: they look at the map he holds and
+   around; they walk to the right end (in front of the title), where he points further on;
+   they look around and walk back, and at the left end she points the other way.
+   The whole row is mirrored (scaleX(-1) on .guiris): the rules below are written as if they
+   started at the right, so «left» in them is right on screen.
+   Each figure has two drawings: .gz-frente standing (a look to one side is the face sliding
+   over the head) and .gz-perfil walking, turned round by .guiri-giro for the way back. The row
+   is at most 520 px wide so the walk keeps its pace and one step cycle (1 s) covers about the
+   figure's height. They walk at the same time, so they keep their distance (--d could delay
+   one of them). With reduced motion they stand at the start looking at the map. */
+.mapa-titulo {
+  position: relative;
+  margin-bottom: 28px;
+}
+.mapa-titulo .h-script {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+}
+.guiris {
+  --gh: clamp(60px, 16vw, 86px);
+  position: absolute;
+  left: 50%;
+  bottom: 0.1em;
+  width: min(100%, 520px);
+  height: var(--gh);
+  transform: translateX(-50%) scaleX(-1);
+  container-type: inline-size;
+  pointer-events: none;
+}
+.guiri {
+  --d: 0s;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--gh) / 2);
+  height: var(--gh);
+  transform: translateX(var(--b));
+}
+.guiri-el { --a: calc(var(--gh) * 0.3); --b: calc(100cqw - var(--gh) * 1.16); }
+.guiri-ella { --a: calc(var(--gh) * 0.72); --b: calc(100cqw - var(--gh) * 0.74); }
+.guiri-giro { width: 100%; height: 100%; }
+.guiri svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgba(40, 46, 20, 0.22));
+}
+.guiri .gz-perfil { opacity: 0; }
+.guiri .gz-senala { opacity: 0; }
+.guiri-el .guiri-cara { transform: translate(0, 2.2px); }
+.guiri-ella .guiri-cara { transform: translate(-2.6px, 1.8px); }
+.guiri-ella .guiri-cabeza { transform: rotate(-7deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .guiri { animation: gz-ruta 18s linear var(--d) infinite both; }
+  .guiri-giro { animation: gz-giro 18s linear var(--d) infinite both; }
+  .guiri .gz-perfil { animation: gz-ver-perfil 18s linear var(--d) infinite both; }
+  .guiri .gz-frente { animation: gz-ver-frente 18s linear var(--d) infinite both; }
+  .guiri-el .guiri-cara { animation: gz-cara-el 18s ease-in-out var(--d) infinite both; }
+  .guiri-el .guiri-plano { animation: gz-plano 2.6s ease-in-out infinite alternate; }
+  .guiri-ella .guiri-cara { animation: gz-cara-ella 18s ease-in-out var(--d) infinite both; }
+  .guiri-ella .guiri-cabeza { animation: gz-cabeza-ella 18s ease-in-out var(--d) infinite both; }
+  .guiri-ella .guiri-brazo { animation: gz-brazo 18s ease-in-out var(--d) infinite both; }
+  .guiri-el .gz-senala { animation: gz-senala 18s ease-in-out var(--d) infinite both; }
+  .guiri-el .gz-sujeta { animation: gz-sujeta 18s linear var(--d) infinite both; }
+  .guiri .gz-falda { animation: pz-falda 1s ease-in-out infinite; }
+  .guiri .gz-velo { animation: pz-velo 0.5s ease-in-out infinite; }
+  /* the steps: leg a and arm b together, half a cycle away from leg b and arm a */
+  .guiri .gz-bote { animation: gz-bote 0.5s ease-out infinite; }
+  .guiri .gz-muslo.gz-a { animation: gz-muslo 1s ease-in-out infinite; }
+  .guiri .gz-muslo.gz-b { animation: gz-muslo 1s ease-in-out -0.5s infinite; }
+  .guiri .gz-a .gz-espinilla { animation: gz-espinilla 1s linear infinite; }
+  .guiri .gz-b .gz-espinilla { animation: gz-espinilla 1s linear -0.5s infinite; }
+  .guiri .gz-brazo-s.gz-a { animation: gz-braceo 1s ease-in-out -0.5s infinite; }
+  .guiri .gz-brazo-s.gz-b { animation: gz-braceo 1s ease-in-out infinite; }
+}
+/* right end 0-14% · walk left 14-40% · left end 40-56% · walk right 56-82% · right end */
+@keyframes gz-ruta {
+  0%, 14% { transform: translateX(var(--b)); }
+  40%, 56% { transform: translateX(var(--a)); }
+  82%, 100% { transform: translateX(var(--b)); }
+}
+@keyframes gz-giro {
+  0%, 13.99% { transform: scaleX(1); }
+  14%, 40% { transform: scaleX(-1); }
+  40.01%, 100% { transform: scaleX(1); }
+}
+@keyframes gz-ver-perfil {
+  0%, 13.99% { opacity: 0; } 14%, 40% { opacity: 1; } 40.01%, 55.99% { opacity: 0; }
+  56%, 82% { opacity: 1; } 82.01%, 100% { opacity: 0; }
+}
+@keyframes gz-ver-frente {
+  0%, 13.99% { opacity: 1; } 14%, 40% { opacity: 0; } 40.01%, 55.99% { opacity: 1; }
+  56%, 82% { opacity: 0; } 82.01%, 100% { opacity: 1; }
+}
+/* he: map, a look to the left · (walks) · points to the left and looks there, map · (walks) ·
+   right, left, map */
+@keyframes gz-cara-el {
+  0%, 6% { transform: translate(0, 2.2px); }
+  9%, 52% { transform: translate(-3.2px, 0); }
+  55%, 82% { transform: translate(0, 2.2px); }
+  85%, 89% { transform: translate(3.2px, 0); }
+  92%, 94% { transform: translate(-3.2px, 0); }
+  97%, 100% { transform: translate(0, 2.2px); }
+}
+/* his pointing arm takes the place of the one on the map while he points */
+@keyframes gz-senala {
+  0%, 41.99% { opacity: 0; transform: rotate(25deg); }
+  42% { opacity: 1; transform: rotate(25deg); }
+  44.5% { transform: rotate(88deg); }
+  46.5% { transform: rotate(78deg); }
+  48.5% { transform: rotate(88deg); }
+  50.5% { transform: rotate(80deg); }
+  53% { opacity: 1; transform: rotate(25deg); }
+  53.01%, 100% { opacity: 0; transform: rotate(25deg); }
+}
+@keyframes gz-sujeta {
+  0%, 41.99% { opacity: 1; } 42%, 53% { opacity: 0; } 53.01%, 100% { opacity: 1; }
+}
+@keyframes gz-plano { from { transform: rotate(-3deg); } to { transform: rotate(3deg) translateY(0.8px); } }
+/* she: his map, a look to the left · (walks) · a look to the right, then where he points,
+   his map · (walks) · points to the right and looks there, his map */
+@keyframes gz-cara-ella {
+  0%, 6% { transform: translate(-2.6px, 1.8px); }
+  9%, 40% { transform: translate(-3px, 0); }
+  41.500%, 43% { transform: translate(3px, 0); }
+  45.500%, 52% { transform: translate(-3px, 0); }
+  55%, 82% { transform: translate(-2.6px, 1.8px); }
+  85%, 92% { transform: translate(3px, -0.3px); }
+  96%, 100% { transform: translate(-2.6px, 1.8px); }
+}
+@keyframes gz-cabeza-ella {
+  0%, 6% { transform: rotate(-7deg); }
+  9%, 52% { transform: rotate(0deg); }
+  55%, 82% { transform: rotate(-7deg); }
+  85%, 92% { transform: rotate(5deg); }
+  96%, 100% { transform: rotate(-7deg); }
+}
+@keyframes gz-brazo {
+  0%, 83% { transform: rotate(0deg); }
+  86% { transform: rotate(-88deg); }
+  88% { transform: rotate(-78deg); }
+  90% { transform: rotate(-88deg); }
+  92% { transform: rotate(-80deg); }
+  96%, 100% { transform: rotate(0deg); }
+}
+@keyframes gz-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.8px); } }
+@keyframes gz-muslo { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(20deg); } }
+@keyframes gz-espinilla {
+  0% { transform: rotate(0deg); } 30% { transform: rotate(6deg); } 50% { transform: rotate(18deg); }
+  75% { transform: rotate(50deg); } 100% { transform: rotate(0deg); }
+}
+@keyframes gz-braceo { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(22deg); } }
+
+/* «Entrada»: the groom of the countdown («Paseo»), small, walks in from the left along the
+   foot of the church watercolour, turns his back to us at the door and takes a step inside,
+   where he fades (index.html #entra, js/script.js 10f, which copies the figure in, sets --from,
+   --n and adds .is-on each time the foot of the church comes into view).
+   The watercolour is 700 x 922 and rests on the bottom of its box of height --H: the ground
+   is at 88.5% of it, the door at 49.3% of its width, and the door is about 15% of it tall. */
+.location { position: relative; }
+.entra {
+  --H: clamp(200px, 60vw, 300px);       /* the height of .location-art-acuarela */
+  --fh: calc(var(--H) * 0.15);
+  --from: -200px;
+  --n: 6;
+  --ciclo: 0.62s;
+  --t: calc(var(--n) * var(--ciclo));   /* walking time */
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--H) * 0.885 - var(--fh));
+  left: calc(50% - var(--fh) / 4 - var(--H) * 0.005);
+  width: calc(var(--fh) / 2);
+  height: var(--fh);
+  pointer-events: none;
+}
+.entra-fig { width: 100%; height: 100%; opacity: 0; }
+.entra svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 1px 1px rgba(40, 46, 20, 0.25));
+}
+.entra .frente { display: none; }
+.entra .espalda { opacity: 0; }
+.entra .antebrazo { transform: rotate(-14deg); }
+
+.entra.is-on .entra-fig { animation: en-camino var(--t) linear both; }
+/* the turn (the drawing narrows and the profile is swapped for the back), then the step inside */
+.entra.is-on svg { animation: en-giro 0.3s ease-in-out var(--t), en-entrar 1s ease-in calc(var(--t) + 0.4s) forwards; }
+.entra.is-on .salto { animation: en-ocultar 1ms linear calc(var(--t) + 0.15s) forwards; }
+.entra.is-on .espalda { animation: en-mostrar 1ms linear calc(var(--t) + 0.15s) forwards; }
+.entra.is-on .espalda .fb-cuerpo { animation: en-paso 0.5s ease-in-out calc(var(--t) + 0.4s) 2; }
+.entra.is-on .cuerpo { animation: en-bote calc(var(--ciclo) / 2) ease-out calc(var(--n) * 2); }
+.entra.is-on .pierna-a .muslo {
+  --r0: -22deg;
+  animation: pz-muslo-a var(--ciclo) linear var(--n) forwards, pz-reposo 0.25s ease-out var(--t) forwards;
+}
+.entra.is-on .pierna-a .espinilla { animation: pz-espinilla-a var(--ciclo) linear var(--n) forwards; }
+.entra.is-on .pierna-b .muslo {
+  --r0: 20deg;
+  animation: pz-muslo-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.25s ease-out var(--t) forwards;
+}
+.entra.is-on .pierna-b .espinilla {
+  --r0: 10deg;
+  animation: pz-espinilla-b var(--ciclo) linear var(--n) forwards, pz-reposo 0.25s ease-out var(--t) forwards;
+}
+.entra.is-on .brazo-a { animation: en-brazo var(--ciclo) ease-in-out var(--n); }
+.entra.is-on .brazo-b { animation: en-brazo var(--ciclo) ease-in-out calc(var(--ciclo) / -2) var(--n); }
+
+@keyframes en-camino {
+  0% { transform: translateX(var(--from)); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes en-giro { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.1); } }
+@keyframes en-entrar {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translateY(-16%) scale(0.78); opacity: 0; }
+}
+/* the bride comes from the right a second later (the script starts her): the same drawing
+   faces +x, so hers is mirrored all the way */
+.entra-novia svg { transform: scaleX(-1); }
+.entra-novia.is-on svg { animation: en-giro-novia 0.3s ease-in-out var(--t), en-entrar-novia 1s ease-in calc(var(--t) + 0.4s) forwards; }
+.entra.is-on .falda { animation: pz-falda var(--ciclo) ease-in-out var(--n); }
+.entra.is-on .velo { animation: pz-velo calc(var(--ciclo) / 2) ease-in-out calc(var(--n) * 2); }
+@keyframes en-giro-novia { 0%, 100% { transform: scaleX(-1); } 50% { transform: scaleX(-0.1); } }
+@keyframes en-entrar-novia {
+  0% { transform: translateY(0) scale(-1, 1); opacity: 1; }
+  65% { opacity: 1; }
+  100% { transform: translateY(-16%) scale(-0.78, 0.78); opacity: 0; }
+}
+@keyframes en-ocultar { to { opacity: 0; } }
+@keyframes en-mostrar { to { opacity: 1; } }
+@keyframes en-bote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes en-paso { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes en-brazo { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-24deg); } }
 
 .location-name {
   font-size: clamp(1.35rem, 4.6vw, 2rem);
   color: var(--ink);
   margin-bottom: 6px;
   line-height: 1.15;
-}
-
-/* "Ceremonia" / "Convite": bigger than the venue names under them */
-.location > .hand-label {
-  font-size: clamp(1.45rem, 6.2vw, 2.3rem);
-  line-height: 1.6;
 }
 
 .location-address {
@@ -1478,11 +2177,10 @@ button {
 /* ========================================================
    TIMELINE
 ======================================================== */
-/* The route: two columns per stop (drawing, text), sides alternating. Under
-   every stop but the last, a dashed path with an arrow runs from this
-   drawing's column to the next one (the SVG is mirrored on even stops). */
+/* The route: two columns per stop (drawing, text), sides alternating, one stop
+   close under the other with nothing drawn between them (the dashed arrow and the
+   footprints that were tried are in the git history). */
 .ruta {
-  --ruta-path: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90'%3E%3Cpath d='M100 4 C 100 52, 300 34, 300 82' fill='none' stroke='%239b958a' stroke-width='1.6' stroke-dasharray='5 6' stroke-linecap='round'/%3E%3Cpath d='M291 70 L300 84 L309 70' fill='none' stroke='%239b958a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   list-style: none;
   max-width: 620px;
   margin: 12px auto 0;
@@ -1494,25 +2192,12 @@ button {
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 8px 22px;
-  padding-bottom: 96px;
+  padding-bottom: 30px;
 }
 
 .ruta-stop:last-child { padding-bottom: 0; }
 
 .ruta-stop:nth-child(even) .ruta-art { order: 2; }
-
-.ruta-stop:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
-  height: 84px;
-  background: var(--ruta-path) center / 100% 100% no-repeat;
-  pointer-events: none;
-}
-
-.ruta-stop:nth-child(even)::after { transform: scaleX(-1); }
 
 .ruta-art {
   display: flex;
@@ -1526,6 +2211,22 @@ button {
   max-width: 230px;
   height: 190px;
   object-fit: contain;
+}
+
+/* a faint white glow behind each drawing, an oval shaped to the drawing (drawn
+   whole by "contain": the tall church fills the height, the wide ones the width),
+   with a soft edge, so the drawings stand out like the ones in "Dónde y cuándo" */
+.ruta-art img {
+  --glow: rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.22) 62%, rgba(255, 255, 255, 0) 100%;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--glow));
+}
+.ruta-art[data-slot="ruta-ceremonia.png"] img { background: radial-gradient(ellipse 32% 50% at 50% 50%, var(--glow)); }
+.ruta-art[data-slot="ruta-fiesta.png"] img { background: radial-gradient(ellipse 50% 44% at 50% 50%, var(--glow)); }
+
+/* the watercolours need no glow, and a little more room than the pencil drawings */
+.ruta-art-acuarela img {
+  max-width: 260px;
+  background: none;
 }
 
 /* empty drawing slot: dashed frame named after the file it waits for */
@@ -1548,7 +2249,7 @@ button {
 
 .ruta-time {
   display: block;
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 500;
   line-height: 1;
   color: var(--olive-deep);
@@ -1557,21 +2258,18 @@ button {
 
 .ruta-title {
   font-family: var(--font-hand);
-  font-size: 1.45rem;
+  font-size: 1.1rem;
   color: var(--terracotta);
   line-height: 1.6;
   margin: 8px 0 2px;
 }
 
-.ruta-desc { font-size: 1.4rem; line-height: 1.35; }
+.ruta-desc { font-size: 1.1rem; }
 
 @media (max-width: 480px) {
-  .ruta-stop { gap: 6px 14px; padding-bottom: 72px; }
-  .ruta-stop:not(:last-child)::after { height: 64px; }
+  .ruta-stop { gap: 6px 14px; padding-bottom: 22px; }
   .ruta-art img, .ruta-art.is-empty { height: 150px; }
-  .ruta-time { font-size: 2.1rem; }
-  .ruta-title { font-size: 1.3rem; }
-  .ruta-desc { font-size: 1.3rem; }
+  .ruta-time { font-size: 1.6rem; }
 }
 
 /* ========================================================
@@ -1605,12 +2303,6 @@ button {
   font-style: italic;
 }
 
-/* the message's light note goes on its own line under "Déjanos un mensajito" */
-label[for="guest-message"] .optional { display: block; }
-
-/* "Abrir el álbum": much bigger than the other text links */
-#album-link { font-size: 1.9rem; }
-
 .form-control {
   width: 100%;
   padding: 10px 12px;
@@ -1625,7 +2317,7 @@ label[for="guest-message"] .optional { display: block; }
 }
 
 .form-control:focus {
-  border-color: var(--olive-deep);
+  border-color: var(--olive);
   box-shadow: 0 0 0 3px var(--olive-wash);
 }
 
@@ -1824,22 +2516,9 @@ html.rsvp-modal-open { overflow: hidden; }
   color: var(--terracotta-deep);
 }
 
-/* the logo on a white disc, so it shows on any background */
 .rsvp-contact-link .wa-logo {
   flex: none;
-  box-sizing: content-box;
-  padding: 4px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--olive-deep);
-}
-
-/* the inside of the form in the green of the sections; its fields keep their own colour */
-#rsvp .rsvp-form.paper-panel {
-  background-color: var(--olive);
-  /* the same paper grain as the sections, so the green comes out in exactly their tone */
-  background-image: url('../assets/papel.webp?v=20261124b');
-  background-size: 320px 320px;
+  color: var(--olive);
 }
 
 .rsvp-contact-name::after {
@@ -2266,7 +2945,7 @@ html.rsvp-modal-open { overflow: hidden; }
 .btn-mini {
   padding: 6px 14px;
   background: transparent;
-  border: 1px solid var(--olive-deep);
+  border: 1px solid var(--olive);
   color: var(--olive-deep);
   font-size: 0.95rem;
   border-radius: 999px;
@@ -2275,7 +2954,7 @@ html.rsvp-modal-open { overflow: hidden; }
 }
 
 .btn-mini:hover {
-  background: var(--olive-deep);
+  background: var(--olive);
   color: var(--cream-text);
 }
 
@@ -2346,6 +3025,15 @@ html.rsvp-modal-open { overflow: hidden; }
   display: flex;
   flex-direction: column;
   gap: 4px;
+  /* the voted songs sit on a white sheet inside the green box (2026-12-02) */
+  background: #fff;
+  border: 1px solid var(--paper-line);
+  border-radius: 3px;
+  padding: 6px 12px;
+}
+
+.playlist-ranking:empty {
+  display: none;
 }
 
 .pl-row {
@@ -2520,7 +3208,7 @@ html.rsvp-modal-open { overflow: hidden; }
   display: block;
   margin: 16px auto 0;
   padding: 8px 20px;
-  border: 1px solid var(--olive-deep);
+  border: 1px solid var(--olive);
   border-radius: 999px;
   background: transparent;
   color: var(--olive-deep);
@@ -2716,7 +3404,7 @@ html.rsvp-modal-open { overflow: hidden; }
   }
 
   .locations-grid {
-    gap: 24px 16px;
+    gap: 44px;
   }
 
   /* Envelope: as wide as the phone allows */
@@ -2734,30 +3422,28 @@ html.rsvp-modal-open { overflow: hidden; }
   .card-back .hero-location {
     margin-bottom: 0;
   }
-}
 
-/* Every screen: a compact lettering block at the top so it ends above the faces of
-   hero-mobile.jpg, and the scroll hint goes to the bottom of the screen
-   (the veil is --veil-h of the stage, hence the division) */
-.hero-location { margin-bottom: 0; }
-.veil-sheet { padding-top: 40px; }
-.card-back .veil-sheet { padding-top: calc(40px * var(--s)); }
-.hero-content { position: static; padding-top: 8px; }
-.card-back-content { position: static; padding-top: calc(8px * var(--s)); }
-.hero-title { margin-bottom: 10px; }
-.card-back .hero-title { margin-bottom: calc(10px * var(--s)); }
-.hero-date { font-size: 1.25rem; letter-spacing: 1px; }
-.card-back .hero-date { font-size: calc(1.25rem * var(--s)); letter-spacing: calc(1px * var(--s)); }
-.veil-sheet .scroll-indicator {
-  position: absolute;
-  left: 50%;
-  top: calc(100% / 0.64 - 72px);
-  transform: translateX(-50%);
-  opacity: calc(1 - var(--veil-p, 0) * 5);   /* gone before it would slide over the faces */
+  /* Phones: a compact lettering block at the top so it ends above the faces of
+     hero-mobile.jpg, and the scroll hint goes to the bottom of the screen
+     (the veil is --veil-h of the stage, hence the division) */
+  .hero-location { margin-bottom: 0; }
+  .veil-sheet { padding-top: 40px; }
+  .card-back .veil-sheet { padding-top: calc(40px * var(--s)); }
+  .hero-content { position: static; padding-top: 8px; }
+  .card-back-content { position: static; padding-top: calc(8px * var(--s)); }
+  .hero-title { margin-bottom: 10px; }
+  .card-back .hero-title { margin-bottom: calc(10px * var(--s)); }
+  .hero-date { font-size: 1.25rem; letter-spacing: 1px; }
+  .card-back .hero-date { font-size: calc(1.25rem * var(--s)); letter-spacing: calc(1px * var(--s)); }
+  .veil-sheet .scroll-indicator {
+    position: absolute;
+    left: 50%;
+    top: calc(100% / 0.64 - 72px);
+    transform: translateX(-50%);
+    opacity: calc(1 - var(--veil-p, 0) * 5);   /* gone before it would slide over the faces */
+  }
+  .card-back .veil-sheet .scroll-indicator { top: calc(100% / 0.64 - 72px * var(--s)); }
 }
-.card-back .veil-sheet .scroll-indicator { top: calc(100% / 0.64 - 72px * var(--s)); }
-.card-back .hero-location { margin-bottom: 0; }
-
 
 /* ========================================================
    SCROLL REVEAL (js/script.js, 10b): each piece starts faded and a little low, and settles
@@ -2809,7 +3495,12 @@ html.rsvp-modal-open { overflow: hidden; }
   background: var(--paper);
 }
 
+/* The map's own ground, inside the frame: much lighter than the page paper, almost
+   white. Inside the map --paper is that light colour too, so the halos around the
+   names and the stops' badges match it. */
 .mapa-canvas {
+  --paper: #f4f1e6;
+  background: var(--paper);
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -2926,6 +3617,7 @@ html.rsvp-modal-open { overflow: hidden; }
 .m-stop-stem { stroke: var(--ink); stroke-width: 1.2px; }
 .m-stop-dot { fill: var(--terracotta); stroke: var(--paper); stroke-width: 1.5px; }
 .m-stop-badge { fill: var(--paper); stroke: var(--olive-deep); stroke-width: 1.5px; }
+.mapa-canvas .m-stop-badge { fill: #fcfbf6; }   /* the stops' circles a touch lighter than the map, so they stand out */
 .m-stop.is-on .m-stop-badge { stroke: var(--terracotta); stroke-width: 3px; }
 .m-stop:focus-visible .m-stop-badge { stroke: var(--terracotta); stroke-width: 3px; }
 
@@ -2951,9 +3643,9 @@ html.rsvp-modal-open { overflow: hidden; }
   z-index: 3;
   display: flex;
   align-items: stretch;
-  background: var(--paper);
+  background: #f4f1e6;   /* the map's own ground (the --paper of .mapa-canvas) */
   border: 1px solid var(--frame);
-  box-shadow: 0 0 0 4px var(--paper);
+  box-shadow: 0 0 0 4px var(--paper);   /* the gap it opens in the frame keeps the page's colour */
 }
 
 .mapa-tool,
@@ -3091,9 +3783,3 @@ body.mapa-open .lang-toggle { display: none; }
 .flor--front { z-index: 2; }
 @media (max-width: 768px) { .flor--no-m { display: none; } }
 @media (min-width: 769px) { .flor--no-d { display: none; } }
-
-/* Fields and choice pills: a firmer outline than the decorative paper line, so they show on any background */
-.form-control,
-.choice span { border-color: color-mix(in srgb, var(--ink-faint) 65%, var(--paper-line)); }
-.form-control:focus { border-color: var(--olive-deep); }
-.choice input:checked + span { border-color: var(--olive-deep); }
