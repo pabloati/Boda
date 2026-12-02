@@ -770,8 +770,10 @@ button {
   z-index: 3;
   /* a mask and not a clip-path: with clip-path and the tint filter on the same layer,
      Chromium painted the whole photo once the flap was up and covered the opening */
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 139L500 626L1000 155V1000H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 139L500 626L1000 155V1000H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  /* the mask starts 0.5% above the flap's edge, so the body runs a little under the flap:
+     with both cut on the same line, the dark pocket showed through the join as a hairline */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 134L500 621L1000 150V1000H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M0 134L500 621L1000 150V1000H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
 }
 
 /* No side flaps under the top flap: once it lifts, the opening is the plain inverted
