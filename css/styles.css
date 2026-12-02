@@ -3242,6 +3242,84 @@ html.rsvp-modal-open { overflow: hidden; }
   to { opacity: 1; transform: none; }
 }
 
+/* «Pasajeros»: the couple fly too (js/script.js 8b builds both groups from the countdown's
+   figures). .pasajeros stand under the route with a suitcase each; .is-embarcando (a tap on the
+   plane) turns them in profile and they run into it, 1.2 s before take-off. Once the plane
+   moves they are gone. */
+.pasajeros { position: absolute; inset: 0; pointer-events: none; }
+.pasajero {
+  --ciclo: 0.32s;
+  position: absolute;
+  bottom: 4%;
+  width: 7.5%;
+  aspect-ratio: 1 / 2;
+  transform-origin: 50% 100%;
+}
+.pasajero-novio { left: 30%; --ir: -225%; }
+.pasajero-novia { left: 38.5%; --ir: -335%; }
+.pasajero-fig { display: block; width: 100%; height: 100%; overflow: visible; }
+.pasajero .salto, .pasajero .espalda { display: none; }
+.pasajero .maleta { position: absolute; right: -14%; bottom: 0; width: 34%; }
+.pasajero .maleta svg { display: block; width: 100%; overflow: visible; }
+.vuelo.is-flying .pasajeros,
+.vuelo.is-landed .pasajeros { display: none; }
+
+.vuelo.is-embarcando .pasajero { animation: pj-sube 1s ease-in both; }
+.vuelo.is-embarcando .pasajero-novia { animation-delay: 0.18s; }
+.vuelo.is-embarcando .pasajero .frente,
+.vuelo.is-embarcando .pasajero .paseo-sombra { display: none; }
+.vuelo.is-embarcando .pasajero .salto { display: inline; }
+.vuelo.is-embarcando .pasajero-fig { transform: scaleX(-1); }   /* the drawing faces +x; the plane is on their left */
+.vuelo.is-embarcando .pasajero .maleta { transform: rotate(14deg); transform-origin: 50% 100%; }
+.vuelo.is-embarcando .pasajero .cuerpo { animation: pz-bote calc(var(--ciclo) / 2) ease-out infinite; }
+.vuelo.is-embarcando .pasajero .pierna-a .muslo { animation: pz-muslo-a var(--ciclo) linear infinite; }
+.vuelo.is-embarcando .pasajero .pierna-a .espinilla { animation: pz-espinilla-a var(--ciclo) linear infinite; }
+.vuelo.is-embarcando .pasajero .pierna-b .muslo { animation: pz-muslo-b var(--ciclo) linear infinite; }
+.vuelo.is-embarcando .pasajero .pierna-b .espinilla { animation: pz-espinilla-b var(--ciclo) linear infinite; }
+.vuelo.is-embarcando .pasajero .brazo-a { animation: en-brazo var(--ciclo) ease-in-out infinite; }
+.vuelo.is-embarcando .pasajero .falda { animation: pz-falda var(--ciclo) ease-in-out infinite; }
+.vuelo.is-embarcando .pasajero .velo { animation: pz-velo calc(var(--ciclo) / 2) ease-in-out infinite; }
+@keyframes pj-sube {
+  0% { transform: none; opacity: 1; }
+  72% { transform: translate(calc(var(--ir) * 0.82), -30%) scale(0.72); opacity: 1; }
+  100% { transform: translate(var(--ir), -62%) scale(0.3); opacity: 0; }
+}
+
+/* On landing they peek over the boarding pass («Asoman», the same strip as on the RSVP form):
+   stiff like a passport photo for a second and a half, then the honeymoon starts: his
+   sunglasses drop on, her flower opens, he puts his arm over her shoulders (the arm goes
+   behind her, his hand .mano-hombro is drawn on her figure) and both wave. */
+.embarque.has-viajeros { position: relative; margin-top: 66px; }
+.asoman-viaje { --d: 1.5s; bottom: calc(100% - 1px); }
+/* in the middle of the pass, clear of the postmark above its right end */
+.asoman-viaje .asoma-novia { right: calc(50% - var(--w) * 0.8); }
+.asoman-viaje .asoma-novio { right: calc(50% - var(--w) * 0.2); }
+.asoman-viaje .asoma svg { transform-origin: 50% 40%; transition: transform 0.5s ease-in-out var(--d); }
+.asoman-viaje .fb-brazo-d,
+.asoman-viaje .gafas,
+.asoman-viaje .flor-pelo { transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d), opacity 0.2s linear var(--d); }
+.asoman-viaje .gafas { opacity: 0; transform: translateY(-9px); }
+.asoman-viaje .flor-pelo { opacity: 0; transform: scale(0.2); }
+.asoman-viaje .mano-hombro { opacity: 0; transition: opacity 0.12s linear calc(var(--d) + 0.32s); }
+.asoman-viaje.is-on .gafas,
+.asoman-viaje.is-on .flor-pelo { opacity: 1; transform: none; }
+.asoman-viaje.is-on .mano-hombro { opacity: 1; }
+.asoman-viaje.is-on .asoma-novio .fb-brazo-d { transform: rotate(-88deg); }
+.asoman-viaje.is-on .asoma-novio svg { transform: rotate(4deg); }
+.asoman-viaje.is-on .asoma-novia svg { transform: rotate(-4deg); }
+.asoman-viaje.is-on .asoma-novio .fb-brazo-i { animation: as-hola-i 2.6s ease-in-out calc(var(--d) + 0.7s) both; }
+.asoman-viaje.is-on .asoma-novia .fb-brazo-d { animation: as-hola-d 2.6s ease-in-out calc(var(--d) + 0.85s) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .asoman-viaje .asoma svg,
+  .asoman-viaje .fb-brazo-d,
+  .asoman-viaje .gafas,
+  .asoman-viaje .flor-pelo,
+  .asoman-viaje .mano-hombro { transition: none; }
+  .asoman-viaje.is-on .asoma-novio .fb-brazo-i,
+  .asoman-viaje.is-on .asoma-novia .fb-brazo-d { animation: none; }
+}
+
 /* The boarding pass: the body and, under a perforated line with a notch at each end,
    the stub with the account number (one button: a tap copies it). */
 .embarque.paper-panel {

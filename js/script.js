@@ -597,6 +597,81 @@
     let landed = false;
     let flight = 0;
 
+    // The couple travel too (css/styles.css «Pasajeros»): copies of the countdown's figures wait
+    // by the plane with a suitcase each and run into it at the tap; when it lands they peek
+    // over the boarding pass like in a passport photo, then his sunglasses and her flower
+    // appear and he puts an arm over her shoulders.
+    const viajeSrc = [
+      ['novio', document.querySelector('#paseo .paseo-novio svg')],
+      ['novia', document.querySelector('#paseo .paseo-novia svg')]
+    ].filter(function (q) { return q[1]; });
+    const svgBits = function (markup) {   // SVG nodes from a string
+      const tmp = document.createElement('div');
+      tmp.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + markup + '</svg>';
+      return Array.prototype.slice.call(tmp.firstChild.childNodes);
+    };
+    let pasajeros = null;
+    let viajeros = null;
+    let boarding = false;
+    let boarded = false;
+    if (viajeSrc.length === 2) {
+      pasajeros = document.createElement('div');
+      pasajeros.className = 'pasajeros';
+      pasajeros.setAttribute('aria-hidden', 'true');
+      viajeSrc.forEach(function (q) {
+        const fig = document.createElement('div');
+        fig.className = 'pasajero pasajero-' + q[0];
+        const copy = q[1].cloneNode(true);
+        copy.setAttribute('class', 'pasajero-fig');
+        fig.appendChild(copy);
+        const maleta = document.createElement('div');
+        maleta.className = 'maleta';
+        maleta.innerHTML = '<svg viewBox="0 0 12 20" focusable="false">' +
+          '<path d="M4.4 6V1.6h3.2V6" fill="none" stroke="#5b5346" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<rect x="1" y="6" width="10" height="12" rx="1.6" fill="' + (q[0] === 'novio' ? '#c66b4e' : '#a9ad7f') + '" stroke="#5b5346" stroke-width=".6"/>' +
+          '<path d="M3.8 6.4v11.2M8.2 6.4v11.2" stroke="#5b5346" stroke-opacity=".45" stroke-width=".6"/>' +
+          '<circle cx="3.2" cy="18.8" r="1" fill="#3b382f"/><circle cx="8.8" cy="18.8" r="1" fill="#3b382f"/></svg>';
+        fig.appendChild(maleta);
+        pasajeros.appendChild(fig);
+      });
+      vueloRuta.insertBefore(pasajeros, vueloAvion);
+
+      if (embarque) {
+        viajeros = document.createElement('div');
+        viajeros.className = 'asoman asoman-viaje';
+        viajeros.setAttribute('aria-hidden', 'true');
+        viajeSrc.forEach(function (q) {
+          const fig = document.createElement('div');
+          fig.className = 'asoma asoma-' + q[0];
+          const copy = q[1].cloneNode(true);
+          const body = copy.querySelector('.frente .fb-cuerpo');
+          const arm = body ? body.querySelector('.fb-brazo-i') : null;
+          if (body && q[0] === 'novio') {
+            svgBits('<g class="gafas">' +
+              '<path d="M22.6 14.4h6.6v2.6a2.6 2.6 0 0 1-2.6 2.4h-1.4a2.6 2.6 0 0 1-2.6-2.4zM30.8 14.4h6.6v2.6a2.6 2.6 0 0 1-2.6 2.4h-1.4a2.6 2.6 0 0 1-2.6-2.4z" fill="#1a1714"/>' +
+              '<path d="M29.2 15.1h1.6M22.6 14.9l-2.4-.7M37.4 14.9l2.4-.7" stroke="#1a1714" stroke-width=".8" fill="none" stroke-linecap="round"/>' +
+              '<path d="M24 15.5h1.7M32.2 15.5h1.7" stroke="#fff" stroke-opacity=".55" stroke-width=".5" stroke-linecap="round"/></g>'
+            ).forEach(function (n) { body.insertBefore(n, arm); });
+          }
+          if (body && q[0] === 'novia') {
+            svgBits('<g class="flor-pelo" style="transform-origin:37.4px 15.4px">' +
+              '<circle cx="37.4" cy="13.2" r="1.7" fill="#c66b4e"/><circle cx="39.5" cy="14.7" r="1.7" fill="#c66b4e"/>' +
+              '<circle cx="38.7" cy="17.2" r="1.7" fill="#c66b4e"/><circle cx="36.1" cy="17.2" r="1.7" fill="#c66b4e"/>' +
+              '<circle cx="35.3" cy="14.7" r="1.7" fill="#c66b4e"/><circle cx="37.4" cy="15.4" r="1.2" fill="#f1c95b"/></g>'
+            ).forEach(function (n) { body.insertBefore(n, arm); });
+            // his hand, which comes round behind her neck and rests on her far shoulder
+            svgBits('<g class="mano-hombro"><rect x="35" y="31.6" width="4.6" height="3.4" rx="1.4" fill="url(#pz-traje)"/>' +
+              '<circle cx="38.6" cy="35.4" r="2.6" fill="url(#pz-piel)"/></g>'
+            ).forEach(function (n) { body.appendChild(n); });
+          }
+          fig.appendChild(copy);
+          viajeros.appendChild(fig);
+        });
+        embarque.insertBefore(viajeros, embarque.firstChild);
+        embarque.classList.add('has-viajeros');
+      }
+    }
+
     const place = function (p) {
       progress = Math.max(0, Math.min(1, p));
       const at = vueloPath.getPointAtLength(total * progress);
@@ -621,6 +696,7 @@
       vuelo.classList.add('is-landed');
       vueloAvion.setAttribute('aria-expanded', 'true');
       vueloAvion.disabled = true;
+      if (viajeros) setTimeout(function () { viajeros.classList.add('is-on'); }, calm ? 0 : 650);
       if (embarque && embarque.scrollIntoView) {
         setTimeout(function () {
           const r = embarque.getBoundingClientRect();
@@ -645,6 +721,20 @@
         if (k < 1) flight = requestAnimationFrame(step); else land();
       };
       flight = requestAnimationFrame(step);
+    };
+
+    // a tap: the couple run into the plane first, then it takes off (a drag takes off at once,
+    // and the CSS hides them as soon as the plane moves)
+    const board = function () {
+      if (landed || boarding) return;
+      if (boarded || calm || !pasajeros || vuelo.classList.contains('is-flying')) { fly(); return; }
+      boarding = true;
+      vuelo.classList.add('is-embarcando');
+      setTimeout(function () {
+        boarding = false;
+        boarded = true;
+        if (!drag) fly();
+      }, 1200);
     };
 
     // dragging: the finger's horizontal place on the route decides how far the plane is
@@ -675,13 +765,14 @@
     });
     const release = function (e) {
       if (!drag || e.pointerId !== drag.id) return;
+      const moved = drag.moved;
       drag = null;
-      fly();
+      if (moved) fly(); else board();
     };
     vueloAvion.addEventListener('pointerup', release);
     vueloAvion.addEventListener('pointercancel', release);
     // the keyboard (and any browser without pointer events) gets a plain click
-    vueloAvion.addEventListener('click', function () { if (!drag) fly(); });
+    vueloAvion.addEventListener('click', function () { if (!drag) board(); });
     if (vueloSaltar) vueloSaltar.addEventListener('click', land);
 
     place(START);
