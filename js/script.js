@@ -1214,6 +1214,32 @@
       fig.appendChild(vuelta);
       par.appendChild(fig);
     });
+    // His head and shoulders once more, on top of her: in the hip swing the arm she lays over his shoulders
+    // then passes behind his neck (the CSS shows this copy only in those moments).
+    const cabeza = par.firstChild ? par.firstChild.cloneNode(true) : null;
+    const cabezaBody = cabeza ? cabeza.querySelector('.frente .fb-cuerpo') : null;
+    const cabezaSvg = cabeza ? cabeza.querySelector('svg') : null;
+    if (cabezaBody && cabezaSvg) {
+      const NS = 'http://www.w3.org/2000/svg';
+      Array.prototype.forEach.call(cabezaBody.querySelectorAll('g, :scope > circle[fill="#c66b4e"], .cara-triste'),
+        function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+      // of the suit only the line of the shoulders stays (down to y = 37.5), so her arm is
+      // hidden where it crosses them and her hand comes out on his far shoulder
+      const clip = document.createElementNS(NS, 'clipPath');
+      clip.setAttribute('id', 'lh-corte-hombros');
+      clip.setAttribute('clipPathUnits', 'userSpaceOnUse');
+      const r = document.createElementNS(NS, 'rect');
+      r.setAttribute('x', '0'); r.setAttribute('y', '0'); r.setAttribute('width', '60'); r.setAttribute('height', '37.5');
+      clip.appendChild(r);
+      cabezaSvg.appendChild(clip);
+      const hombros = document.createElementNS(NS, 'g');
+      hombros.setAttribute('clip-path', 'url(#lh-corte-hombros)');
+      const suit = cabezaBody.querySelectorAll(':scope > path[d^="M19.5 36"], :scope > path[fill="url(#pz-chaleco)"], :scope > path[d^="M27 28.5"], :scope > path[fill="#9c5a48"], :scope > path[d^="M25.5 30l3.5"]');
+      if (suit.length) cabezaBody.insertBefore(hombros, suit[0]);
+      Array.prototype.forEach.call(suit, function (n) { hombros.appendChild(n); });
+      cabeza.classList.add('lh-cabeza');
+      par.appendChild(cabeza);
+    }
     ['♪', '♫', '♪'].forEach(function (ch, i) {
       const nota = document.createElement('span');
       nota.className = 'bl-nota bl-nota-' + (i + 1);

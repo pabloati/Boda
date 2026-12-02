@@ -2317,6 +2317,9 @@ button {
 .lh-el .frente { transform-origin: 30px 118px; }
 .lh-ella .frente { transform-origin: 30px 44px; }
 .lh-fig .fb-rodilla { opacity: 0; }
+/* his head again, on top of her (see lh-cabeza) */
+.lh-cabeza { opacity: 0; }
+.lh-cabeza .salto { display: none; }
 .lh-fig .salto { transform-origin: 30px 118px; transform: rotate(3deg); }
 .lh-fig .brazo-a { transform: rotate(-78deg); }
 .lh-fig .brazo-a .antebrazo { transform: rotate(-25deg); }
@@ -2342,6 +2345,7 @@ button {
 .bailan.is-on .lh-par { animation: lh-par var(--L) ease-in-out infinite; }
 .bailan.is-on .lh-el { animation: lh-x-el var(--L) ease-in-out infinite; }
 .bailan.is-on .lh-ella { animation: lh-x-ella var(--L) ease-in-out infinite; }
+.bailan.is-on .lh-cabeza { animation: lh-x-el var(--L) ease-in-out infinite, lh-cabeza var(--L) linear infinite; }
 .bailan.is-on .lh-vuelta { animation: lh-vuelta var(--L) ease-in-out infinite; }
 .bailan.is-on .lh-ella .lh-espejo { animation: lh-espejo var(--L) step-end infinite; }
 .bailan.is-on .salto { animation: lh-perfil var(--L) step-end infinite, lh-peso var(--L) ease-in-out infinite; }
@@ -2535,6 +2539,15 @@ button {
   0%, 8.82% { transform: rotate(0deg); }
   11.76%, 27.65% { transform: rotate(-11deg); }
   29.41%, 100% { transform: rotate(0deg); }
+}
+@keyframes lh-cabeza {
+  0%, 5.88% { opacity: 0; }
+  6.03%, 17.65% { opacity: 1; }
+  17.79%, 21.18% { opacity: 0; }
+  21.32%, 23.24% { opacity: 1; }
+  23.38%, 25.44% { opacity: 0; }
+  25.59%, 29.41% { opacity: 1; }
+  29.56%, 100% { opacity: 0; }
 }
 @keyframes lh-fb-el-d {
   0%, 11.76% { transform: rotate(-30deg); }
