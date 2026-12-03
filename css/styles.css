@@ -3648,8 +3648,9 @@ html.rsvp-modal-open { overflow: hidden; }
   margin-top: 2px;
 }
 
-/* how to give it, under the number: the terracotta and size of the «Ver número de cuenta» link */
-.embarque .embarque-pago {   /* .embarque: so it beats .paper-panel p */
+/* how to give it, under the «Ver número de cuenta» link (and under the boarding pass once it has
+   landed and the link is gone): the link's terracotta and size */
+.vuelo .vuelo-pago {
   margin: 12px 0 0;
   text-align: center;
   font-size: 1.05rem;
