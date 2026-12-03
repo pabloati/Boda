@@ -986,6 +986,13 @@ button {
   color: var(--cream-text);
   border-color: var(--olive-deep);
 }
+/* the music button while it plays (a tap turns it off) is the soft green #bce0ae, with dark ink */
+.music-btn:hover,
+.music-btn.active {
+  background: #bce0ae;
+  border-color: #9cc48c;
+  color: var(--ink);
+}
 
 .music-wave {
   display: flex;
@@ -3641,6 +3648,14 @@ html.rsvp-modal-open { overflow: hidden; }
   margin-top: 2px;
 }
 
+/* how to give it, under the number: the terracotta and size of the «Ver número de cuenta» link */
+.embarque .embarque-pago {   /* .embarque: so it beats .paper-panel p */
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--terracotta);
+}
+
 /* a strip of bars, like the code on a boarding pass */
 .embarque-barras {
   height: 22px;
@@ -3745,16 +3760,30 @@ html.rsvp-modal-open { overflow: hidden; }
 .pl-add {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
   flex-shrink: 0;
-  padding: 7px 14px;
-  border: 1px solid var(--terracotta);
-  border-radius: 999px;
+  width: 38px;           /* a circle, like Spotify's add button; the word stays in aria-label */
+  height: 38px;
+  padding: 0;
+  border: 1.5px solid var(--terracotta);
+  border-radius: 50%;
   background: transparent;
   color: var(--terracotta);
   font-size: 0.95rem;
   transition: var(--transition);
 }
+
+.pl-add > span { display: none; }
+/* the plus is two bars, thicker than the serif «+» of the icon shim */
+.pl-add .fa-plus {
+  width: 15px;
+  height: 15px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2.5px 100% no-repeat;
+  border-radius: 1px;
+}
+.pl-add .fa-plus::before { content: none; }
 
 .pl-add:hover {
   background: var(--terracotta);
@@ -4255,13 +4284,6 @@ html.rsvp-modal-open { overflow: hidden; }
     padding: 7px 10px;
   }
 
-  .pl-add span {
-    display: none;
-  }
-
-  .pl-add {
-    padding: 9px 12px;
-  }
 
   .floating-controls {
     bottom: 16px;

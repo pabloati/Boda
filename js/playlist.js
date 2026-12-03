@@ -481,7 +481,8 @@
   };
 
   // Notices: a short message, optionally with action buttons ([{label, primary, onClick}])
-  function showNotice(text, kind, actions) {
+  // stay: the notice is left up (until the next one) instead of going away after 5 s
+  function showNotice(text, kind, actions, stay) {
     if (!noticeEl) return;
     clearTimeout(noticeTimer);
     noticeEl.replaceChildren();
@@ -496,7 +497,7 @@
         box.appendChild(b);
       });
       noticeEl.appendChild(box);
-    } else {
+    } else if (!stay) {
       noticeTimer = setTimeout(hideNotice, 5000);
     }
     noticeEl.hidden = false;
@@ -716,7 +717,7 @@
         closeSearch(true);
         showNotice(res && res.created
           ? t('pl.added')
-          : t('pl.addedExisting'), 'ok');
+          : t('pl.addedExisting'), 'ok', null, true);
         return refresh(res && res.id);
       })
       .catch(handleError)
