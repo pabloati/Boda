@@ -299,9 +299,9 @@
   const busTypeSelect = document.getElementById('guest-bus-type');
   const returnStopGroup = document.getElementById('return-stop-group');
 
-  function needsReturnStop() {
+  function needsReturnStop() {   // nothing chosen yet ('') asks for no stop
     return !!(busSelect && busSelect.value.startsWith('Si') &&
-      busTypeSelect && busTypeSelect.value !== 'Ida');
+      busTypeSelect && busTypeSelect.value && busTypeSelect.value !== 'Ida');
   }
 
   function updateBusFields() {
@@ -337,18 +337,20 @@
     const guestName = readValue('guest-name', '');
     const phone = readValue('guest-phone', '');
 
+    // nothing is chosen at first (no answer is preselected), so an empty value means the
+    // guest has not picked one yet and the submit handler asks for it
     const statusEl = document.querySelector('input[name="attendanceStatus"]:checked');
-    const status = statusEl ? statusEl.value : 'asistire';
+    const status = statusEl ? statusEl.value : '';
 
     const attending = status === 'asistire';
-    const bus = attending ? readValue('guest-bus', 'No, voy por mi cuenta') : '';
-    const busType = attending && bus.startsWith('Si') ? readValue('guest-bus-type', 'Ida y vuelta') : '';
+    const bus = attending ? readValue('guest-bus', '') : '';
+    const busType = attending && bus.startsWith('Si') ? readValue('guest-bus-type', '') : '';
 
     const returnStopEl = document.querySelector('input[name="returnStop"]:checked');
     const returnStop = attending && needsReturnStop() && returnStopEl ? returnStopEl.value : '';
 
     const diet = attending ? readValue('guest-diet', 'Ninguna') : '';
-    const menu = attending ? readValue('guest-menu', 'Ninguno') : '';
+    const menu = attending ? readValue('guest-menu', '') : '';
 
     return {
       guestName,
@@ -491,11 +493,11 @@
     }).finally(() => clearTimeout(timer));
   }
 
-  // Back to a blank form: reset() restores the defaults in the HTML, but the
-  // fields shown or hidden by section 6 have to be put back by hand.
+  // Back to a blank form: reset() restores the defaults in the HTML (nothing chosen), but
+  // the fields shown or hidden by section 6 have to be put back by hand.
   function resetRsvpForm() {
     rsvpForm.reset();
-    if (rsvpAttendanceDetails) rsvpAttendanceDetails.style.display = 'block';
+    if (rsvpAttendanceDetails) rsvpAttendanceDetails.style.display = 'none';
     const hint = document.getElementById('rsvp-playlist-hint');
     if (hint) hint.style.display = '';
     updateBusFields();
@@ -514,6 +516,22 @@
         alert(t('rsvp.alertName'));
         const nameInput = document.getElementById('guest-name');
         nameInput && nameInput.focus();
+        return;
+      }
+
+      // [what is missing, its message, where to take the guest]
+      const missing = [
+        [!data.status, 'rsvp.alertComing', document.querySelector('input[name="attendanceStatus"]')],
+        [data.status === 'asistire' && !data.bus, 'rsvp.alertBus', busSelect],
+        [data.status === 'asistire' && data.bus.startsWith('Si') && !data.busType, 'rsvp.alertBusType', busTypeSelect],
+        [data.status === 'asistire' && !data.menu, 'rsvp.alertMenu', document.getElementById('guest-menu')]
+      ].filter(function (m) { return m[0]; })[0];
+      if (missing) {
+        alert(t(missing[1]));
+        if (missing[2]) {
+          missing[2].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          missing[2].focus({ preventScroll: true });
+        }
         return;
       }
 

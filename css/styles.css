@@ -552,6 +552,11 @@ button {
 .rsvp-form .form-control,
 .playlist-card .form-control { background-color: #f5efde; border-color: #c9bc9a; }
 .rsvp-form .choice span { background: #f5efde; border-color: #c9bc9a; }
+/* nothing is preselected: a dropdown still on «Elige una opción» (the empty option, so
+   :invalid on a required select) is grey like a placeholder; its choices stay in ink */
+/* (the grey and italic of .form-control::placeholder, not --ink-faint, which is now dark) */
+.rsvp-form select.form-control:invalid { color: #9b958a; font-style: italic; }
+.rsvp-form select.form-control option { color: var(--ink); font-style: normal; }
 /* nothing green on the playlist sheet either: the «Ver las N canciones» button is a cream pill
    like the form's choices, and a song without a cover gets a cream square */
 .playlist-card .playlist-more { background: #f5efde; border-color: #c9bc9a; color: var(--ink); }
