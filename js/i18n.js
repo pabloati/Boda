@@ -191,7 +191,6 @@ window.I18N = (function () {
     'gifts.title': 'Gifts',
     'gifts.lead': "We'd love to take you all with us on the honeymoon flight, but not even an Iberia plane has room for everyone. So you can come along in spirit with a little something ;)",
     'gifts.showIban': 'Show bank account',
-    'gifts.hint': 'Tap the plane to take off',
     'gifts.planeAria': 'Take off to Thailand to see the bank account',
     'gifts.from': 'Madrid',
     'gifts.to': 'Thailand',

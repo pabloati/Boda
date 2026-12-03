@@ -686,7 +686,7 @@
             return out + '<circle cx="' + x + '" cy="' + y + '" r=".5" fill="#f1c95b"/>';
           };
           // holiday clothes: a beige Hawaiian shirt with terracotta flowers for him, a light
-          // green blouse for her (no veil, no bouquet; the bun stays)
+          // blue blouse for her (no veil, no bouquet; the bun stays)
           if (body && q[0] === 'novio') {
             const torso = body.querySelector(':scope > path[d^="M19.5 36"]');
             drop(':scope > path[fill="url(#pz-chaleco)"], :scope > path[d^="M27 28.5"], :scope > path[fill="#9c5a48"], :scope > path[d^="M25.5 30l3.5"], :scope > circle[fill="#c66b4e"]');
@@ -716,15 +716,15 @@
             const blusa = body.querySelector(':scope > path[d^="M23 38"]');
             drop(':scope > path[d^="M21 14C14"], .fb-brazo-d circle:not(:last-child)');
             if (blusa) {
-              blusa.setAttribute('fill', '#a8c896');
-              blusa.setAttribute('stroke', '#7f9f70');
+              blusa.setAttribute('fill', '#aecde6');
+              blusa.setAttribute('stroke', '#7c9fbd');
               blusa.setAttribute('stroke-width', '.45');
             }
             ['.fb-brazo-i', '.fb-brazo-d'].forEach(function (sel) {
               const g = body.querySelector(sel);
               const r = g ? g.querySelector('rect') : null;
               if (!r) return;
-              svgBits('<rect x="' + (parseFloat(r.getAttribute('x')) - 0.4) + '" y="33.6" width="5.4" height="7" rx="2.2" fill="#a8c896" stroke="#7f9f70" stroke-width=".45"/>'
+              svgBits('<rect x="' + (parseFloat(r.getAttribute('x')) - 0.4) + '" y="33.6" width="5.4" height="7" rx="2.2" fill="#aecde6" stroke="#7c9fbd" stroke-width=".45"/>'
               ).forEach(function (n) { g.appendChild(n); });
             });
           }

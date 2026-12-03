@@ -3420,14 +3420,11 @@ html.rsvp-modal-open { overflow: hidden; }
   85% { transform: translateX(0); }
 }
 
-.vuelo-hint { margin: 18px 0 0; }
 .vuelo-saltar { margin: 14px 0 0; }
 .vuelo-saltar .text-link { border-width: 0 0 1px; background: none; font-family: inherit; cursor: pointer; }
 
 /* only when the script runs is there a flight to wait for */
-.vuelo:not(.is-ready) .vuelo-hint,
 .vuelo:not(.is-ready) .vuelo-saltar,
-.vuelo.is-landed .vuelo-hint,
 .vuelo.is-landed .vuelo-saltar { display: none; }
 
 .vuelo.is-ready:not(.is-landed) .embarque { display: none; }
