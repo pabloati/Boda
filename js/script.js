@@ -1455,7 +1455,7 @@
   // show the text, and a third one sends it back to its slot. A tap outside, the × in the corner,
   // Esc or scrolling away also send it back at any moment. Until the guest opens one, the prints take turns to swing
   // round and show their back for a moment, as the hint that there is something behind.
-  // And as the hint of how it works, the first time the prints sit still on screen one of them
+  // And as the hint of how it works, the first time the prints sit still on screen the first of them
   // opens, turns over and goes back by itself (the demo, further down); any tap takes over.
   const album = document.getElementById('historia-album');
   const albumCards = album ? Array.prototype.slice.call(album.querySelectorAll('.hfoto-card')) : [];
@@ -1614,22 +1614,18 @@
 
     // The demo. It waits until the page has been still for a moment with a whole print on
     // screen (so it never starts on someone scrolling past, nor behind the envelope), then
-    // plays on the print nearest the middle: out to the stage, over to its text, and back.
+    // plays on the first print (the postcard): out to the stage, over to its text, and back.
     // If the guest scrolls on before the text has shown, it tries again at the next stop (three times at most).
     const runDemo = function () {
       settleTimer = null;
       if (everOpened || demoShown || demoTries >= 3) return;
       if (openCard || busy) { armDemo(1000); return; }
       if (envelopeOverlay && getComputedStyle(envelopeOverlay).display !== 'none') { armDemo(1000); return; }
-      const vh = window.innerHeight;
-      let best = null, bestGap = Infinity;
-      albumCards.forEach(function (c) {
-        const r = c.getBoundingClientRect();
-        if (r.width === 0 || r.top < 0 || r.bottom > vh) return;      // only a print that is whole on screen
-        const gap = Math.abs((r.top + r.bottom) / 2 - vh / 2);
-        if (gap < bestGap) { bestGap = gap; best = c; }
-      });
-      if (!best) return;                                              // the next scroll arms it again
+      // always the first print, the postcard where the story starts, once most of it is on screen
+      const best = albumCards[0];
+      const r = best.getBoundingClientRect();
+      const inView = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+      if (r.height === 0 || inView < r.height * 0.6) return;          // the next scroll arms it again
       openAlbumCard(best, true);
       if (openCard !== best) return;
       demoTries += 1;
