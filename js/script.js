@@ -1155,8 +1155,31 @@
     const asomaMood = function (picked) {
       const el = rsvpForm.querySelector('input[name="attendanceStatus"]:checked');
       const no = !!el && el.value === 'no_asistire';
+      // A «no» in the middle of the hop or the wave: dropping those animations would put them
+      // straight into the sad pose, since the browser starts no transition from a running
+      // animation. So each moving part is held where it is, and from there the arms come down
+      // and they sink slowly (css/styles.css «Asoman», .is-no transitions).
+      const held = [];
+      if (no && !lessMotion && (asoman.classList.contains('is-si') || asoman.classList.contains('is-hola'))) {
+        asoman.querySelectorAll('.asoma, .fb-brazo-i, .fb-brazo-d').forEach(function (part) {
+          held.push([part, window.getComputedStyle(part).transform]);
+        });
+      }
       asoman.classList.toggle('is-no', no);
       asoman.classList.remove('is-si', 'is-hola');
+      if (held.length) {
+        held.forEach(function (h) {
+          h[0].style.transition = 'none';
+          h[0].style.animation = 'none';
+          h[0].style.transform = h[1] === 'none' ? '' : h[1];
+        });
+        void asoman.offsetWidth;   // the held pose is drawn once, then let go
+        held.forEach(function (h) {
+          h[0].style.transition = '';
+          h[0].style.transform = '';
+          h[0].style.animation = '';
+        });
+      }
       if (!no && picked && !lessMotion) {
         void asoman.offsetWidth;   // so the hop starts again
         asoman.classList.add('is-si');
