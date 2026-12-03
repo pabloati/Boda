@@ -3442,7 +3442,7 @@ html.rsvp-modal-open { overflow: hidden; }
 }
 
 .vuelo-saltar { margin: 14px 0 0; }
-.vuelo-saltar .text-link { border-width: 0 0 1px; background: none; font-family: inherit; cursor: pointer; }
+.vuelo-saltar .text-link { border-width: 0 0 1px; background: none; font-family: inherit; cursor: pointer; font-size: 1.2rem; }   /* the size of the section's lead (.section-lead) */
 
 /* only when the script runs is there a flight to wait for */
 .vuelo:not(.is-ready) .vuelo-saltar,
@@ -3653,11 +3653,11 @@ html.rsvp-modal-open { overflow: hidden; }
 }
 
 /* how to give it, under the «Ver número de cuenta» link (and under the boarding pass once it has
-   landed and the link is gone): the link's terracotta and size */
+   landed and the link is gone): the link's terracotta, the size of the section's lead */
 .vuelo .vuelo-pago {
   margin: 12px 0 0;
   text-align: center;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   color: var(--terracotta);
 }
 
