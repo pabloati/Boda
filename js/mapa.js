@@ -736,6 +736,9 @@
     const f = frameSize();
     const centre = { x: view.x + view.w / 2, y: view.y + view.w * (f.h / f.w) / 2, u: view.w / f.w };
     if (open) openY = window.scrollY;
+    // full screen, the map sits on the section's own colour (set in the site editor), not on
+    // --paper, which the couple's palette makes green
+    if (open) section.style.setProperty('--mapa-fondo', window.getComputedStyle(section).backgroundColor);
     section.classList.toggle('is-open', open);
     document.body.classList.toggle('mapa-open', open);
     document.documentElement.classList.toggle('mapa-open', open);    // the page itself must not scroll behind the map

@@ -4662,7 +4662,7 @@ body.mapa-open .lang-toggle { display: none; }
   max-width: none;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
+  background: var(--mapa-fondo, var(--paper));   /* the section's colour (js/mapa.js, setOpen) */
   z-index: 9000;
 }
 
