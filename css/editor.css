@@ -1,6 +1,6 @@
 /* Written by the site editor (_dev/flores.html): edit it there, not by hand.
    Loaded after styles.css. Delete this file to go back to styles.css alone. */
-/* editor-state {"tokens": {"paper-deep": "#ebfdab", "olive": "#b2d09b", "paper": "#ebfdab", "paper-line": "#d9d0ba", "olive-soft": "#fde6ab"}, "frame": {"hero-mobile": [40.0, 50.0]}, "order": ["extra-1", "intro", "countdown", "locations", "timeline", "mapa", "rsvp", "gifts", "playlist", "social", "footer"], "hidden": [], "text": {"rsvp.lead": {"x": 0, "y": 0, "z": "", "d": {"x": 0, "y": 0, "z": "", "color": "#0b0a0a"}}}, "palettes": [{"name": "Cañón y Fallas", "tokens": {"paper": "#fbf1e4", "paper-deep": "#f3d9be", "paper-line": "#dac4af", "olive": "#2e7d74", "olive-deep": "#1f4f4a", "olive-soft": "#9fbdb2", "terracotta": "#c8502a", "terracotta-deep": "#a04022", "ink": "#1f2a44", "ink-soft": "#6c707c", "ink-faint": "#98979c", "cream-text": "#fcf5ec", "gold": "#a8853f"}}, {"name": "Paleta 2", "tokens": {"paper": "#fff8e7", "paper-deep": "#fce7a8", "paper-line": "#e3d09d", "olive": "#34895a", "olive-deep": "#1e5e3c", "olive-soft": "#a4c6a8", "terracotta": "#f36012", "terracotta-deep": "#c24d0e", "ink": "#2b2a4c", "ink-soft": "#757282", "ink-faint": "#a09ba1", "cream-text": "#fffaee", "gold": "#a8853f"}}, {"name": "Paleta 3", "tokens": {"paper": "#fff7e8", "paper-deep": "#fdf98b", "paper-line": "#dbd6c9", "olive": "#b6d4f2", "olive-deep": "#1e3f73", "olive-soft": "#dee7ed", "terracotta": "#d9621e", "terracotta-deep": "#ae4e18", "ink": "#1f2a44", "ink-soft": "#6d727d", "ink-faint": "#9a9b9e", "cream-text": "#41403e", "gold": "#a8853f"}}], "fonts": {}, "bg": {"countdown": "#ffffff", "locations": "#bce0ae", "timeline": "#ffffff", "mapa": "#feeec7", "rsvp": "#ffffff", "gifts": "#bce0ae", "playlist": "#ffffff", "social": "#feeec7", "extra-1": "olive", "footer": "#ffffff"}, "space": {"countdown": [0, -1], "extra-1": [-1, -1]}} */
+/* editor-state {"tokens": {"paper-deep": "#ebfdab", "olive": "#b2d09b", "paper": "#ebfdab", "paper-line": "#d9d0ba", "olive-soft": "#fde6ab"}, "frame": {"hero-mobile": [40.0, 50.0]}, "order": ["extra-1", "intro", "countdown", "locations", "timeline", "mapa", "rsvp", "playlist", "gifts", "social", "footer"], "hidden": [], "text": {"rsvp.lead": {"x": 0, "y": 0, "z": "", "d": {"x": 0, "y": 0, "z": "", "color": "#0b0a0a"}}}, "palettes": [{"name": "Cañón y Fallas", "tokens": {"paper": "#fbf1e4", "paper-deep": "#f3d9be", "paper-line": "#dac4af", "olive": "#2e7d74", "olive-deep": "#1f4f4a", "olive-soft": "#9fbdb2", "terracotta": "#c8502a", "terracotta-deep": "#a04022", "ink": "#1f2a44", "ink-soft": "#6c707c", "ink-faint": "#98979c", "cream-text": "#fcf5ec", "gold": "#a8853f"}}, {"name": "Paleta 2", "tokens": {"paper": "#fff8e7", "paper-deep": "#fce7a8", "paper-line": "#e3d09d", "olive": "#34895a", "olive-deep": "#1e5e3c", "olive-soft": "#a4c6a8", "terracotta": "#f36012", "terracotta-deep": "#c24d0e", "ink": "#2b2a4c", "ink-soft": "#757282", "ink-faint": "#a09ba1", "cream-text": "#fffaee", "gold": "#a8853f"}}, {"name": "Paleta 3", "tokens": {"paper": "#fff7e8", "paper-deep": "#fdf98b", "paper-line": "#dbd6c9", "olive": "#b6d4f2", "olive-deep": "#1e3f73", "olive-soft": "#dee7ed", "terracotta": "#d9621e", "terracotta-deep": "#ae4e18", "ink": "#1f2a44", "ink-soft": "#6d727d", "ink-faint": "#9a9b9e", "cream-text": "#41403e", "gold": "#a8853f"}}], "fonts": {}, "bg": {"countdown": "#ffffff", "locations": "#bce0ae", "timeline": "#ffffff", "mapa": "#feeec7", "rsvp": "#ffffff", "gifts": "#ffffff", "playlist": "#bce0ae", "social": "#feeec7", "extra-1": "olive", "footer": "#ffffff"}, "space": {"countdown": [0, -1], "extra-1": [-1, -1]}} */
 :root {
   --paper-deep: #ebfdab;
   --olive: #b2d09b;
@@ -21,8 +21,8 @@
 #timeline { order: 5; }
 #mapa { order: 6; }
 #rsvp { order: 7; }
-#gifts { order: 8; }
-#playlist { order: 9; }
+#playlist { order: 8; }
+#gifts { order: 9; }
 #social { order: 10; }
 .footer-section { order: 11; }
 #countdown { background: #ffffff; color: var(--ink); }
@@ -54,16 +54,16 @@
 #rsvp :where(.h-script.light) { color: var(--ink); }
 #rsvp .h-script.light::before { background: radial-gradient(ellipse at 50% 60%, var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%); }
 #rsvp:where(.band-olive) :where(.link-button):not(.paper-panel *) { color: var(--terracotta); }
-#gifts { background: #bce0ae; color: var(--ink); }
-#gifts:where(.band-olive, .intro-band) :where(p):not(.paper-panel *) { color: var(--ink-soft); }
-#gifts :where(.h-script.light) { color: var(--ink); }
-#gifts .h-script.light::before { background: radial-gradient(ellipse at 50% 60%, var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%); }
-#gifts:where(.band-olive) :where(.link-button):not(.paper-panel *) { color: var(--terracotta); }
-#playlist { background: #ffffff; color: var(--ink); }
+#playlist { background: #bce0ae; color: var(--ink); }
 #playlist:where(.band-olive, .intro-band) :where(p):not(.paper-panel *) { color: var(--ink-soft); }
 #playlist :where(.h-script.light) { color: var(--ink); }
 #playlist .h-script.light::before { background: radial-gradient(ellipse at 50% 60%, var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%); }
 #playlist:where(.band-olive) :where(.link-button):not(.paper-panel *) { color: var(--terracotta); }
+#gifts { background: #ffffff; color: var(--ink); }
+#gifts:where(.band-olive, .intro-band) :where(p):not(.paper-panel *) { color: var(--ink-soft); }
+#gifts :where(.h-script.light) { color: var(--ink); }
+#gifts .h-script.light::before { background: radial-gradient(ellipse at 50% 60%, var(--olive-wash) 0%, rgba(142, 145, 102, 0) 68%); }
+#gifts:where(.band-olive) :where(.link-button):not(.paper-panel *) { color: var(--terracotta); }
 #social { background: #feeec7; color: var(--ink); }
 #social:where(.band-olive, .intro-band) :where(p):not(.paper-panel *) { color: var(--ink-soft); }
 #social :where(.h-script.light) { color: var(--ink); }
