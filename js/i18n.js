@@ -119,7 +119,7 @@ window.I18N = (function () {
     'story.close': 'Close',
     'story.0.cap': 'The postcard',
     'story.0.aria': 'The postcard: open the photo',
-    'story.0.text': 'On this postcard Pablo wrote the words he would use to ask me to marry him, on the first day we moved in together.<br>We met in Madrid 8-9 years ago, thanks to an international science outreach association with a keen interest in travelling, having good friends and experiencing the effects of alcohol on young people\'s bodies, among other serious matters. We had good taste in common... all that was left was to find each other.<br>At every event, like magnets, we always ended up side by side.<br>Pablo went on Erasmus, and life went on for both of us until...',
+    'story.0.text': "On this postcard Pablo wrote the words he would use to ask me to marry him, on the first day we moved in together.<br>We met in Madrid 8-9 years ago, thanks to an international science outreach association with a keen interest in travelling, having good friends and experiencing the effects of alcohol on young people's bodies, among other serious matters. We had good taste in common... all that was left was to find each other.<br>At every event, like magnets, we always ended up side by side.<br>Pablo went on Erasmus, and life went on for both of us until...",
     'story.1.cap': 'Madrid',
     'story.1.aria': 'Madrid: open the photo',
     'story.1.text': 'Our story also began with a message. After we met through friends at university, our paths went separate ways, until I wrote to her again and she gave me a chance.',
