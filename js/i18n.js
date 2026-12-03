@@ -153,7 +153,7 @@ window.I18N = (function () {
     'tl.4.desc': "Don't let the party stop!",
     // --- rsvp ---
     'rsvp.title': 'Will you join us?',
-    'rsvp.lead': 'Please reply by 13 January 2027. <span class="subrayado">One reply per person</span>.',
+    'rsvp.lead': 'Please reply by <strong>13 January 2027</strong>. <span class="subrayado">One reply per person</span>.',
     'rsvp.name': 'Full name',
     'rsvp.phone': 'Phone <span class="optional">(in case we need to call you)</span>',
     'rsvp.coming': 'Are you coming?',
