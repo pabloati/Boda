@@ -52,6 +52,10 @@
 html {
   scroll-behavior: smooth;
   font-size: 17px;
+  /* The phone paints its own bars (the buttons bar at the bottom, the strip you see when you pull
+     past the end) with the page's root colour. Without this it took the body's --paper, whatever
+     the site editor had set; the body still covers the whole page with --paper as before. */
+  background-color: #ffffff;
   overflow-x: hidden;
   overflow-x: clip;   /* hidden makes a scroll container and breaks the sticky hero */
 }
@@ -863,7 +867,7 @@ button {
   margin: 22px 0 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   line-height: 1.3;
   text-align: center;
   color: var(--ink);
