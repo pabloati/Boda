@@ -102,6 +102,7 @@ window.I18N = (function () {
   const EN = {
     // --- envelope ---
     'env.sealAria': 'Open the invitation',
+    'env.hint': 'Tap the seal to open the invitation',
     // --- hero ---
     'hero.pretitle': "We're getting married",
     'hero.date': 'Saturday, 13 March 2027',

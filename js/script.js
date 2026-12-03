@@ -131,8 +131,13 @@
     setLetterBox((vh - h) / 2, (vw - w) / 2, w, h);
   }
 
+  let envelopeOpened = false;
+
   function openEnvelope() {
-    // 1. Play background music on user gesture
+    if (envelopeOpened) return;
+    envelopeOpened = true;
+    // 1. Play background music on user gesture (when the envelope opens by itself the browser
+    //    refuses the sound, and the music button stays in its muted state)
     playMusic();
     if (!envelopeOverlay) return;
     if (waxSeal) waxSeal.disabled = true;
@@ -175,6 +180,21 @@
   }
   if (waxSeal) {
     waxSeal.addEventListener('click', openEnvelope);
+  }
+
+  // A guest who does not tap the seal still gets in: the envelope opens by itself after 10 s.
+  // Only the time the page is on screen counts, so a tab loaded in the background waits to be looked at.
+  if (envelopeOverlay) {
+    const AUTO_OPEN_MS = 10000;
+    let autoOpenTimer = null;
+    const armAutoOpen = function () {
+      clearTimeout(autoOpenTimer);
+      if (envelopeOpened || document.hidden) return;
+      if (getComputedStyle(envelopeOverlay).display === 'none') return;   // hidden by a dev tool
+      autoOpenTimer = setTimeout(openEnvelope, AUTO_OPEN_MS);
+    };
+    document.addEventListener('visibilitychange', armAutoOpen);
+    armAutoOpen();
   }
 
   // --- 4. COUNTDOWN TIMER ---
