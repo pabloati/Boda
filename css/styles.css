@@ -544,21 +544,19 @@ button {
   box-shadow: 0 18px 40px -24px rgba(59, 56, 47, 0.35);
 }
 
-/* the sheets of the RSVP form and of the playlist: the green of «Dónde y cuándo» (#d1fdbf) as
-   it is seen there. The section carries the paper texture and these sheets do not, so the
-   colour is mixed with the brown of the texture's shadows. 6% measures the same as the section
-   on screenshots, but the couple still saw the flat sheet as lighter, so it is 13% (2026-12-03).
-   If that section's colour changes, change #d1fdbf here too. */
-.playlist-card.paper-panel {
-  background: #c3e7ad;
-  background: color-mix(in srgb, #d1fdbf 87%, #685231);
-}
-/* trial (2026-12-03): the RSVP is the other way round, a green section (its colour is set in
-   css/editor.css, the same #d1fdbf as «Dónde y cuándo») with a white sheet for the form */
-.rsvp-form.paper-panel { background: #fdfcf9; }
-/* on the white sheet the fields are cream with a firmer line, so they read as boxes */
-.rsvp-form .form-control { background-color: #f5efde; border-color: #c9bc9a; }
+/* the sheets of the RSVP form and of the playlist: white, with cream fields and a firmer line so
+   they read as boxes (2026-12-03: the playlist sheet was green until the couple asked for the
+   same sheet as the form) */
+.rsvp-form.paper-panel,
+.playlist-card.paper-panel { background: #fdfcf9; }
+.rsvp-form .form-control,
+.playlist-card .form-control { background-color: #f5efde; border-color: #c9bc9a; }
 .rsvp-form .choice span { background: #f5efde; border-color: #c9bc9a; }
+/* nothing green on the playlist sheet either: the «Ver las N canciones» button is a cream pill
+   like the form's choices, and a song without a cover gets a cream square */
+.playlist-card .playlist-more { background: #f5efde; border-color: #c9bc9a; color: var(--ink); }
+.playlist-card .pl-cover { background: #f5efde; }
+.playlist-card .pl-cover-fallback { color: var(--ink-soft); }
 
 /* ========================================================
    1. ENVELOPE OVERLAY (photo-based, see the comment in index.html)

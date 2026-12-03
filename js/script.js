@@ -1007,18 +1007,35 @@
     };
     paseoMeasure();
     paseo.classList.add('is-waiting');
-    const paseoWatcher = new IntersectionObserver(function (entries) {
+    // It plays every time the couple come back into view, like the church (10f): once they are
+    // completely off screen they go back to wait at the sides (a dance cut short is dropped,
+    // fireworks included), and the next time they are seen they dance in again.
+    let paseoBusy = false;
+    let paseoTimer = 0;
+    const paseoPlay = function () {
+      if (paseoBusy) return;
+      paseoBusy = true;
+      paseoMeasure();
+      paseo.classList.remove('is-waiting');
+      paseo.classList.remove('is-on');
+      void paseo.offsetWidth;   // so the animations start again from the beginning
+      paseo.classList.add('is-on');
+      // fireworks when they meet
+      paseoTimer = window.setTimeout(paseoFuegos, paseoTotal * 1000 + 200);
+    };
+    const paseoReset = function () {
+      if (!paseoBusy) return;
+      paseoBusy = false;
+      window.clearTimeout(paseoTimer);
+      paseo.classList.remove('is-on');
+      paseo.classList.add('is-waiting');
+    };
+    new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        paseoWatcher.disconnect();
-        paseoMeasure();
-        paseo.classList.remove('is-waiting');
-        paseo.classList.add('is-on');
-        // fireworks when they meet
-        window.setTimeout(paseoFuegos, paseoTotal * 1000 + 200);
+        if (!e.isIntersecting) paseoReset();
+        else if (e.intersectionRatio >= 0.9) paseoPlay();
       });
-    }, { threshold: 0.9 });
-    paseoWatcher.observe(paseo);
+    }, { threshold: [0, 0.9] }).observe(paseo);
   }
 
   // --- 10f. DÓNDE Y CUÁNDO: the groom, then the bride, walk to the church door and go in ---
