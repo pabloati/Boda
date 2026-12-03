@@ -2825,7 +2825,7 @@ button {
    behind it: at rest head and shoulders show (--v of the figure's height). States on .asoman:
    .is-on they are up, .is-hola they wave their outer arms, .is-si they hop with both arms up,
    .is-no they sink until only the eyes show. */
-.rsvp-form.has-asoman { position: relative; margin-top: 34px; }
+.rsvp-form.has-asoman { position: relative; margin-top: 58px; }   /* room for the wave: the groom's raised hand stays clear of the text above */
 .asoman {
   --w: 66px;                      /* a figure is --w wide and twice as tall */
   --v: 0.36;                      /* the share of its height that shows at rest */
@@ -3030,6 +3030,13 @@ button {
 ======================================================== */
 .rsvp-section .section-lead {
   color: var(--cream-text);
+}
+
+/* an underlined stretch inside a text (a span with a class, which the site editor keeps) */
+.subrayado {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 .rsvp-form .form-group {
