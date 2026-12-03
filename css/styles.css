@@ -2924,7 +2924,7 @@ button {
 }
 /* in «Dónde y cuándo» every text but the heading is 2px bigger (the couple, 2026-12-03); the
    date, names and addresses above carry it in their own rules */
-#locations .location .hand-label { font-size: calc(0.95rem + 2px); }
+#locations .location .hand-label { font-size: calc(0.95rem + 2px); font-weight: 700; }   /* bold: the hand font has no bold, so the browser thickens it */
 #locations .location .text-link { font-size: calc(1.05rem + 2px); }
 
 /* ========================================================
