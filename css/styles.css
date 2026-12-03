@@ -1889,7 +1889,7 @@ button {
 /* The date under the heading, then the two venues: one under the other on phones, side by
    side on wider screens */
 .locations-date {
-  font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+  font-size: calc(clamp(1.25rem, 4.6vw, 1.6rem) + 2px);   /* + 2px: the couple's (2026-12-03) */
   color: var(--ink);
   margin: -6px auto 36px;
 }
@@ -2911,17 +2911,21 @@ button {
 }
 
 .location-name {
-  font-size: clamp(1.35rem, 4.6vw, 2rem);
+  font-size: calc(clamp(1.35rem, 4.6vw, 2rem) + 2px);
   color: var(--ink);
   margin-bottom: 6px;
   line-height: 1.15;
 }
 
 .location-address {
-  font-size: clamp(0.95rem, 3.2vw, 1.1rem);
+  font-size: calc(clamp(0.95rem, 3.2vw, 1.1rem) + 2px);
   line-height: 1.45;
   margin-bottom: 12px;
 }
+/* in «Dónde y cuándo» every text but the heading is 2px bigger (the couple, 2026-12-03); the
+   date, names and addresses above carry it in their own rules */
+#locations .location .hand-label { font-size: calc(0.95rem + 2px); }
+#locations .location .text-link { font-size: calc(1.05rem + 2px); }
 
 /* ========================================================
    TIMELINE
