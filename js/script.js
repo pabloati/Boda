@@ -182,6 +182,14 @@
     waxSeal.addEventListener('click', openEnvelope);
   }
 
+  // While the envelope is up, the page behind it stays still: a drag or the mouse wheel over the
+  // overlay scrolls nothing (the CSS has touch-action: none; this covers the wheel and older browsers).
+  if (envelopeOverlay) {
+    const holdStill = function (e) { if (e.cancelable) e.preventDefault(); };
+    envelopeOverlay.addEventListener('touchmove', holdStill, { passive: false });
+    envelopeOverlay.addEventListener('wheel', holdStill, { passive: false });
+  }
+
   // A guest who does not tap the seal still gets in: the envelope opens by itself after 10 s.
   // Only the time the page is on screen counts, so a tab loaded in the background waits to be looked at.
   if (envelopeOverlay) {
