@@ -3225,6 +3225,19 @@ html.rsvp-modal-open { overflow: hidden; }
   text-shadow: 0 2px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 -2px 0 #000;
   pointer-events: none;
 }
+/* the yes: «¡Que nos vamos de boda!» in the script font of the headings, dark ink over the
+   pale stone wall above the couple, with a soft light halo so it reads on any part of it */
+.rsvp-modal-meme.is-yes {
+  top: 5%;
+  font-family: var(--font-script);
+  font-size: clamp(2.5rem, 14.5vw, 3.5rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #2b2622;
+  -webkit-text-stroke: 0.7px #2b2622;   /* a slightly heavier pen: the script is thin for a photo */
+  text-shadow: 0 0 12px rgba(255, 250, 235, 0.95), 0 0 5px rgba(255, 250, 235, 0.95), 0 0 2px rgba(255, 250, 235, 0.9);
+}
 .rsvp-modal-meme:empty,
 .rsvp-modal-photo.is-empty .rsvp-modal-meme { display: none; }
 

@@ -410,8 +410,9 @@
   let modalKind = null;
   let modalOnClose = null;
 
-  // The photo and its meme caption follow the answer: the couple's selfie with «¡Fiesta!»
-  // for a yes, assets/foto-envio-no.jpg with «Qué pena» for a no. Set when the reply is
+  // The photo and its caption follow the answer: the couple dressed up with «¡Que nos vamos de
+  // boda!» in the script font for a yes, assets/foto-envio-no.jpg (their sad faces) with
+  // «¡Qué pena!» as a meme for a no. Set when the reply is
   // sent, so the card shows them while it waits and with the result.
   const modalImg = document.getElementById('rsvp-modal-img');
   const modalMeme = document.getElementById('rsvp-modal-meme');
@@ -427,10 +428,13 @@
   }
   function setRsvpPhoto(coming) {
     if (modalImg && modalImg.parentNode) {
-      const src = coming ? modalImgYes : 'assets/foto-envio-no.jpg?v=20261202b';
+      const src = coming ? modalImgYes : 'assets/foto-envio-no.jpg?v=20261204a';
       if (modalImg.getAttribute('src') !== src) modalImg.setAttribute('src', src);
     }
-    if (modalMeme) modalMeme.textContent = t(coming ? 'rsvp.memeYes' : 'rsvp.memeNo');
+    if (modalMeme) {
+      modalMeme.textContent = t(coming ? 'rsvp.memeYes' : 'rsvp.memeNo');
+      modalMeme.classList.toggle('is-yes', !!coming);   // the yes is written in the script font, not as a meme
+    }
   }
 
   function showRsvpStatus(kind, title, html, onClose) {
