@@ -412,7 +412,7 @@
 
   // The photo follows the answer: assets/foto-envio.jpg («¡Que nos vamos de boda!») for a yes,
   // assets/foto-envio-no.jpg («Te echaremos de menos») for a no. The words are part of each
-  // picture, made by the couple. Set when the reply is sent, so the card shows it while it
+  // picture, made by the couple, so there is an English pair too (foto-envio-en.jpg, foto-envio-no-en.jpg). Set when the reply is sent, so the card shows it while it
   // waits and with the result.
   const modalImg = document.getElementById('rsvp-modal-img');
   const modalImgYes = modalImg ? modalImg.getAttribute('src') : '';
@@ -425,12 +425,19 @@
     modalAsoman.classList.toggle('is-fiesta', mood === 'yes');
     modalAsoman.classList.toggle('is-no', mood === 'no');
   }
+  let modalComing = true;
   function setRsvpPhoto(coming) {
-    if (modalImg && modalImg.parentNode) {
-      const src = coming ? modalImgYes : 'assets/foto-envio-no.jpg?v=20261204c';
-      if (modalImg.getAttribute('src') !== src) modalImg.setAttribute('src', src);
-    }
+    modalComing = !!coming;
+    if (!modalImg || !modalImg.parentNode) return;
+    // each photo has its words drawn in it, so the English page has its own pair (-en)
+    const en = window.I18N && window.I18N.lang === 'en';
+    const src = modalComing
+      ? (en ? 'assets/foto-envio-en.jpg?v=20261204c' : modalImgYes)
+      : 'assets/foto-envio-no' + (en ? '-en' : '') + '.jpg?v=20261204c';
+    if (modalImg.getAttribute('src') !== src) modalImg.setAttribute('src', src);
   }
+  // a guest who changes language with the card open, or before answering, gets the matching photo
+  document.addEventListener('langchange', function () { setRsvpPhoto(modalComing); });
 
   function showRsvpStatus(kind, title, html, onClose) {
     if (!rsvpModal) return;
