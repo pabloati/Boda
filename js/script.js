@@ -1466,15 +1466,12 @@
   // show the text, and a third one sends it back to its slot. A tap outside, the × in the corner,
   // Esc or scrolling away also send it back at any moment. Until the guest opens one, the prints take turns to swing
   // round and show their back for a moment, as the hint that there is something behind.
-  // And as the hint of how it works, the first time the prints sit still on screen the first of them
-  // opens, turns over and goes back by itself (the demo, further down); any tap takes over.
   const album = document.getElementById('historia-album');
   const albumCards = album ? Array.prototype.slice.call(album.querySelectorAll('.hfoto-card')) : [];
   if (album && albumCards.length) {
     const FLIGHT_MS = lessMotion ? 0 : 850;
     let stage = null, stageHint = null, stageClose = null, openTurn = 0, openCard = null, openSlot = null, openScrollY = 0, busy = false;
     let everOpened = false, peekTimer = null, peekTurn = 0, albumInView = false;
-    let demoShown = false, demoTries = 0, demoTimers = [], settleTimer = null;
 
     // where the card sits in its slot, written as a transform of the card on the stage
     // `turn` is the angle the card has already turned on the stage, so it never unwinds
@@ -1505,14 +1502,7 @@
       peekTimer = setTimeout(peekNext, peekTurn < albumCards.length ? 450 : 4200);
     };
 
-    // the demo's pending steps; a tap, a close or a scroll away drops them
-    const cancelDemo = function () {
-      demoTimers.forEach(clearTimeout);
-      demoTimers = [];
-    };
-
     const closeAlbumCard = function () {
-      cancelDemo();
       if (!openCard || busy) return;
       busy = true;
       const card = openCard, slot = openSlot;
@@ -1530,17 +1520,14 @@
         if (hadFocus) card.focus({ preventScroll: true });
         openCard = openSlot = null;
         busy = false;
-        // after the demo the prints go on swinging, until the guest opens one
-        if (!everOpened && albumInView && !peekTimer && !lessMotion) peekTimer = setTimeout(peekNext, 2500);
       }, FLIGHT_MS);
     };
 
-    const openAlbumCard = function (card, auto) {
+    const openAlbumCard = function (card) {
       if (openCard || busy) return;
       const slot = card.parentNode;
       if (!slot || !slot.classList.contains('hfoto')) return;
-      if (!auto) everOpened = true;       // opened by the guest: no more hints
-      clearTimeout(settleTimer);
+      everOpened = true;
       stopPeeks();
       if (!stage) {
         stage = document.createElement('div');
@@ -1576,7 +1563,7 @@
       card.style.transform = 'translate(0px, 0px) scale(1) rotateY(0deg) rotate(0deg)';
       stage.classList.add('is-on');
       card.setAttribute('aria-expanded', 'true');
-      if (!auto) card.focus({ preventScroll: true });
+      card.focus({ preventScroll: true });
       openCard = card;
       openSlot = slot;
       openScrollY = window.scrollY;
@@ -1597,13 +1584,11 @@
       card.addEventListener('click', function (e) {
         e.stopPropagation();                                         // on the stage, only a tap outside the card closes it
         if (card.querySelector('[contenteditable="true"]')) return;   // a text being edited in the site editor: the card stays as it is
-        cancelDemo(); everOpened = true;                              // the guest takes over
         if (openCard === card) turnAlbumCard(); else openAlbumCard(card);
       });
       card.addEventListener('keydown', function (e) {
         if (e.target !== card || (e.key !== 'Enter' && e.key !== ' ')) return;
         e.preventDefault();
-        cancelDemo(); everOpened = true;
         if (openCard === card) turnAlbumCard(); else openAlbumCard(card);
       });
     });
@@ -1621,36 +1606,6 @@
         if (albumInView && !everOpened && !peekTimer) peekTimer = setTimeout(peekNext, 350);
         if (!albumInView) stopPeeks();
       }, { threshold: 0, rootMargin: '0px 0px -22% 0px' }).observe(album);   // as soon as the top of the prints is well in view
-    }
-
-    // The demo. It waits until the page has been still for a moment with a whole print on
-    // screen (so it never starts on someone scrolling past, nor behind the envelope), then
-    // plays on the first print (the postcard): out to the stage, over to its text, and back.
-    // If the guest scrolls on before the text has shown, it tries again at the next stop (three times at most).
-    const runDemo = function () {
-      settleTimer = null;
-      if (everOpened || demoShown || demoTries >= 3) return;
-      if (openCard || busy) { armDemo(1000); return; }
-      if (envelopeOverlay && getComputedStyle(envelopeOverlay).display !== 'none') { armDemo(1000); return; }
-      // always the first print, the postcard where the story starts, once most of it is on screen
-      const best = albumCards[0];
-      const r = best.getBoundingClientRect();
-      const inView = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
-      if (r.height === 0 || inView < r.height * 0.6) return;          // the next scroll arms it again
-      openAlbumCard(best, true);
-      if (openCard !== best) return;
-      demoTries += 1;
-      demoTimers.push(setTimeout(function () { demoShown = true; turnAlbumCard(); }, FLIGHT_MS + 900));
-      demoTimers.push(setTimeout(closeAlbumCard, FLIGHT_MS + 900 + 3000));
-    };
-    const armDemo = function (ms) {
-      if (everOpened || demoShown || demoTries >= 3) return;
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(runDemo, ms || 700);
-    };
-    if (!lessMotion) {
-      window.addEventListener('scroll', function () { armDemo(); }, { passive: true });
-      armDemo(1200);
     }
   }
 
