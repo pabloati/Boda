@@ -3448,12 +3448,18 @@ html.rsvp-modal-open { overflow: hidden; }
   85% { transform: translateX(0); }
 }
 
-.vuelo-saltar { margin: 14px 0 0; }
+.vuelo-saltar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 14px 0 0; }
 .vuelo-saltar .text-link { border-width: 0 0 1px; background: none; font-family: inherit; cursor: pointer; font-size: 1.2rem; }   /* the size of the section's lead (.section-lead) */
 
 /* only when the script runs is there a flight to wait for */
-.vuelo:not(.is-ready) .vuelo-saltar,
-.vuelo.is-landed .vuelo-saltar { display: none; }
+.vuelo:not(.is-ready) .vuelo-saltar { display: none; }
+/* the stub of the pass shows one way to pay (data-pago: iban | revolut); once landed, only the
+   link of the other one is left under the pass, to swap */
+.vuelo[data-pago="iban"] .embarque-medio[data-medio="revolut"],
+.vuelo[data-pago="revolut"] .embarque-medio[data-medio="iban"],
+.vuelo.is-landed[data-pago="iban"] .vuelo-saltar [data-pago="iban"],
+.vuelo.is-landed[data-pago="revolut"] .vuelo-saltar [data-pago="revolut"] { display: none; }
+.vuelo:not(.is-ready) .embarque-medio + .embarque-medio { margin-top: 12px; }   /* without JavaScript both show */
 
 .vuelo.is-ready:not(.is-landed) .embarque { display: none; }
 .vuelo.is-landed .embarque { animation: embarque-sale 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) both; }

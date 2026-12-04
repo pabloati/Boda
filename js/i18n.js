@@ -210,6 +210,10 @@ window.I18N = (function () {
     'gifts.account': 'Bank account',
     'gifts.copy': 'Tap the number to copy it',
     'gifts.copyAria': 'Copy the IBAN',
+    'gifts.revolut': 'Revolut',
+    'gifts.showRevolut': 'Show Revolut',
+    'gifts.copyRevolut': 'Tap the username to copy it',
+    'gifts.copyRevolutAria': 'Copy the Revolut username',
     'copy.done': 'Copied!',
     // --- playlist (static) ---
     'pl.title': 'The playlist',

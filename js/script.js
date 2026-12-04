@@ -606,23 +606,26 @@
     document.body.removeChild(tempInput);
   }
 
-  if (btnCopyIban && ibanValue) {
-    // the whole number is the button; only the line under it changes, so the number stays put
+  // the whole number is the button; only the line under it changes, so the number stays put
+  // (the bank account and the Revolut username on the boarding pass work the same way)
+  const wireCopy = function (btn, value, labelId, key) {
+    if (!btn || !value) return;
     let copyTimer = 0;
-    btnCopyIban.addEventListener('click', function () {
-      const iban = ibanValue.textContent.trim();
-      copyToClipboard(iban, function () {
-        const label = document.getElementById('copy-text');
-        btnCopyIban.classList.add('copied');
+    btn.addEventListener('click', function () {
+      copyToClipboard(value.textContent.trim(), function () {
+        const label = document.getElementById(labelId);
+        btn.classList.add('copied');
         if (label) label.textContent = t('copy.done');
         clearTimeout(copyTimer);
         copyTimer = setTimeout(function () {
-          btnCopyIban.classList.remove('copied');
-          if (label) label.innerHTML = t('gifts.copy');
+          btn.classList.remove('copied');
+          if (label) label.innerHTML = t(key);
         }, 2500);
       });
     });
-  }
+  };
+  wireCopy(btnCopyIban, ibanValue, 'copy-text', 'gifts.copy');
+  wireCopy(document.getElementById('btn-copy-revolut'), document.getElementById('revolut-value'), 'copy-text-revolut', 'gifts.copyRevolut');
 
   // --- 8b. GIFT: the plane flies to the postmark and the boarding pass appears ---
   // The plane is a button laid over the route SVG (viewBox 320 x 120). A tap flies the whole
@@ -873,10 +876,18 @@
     vueloAvion.addEventListener('pointercancel', release);
     // the keyboard (and any browser without pointer events) gets a plain click
     vueloAvion.addEventListener('click', function () { if (!drag) board(); });
-    // «Ver número de cuenta» plays the same trip (the couple board, the plane flies); a second
-    // tap while it is on its way skips to the landing
-    if (vueloSaltar) vueloSaltar.addEventListener('click', function () {
-      if (boarding || vuelo.classList.contains('is-flying')) land(); else board();
+    // «Ver número de cuenta» and «Ver Revolut» play the same trip (the couple board, the plane
+    // flies) and choose what the stub of the boarding pass shows (data-pago on #vuelo; the plane
+    // itself shows the bank account). A second tap while it is on its way skips to the landing.
+    // Once landed, the link of the other way to pay stays under the pass and swaps the stub.
+    vuelo.setAttribute('data-pago', 'iban');
+    [vueloSaltar, document.getElementById('vuelo-revolut')].forEach(function (link) {
+      if (!link) return;
+      link.addEventListener('click', function () {
+        vuelo.setAttribute('data-pago', link.getAttribute('data-pago') || 'iban');
+        if (landed) return;
+        if (boarding || vuelo.classList.contains('is-flying')) land(); else board();
+      });
     });
 
     place(START);
