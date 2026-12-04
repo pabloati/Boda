@@ -136,6 +136,7 @@
   function openEnvelope() {
     if (envelopeOpened) return;
     envelopeOpened = true;
+    if (window.scrollY !== 0) window.scrollTo(0, 0);   // the hero, whatever moved the page behind the envelope
     // 1. Play background music on user gesture (when the envelope opens by itself the browser
     //    refuses the sound, and the music button stays in its muted state)
     playMusic();
@@ -188,6 +189,19 @@
     const holdStill = function (e) { if (e.cancelable) e.preventDefault(); };
     envelopeOverlay.addEventListener('touchmove', holdStill, { passive: false });
     envelopeOverlay.addEventListener('wheel', holdStill, { passive: false });
+    // Safari on iPhone can still move the page behind the envelope (a swipe that starts while the
+    // toolbar shrinks, or a reload, which brings back where the guest had scrolled to). Whatever
+    // moves it, the page goes back to the top while the envelope is up, so the hero is what opens.
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const envelopeUp = function () {
+      return !envelopeOverlay.classList.contains('opened') && getComputedStyle(envelopeOverlay).display !== 'none';
+    };
+    const pinTop = function () {
+      if (!envelopeUp()) { window.removeEventListener('scroll', pinTop); return; }
+      if (window.scrollY !== 0) window.scrollTo(0, 0);
+    };
+    window.addEventListener('scroll', pinTop, { passive: true });
+    pinTop();
   }
 
   // A guest who does not tap the seal still gets in: the envelope opens by itself after 10 s.
