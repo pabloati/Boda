@@ -126,7 +126,7 @@ window.I18N = (function () {
     'story.2.text': "Pablo went to Copenhagen to do a master's, which then stretched out because of work. Almost 4 years of love, planes, trips, affection, complicity and willpower, knowing that every effort was worth it.<br>Thank you to everyone who stood by us during those years, and to Pablo's dad, who made sure, thanks to Iberia, that so much travelling didn't leave two students broke.",
     'story.3.cap': 'Valencia',
     'story.3.aria': 'Valencia: open the photo',
-    'story.3.text': "We had always wanted to live by the sea, like any good Madrilenians. When Pablo got the chance to come back to Spain, but to Valencia, it felt like a step forward. For a year we became cowboys of the A3, the Madrid–Valencia motorway, up and down every single weekend. But after the planes, the train or the car didn't seem like much. A year later, Mª Ángeles decided to move there too, with no idea of the surprise Valencia had in store for her...",
+    'story.3.text': "We had always wanted to live by the sea, like any good Madrileños. When Pablo got the chance to come back to Spain, but to Valencia, it felt like a step forward. For a year we became Cowboys of the A3, up and down every single weekend. But after the planes, the train or the car didn't seem like much. A year later, Mª Ángeles decided to move there too, with no idea of the surprise Valencia had in store for her...",
     // --- countdown ---
     'countdown.title': 'A few days to go',
     'countdown.days': 'days',
