@@ -1478,6 +1478,16 @@
     const FLIGHT_MS = lessMotion ? 0 : 850;
     let stage = null, stageHint = null, stageClose = null, openTurn = 0, openCard = null, openSlot = null, openScrollY = 0, busy = false;
     let everOpened = false, peekTimer = null, peekTurn = 0, albumInView = false;
+    // pinch zoom of the open card (zoom, pan) and the gesture under way; while a gesture lasts and just
+    // after it, taps, scroll and resize do not close the card (iOS sends them while two fingers move)
+    let zoom = 1, panX = 0, panY = 0, gesture = null, quietUntil = 0;
+    const ZOOM_MAX = 4;
+    const inGesture = function () { return gesture !== null || Date.now() < quietUntil; };
+    const cardTransform = function () {
+      return 'translate(' + panX.toFixed(1) + 'px, ' + panY.toFixed(1) + 'px) scale(' + zoom.toFixed(4) +
+        ') rotateY(' + openTurn + 'deg) rotate(0deg)';
+    };
+    const resetZoom = function () { zoom = 1; panX = 0; panY = 0; gesture = null; };
 
     // where the card sits in its slot, written as a transform of the card on the stage
     // `turn` is the angle the card has already turned on the stage, so it never unwinds
@@ -1508,10 +1518,84 @@
       peekTimer = setTimeout(peekNext, peekTurn < albumCards.length ? 450 : 4200);
     };
 
+    // Two fingers on the stage zoom the open card only, never the page (older guests pinch to read
+    // the text, and the page zoom used to close the card). Once zoomed, one finger moves it around.
+    // The point between the fingers stays under them. Zoom goes back to 1 when the card turns or closes.
+    const attachPinch = function (el) {
+      const dist = function (a, b) { return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); };
+      const clampPan = function () {
+        if (!openCard) return;
+        const mx = openCard.offsetWidth * zoom / 2, my = openCard.offsetHeight * zoom / 2;
+        panX = Math.max(-mx, Math.min(mx, panX));
+        panY = Math.max(-my, Math.min(my, panY));
+      };
+      const begin = function (e) {
+        const ts = e.touches;
+        if (ts.length >= 2) {
+          const mx = (ts[0].clientX + ts[1].clientX) / 2, my = (ts[0].clientY + ts[1].clientY) / 2;
+          gesture = { kind: 'pinch', d0: dist(ts[0], ts[1]) || 1, z0: zoom,
+                      // the point of the card under the fingers, in unzoomed card pixels from its centre
+                      px: (mx - window.innerWidth / 2 - panX) / zoom, py: (my - window.innerHeight / 2 - panY) / zoom };
+        } else if (zoom > 1) {
+          gesture = { kind: 'pan', x0: ts[0].clientX, y0: ts[0].clientY, panX0: panX, panY0: panY, moved: false };
+        } else {
+          gesture = null;
+          return;
+        }
+        openCard.style.transition = 'none';
+      };
+      el.addEventListener('touchstart', function (e) {
+        if (!openCard || busy) return;
+        if (e.touches.length >= 2) e.preventDefault();
+        begin(e);
+      }, { passive: false });
+      el.addEventListener('touchmove', function (e) {
+        if (!openCard || busy || !gesture) return;
+        e.preventDefault();
+        const ts = e.touches;
+        if (gesture.kind === 'pinch' && ts.length >= 2) {
+          zoom = Math.max(1, Math.min(ZOOM_MAX, gesture.z0 * dist(ts[0], ts[1]) / gesture.d0));
+          const mx = (ts[0].clientX + ts[1].clientX) / 2, my = (ts[0].clientY + ts[1].clientY) / 2;
+          panX = mx - window.innerWidth / 2 - zoom * gesture.px;
+          panY = my - window.innerHeight / 2 - zoom * gesture.py;
+          if (zoom === 1) { panX = 0; panY = 0; }
+        } else if (gesture.kind === 'pan' && ts.length === 1) {
+          const dx = ts[0].clientX - gesture.x0, dy = ts[0].clientY - gesture.y0;
+          if (Math.abs(dx) + Math.abs(dy) > 6) gesture.moved = true;
+          panX = gesture.panX0 + dx;
+          panY = gesture.panY0 + dy;
+        } else {
+          return;
+        }
+        clampPan();
+        openCard.style.transform = cardTransform();
+      }, { passive: false });
+      const end = function (e) {
+        if (!gesture) return;
+        const wasTap = gesture.kind === 'pan' && !gesture.moved;
+        if (e.touches.length >= 1 && gesture.kind === 'pinch') {
+          // one finger lifted: go on moving the card with the other one
+          gesture = zoom > 1 ? { kind: 'pan', x0: e.touches[0].clientX, y0: e.touches[0].clientY, panX0: panX, panY0: panY, moved: true } : null;
+        } else {
+          gesture = null;
+        }
+        if (!wasTap) quietUntil = Date.now() + 450;
+        if (!gesture && openCard) openCard.style.transition = '';
+      };
+      el.addEventListener('touchend', end);
+      el.addEventListener('touchcancel', end);
+      // Safari's own pinch events: cancelling them keeps the page at its size
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (type) {
+        el.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+      });
+    };
+
     const closeAlbumCard = function () {
       if (!openCard || busy) return;
       busy = true;
+      resetZoom();
       const card = openCard, slot = openSlot;
+      card.style.transition = '';
       // back to the photo side by the shortest way: the nearest full turn
       card.style.transform = slotTransform(slot, card.offsetWidth, Math.round(openTurn / 360) * 360);
       stage.classList.remove('is-on');
@@ -1548,7 +1632,8 @@
         stageClose.className = 'hfoto-stage-close';
         stageClose.textContent = '×';
         stage.appendChild(stageClose);
-        stage.addEventListener('click', closeAlbumCard);
+        stage.addEventListener('click', function () { if (!inGesture()) closeAlbumCard(); });
+        attachPinch(stage);
       }
       busy = true;
       const r = slot.getBoundingClientRect();
@@ -1566,7 +1651,8 @@
       void card.offsetWidth;
       card.style.transition = '';
       openTurn = 0;
-      card.style.transform = 'translate(0px, 0px) scale(1) rotateY(0deg) rotate(0deg)';
+      resetZoom();
+      card.style.transform = cardTransform();
       stage.classList.add('is-on');
       card.setAttribute('aria-expanded', 'true');
       card.focus({ preventScroll: true });
@@ -1582,7 +1668,9 @@
       if (!openCard || busy) return;
       if (openTurn >= 180) { closeAlbumCard(); return; }
       openTurn = 180;
-      openCard.style.transform = 'translate(0px, 0px) scale(1) rotateY(180deg) rotate(0deg)';
+      resetZoom();
+      openCard.style.transition = '';
+      openCard.style.transform = cardTransform();
       stageHint.textContent = t('story.stageHintBack');
     };
 
@@ -1590,6 +1678,7 @@
       card.addEventListener('click', function (e) {
         e.stopPropagation();                                         // on the stage, only a tap outside the card closes it
         if (card.querySelector('[contenteditable="true"]')) return;   // a text being edited in the site editor: the card stays as it is
+        if (inGesture()) return;                                      // the end of a pinch or a drag is not a tap
         if (openCard === card) turnAlbumCard(); else openAlbumCard(card);
       });
       card.addEventListener('keydown', function (e) {
@@ -1602,9 +1691,9 @@
       if (e.key === 'Escape') closeAlbumCard();
     });
     window.addEventListener('scroll', function () {
-      if (openCard && Math.abs(window.scrollY - openScrollY) > 70) closeAlbumCard();
+      if (openCard && !inGesture() && zoom === 1 && Math.abs(window.scrollY - openScrollY) > 70) closeAlbumCard();
     }, { passive: true });
-    window.addEventListener('resize', closeAlbumCard);
+    window.addEventListener('resize', function () { if (!inGesture()) closeAlbumCard(); });
 
     if ('IntersectionObserver' in window && !lessMotion) {
       new IntersectionObserver(function (entries) {
