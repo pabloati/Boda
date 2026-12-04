@@ -35,8 +35,6 @@ window.I18N = (function () {
     'rsvp.thanks': '¡Muchas gracias, <strong>{name}</strong>! Hemos recibido tu respuesta.',
     'rsvp.thanksYes': 'Nos alegra mucho celebrar contigo.',
     'rsvp.thanksNo': 'Gracias por avisarnos, te echaremos de menos.',
-    'rsvp.memeYes': '¡Que nos vamos de boda!',
-    'rsvp.memeNo': '¡Qué pena!',
     'rsvp.error': 'No hemos podido guardar tu respuesta. Inténtalo de nuevo en un momento y, si sigue fallando, escríbenos por WhatsApp.',
     'copy.done': '¡Copiado!',
     'ics.summary': 'Boda de Mª Ángeles & Pablo',
@@ -193,8 +191,6 @@ window.I18N = (function () {
     'rsvp.thanks': 'Thank you, <strong>{name}</strong>! We have received your reply.',
     'rsvp.thanksYes': "We can't wait to celebrate with you.",
     'rsvp.thanksNo': "Thanks for letting us know, we'll miss you.",
-    'rsvp.memeYes': "We're off to a wedding!",
-    'rsvp.memeNo': 'What a pity!',
     'rsvp.error': "We couldn't save your reply. Please try again in a moment and, if it keeps failing, message us on WhatsApp.",
     // --- gifts ---
     'gifts.title': 'Gifts',
