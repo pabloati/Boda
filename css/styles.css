@@ -309,6 +309,14 @@ button {
   #extra-1 .frase-cita { font-size: calc(1.2rem + 13px); }
   #extra-1 .section-lead br:first-of-type { display: none; }
 }
+/* Phones: the quote in exactly two lines, as written. Each line stays whole and the size
+   shrinks with the screen so the longer one fits (it is about 10.6 times the font size). */
+@media (max-width: 768px) {
+  #extra-1 .section-lead {
+    white-space: nowrap;
+    font-size: min(calc(1.2rem + 15px), calc((100vw - 48px) / 11));
+  }
+}
 
 /* "Frase" continues the canyon floor at the bottom of the hero photo (hero-mobile.jpg,
    on every screen): the photo's bottom strip (--sh, the sand below the shoes) at the
