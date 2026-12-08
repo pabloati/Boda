@@ -4,7 +4,7 @@ Single-page wedding invitation with an envelope-opening animation, countdown, ve
 
 ## Live site
 
-<https://pabloati.github.io/Boda/> — GitHub Pages, deployed from `main`.
+<https://mariangelesypablo.es/> — GitHub Pages, deployed from `main`.
 
 ## Preview
 

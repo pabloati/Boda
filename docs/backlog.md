@@ -1,6 +1,6 @@
 # Roadmap
 
-Status as of 2026-11-18. The site is live at https://pabloati.github.io/Boda/ with the final design, the RSVP saving to the Google Sheet, the playlist on Supabase, the bus map and the site editor (`docs/editor.md`, also running on clab). What follows is only what is still open, grouped by who has to act. Done work is in `docs/decisions.md` and the git log.
+Status as of 2026-11-18. The site is live at https://mariangelesypablo.es/ with the final design, the RSVP saving to the Google Sheet, the playlist on Supabase, the bus map and the site editor (`docs/editor.md`, also running on clab). What follows is only what is still open, grouped by who has to act. Done work is in `docs/decisions.md` and the git log.
 
 ## A. Needs the couple
 
