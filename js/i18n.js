@@ -38,7 +38,7 @@ window.I18N = (function () {
     'rsvp.error': 'No hemos podido guardar tu respuesta. Inténtalo de nuevo en un momento y, si sigue fallando, escríbenos por WhatsApp.',
     'copy.done': '¡Copiado!',
     'ics.summary': 'Boda de Mª Ángeles & Pablo',
-    'ics.description': 'Ceremonia en la Parroquia de San José (C. Alcalá 43) a las 12:30 y convite en el Complejo La Cigüeña (Arganda del Rey) a las 14:30.',
+    'ics.description': 'Ceremonia en la Parroquia de San José (C. Alcalá 43) a las 12:00 y convite en el Complejo La Cigüeña (Arganda del Rey) a las 14:30.',
     'lang.switchTo': 'Cambiar a inglés',
     // --- mapa.js ---
     'map.hint': 'Toca una parada para ver los detalles',
@@ -48,7 +48,7 @@ window.I18N = (function () {
     'map.close': 'Cerrar',
     'map.iglesia.short': 'Iglesia',
     'map.iglesia.name': 'Parroquia de San José',
-    'map.iglesia.when': 'Ceremonia · 12:30',
+    'map.iglesia.when': 'Ceremonia · 12:00',
     'map.iglesia.note': 'C. Alcalá, 43, a dos minutos andando de Cibeles.',
     'map.cibeles.short': 'Cibeles',
     'map.cibeles.name': 'Plaza de Cibeles',
@@ -136,7 +136,7 @@ window.I18N = (function () {
     'countdown.calendar': 'Add to calendar',
     // --- where & when ---
     'loc.title': 'Where and when',
-    'loc.ceremony': 'Ceremony · 12:30',
+    'loc.ceremony': 'Ceremony · 12:00',
     'loc.reception': 'Reception · 14:30',
     'loc.map': 'See it on the map',
     // --- timeline ---
@@ -274,7 +274,7 @@ window.I18N = (function () {
     'map.close': 'Close',
     'map.iglesia.short': 'Church',
     'map.iglesia.name': 'Parroquia de San José',
-    'map.iglesia.when': 'Ceremony · 12:30',
+    'map.iglesia.when': 'Ceremony · 12:00',
     'map.iglesia.note': 'C. Alcalá, 43, a two-minute walk from Cibeles.',
     'map.cibeles.short': 'Cibeles',
     'map.cibeles.name': 'Plaza de Cibeles',
@@ -303,7 +303,7 @@ window.I18N = (function () {
     'lang.switchTo': 'Cambiar a español',
     // --- calendar file ---
     'ics.summary': 'Wedding of Mª Ángeles & Pablo',
-    'ics.description': 'Ceremony at Parroquia de San José (C. Alcalá 43) at 12:30 and reception at Complejo La Cigüeña (Arganda del Rey) at 14:30.',
+    'ics.description': 'Ceremony at Parroquia de San José (C. Alcalá 43) at 12:00 and reception at Complejo La Cigüeña (Arganda del Rey) at 14:30.',
     'extra1.title': 'Frase',
     'extra1.text': 'And above all these things put on love, <br>which is the bond of perfection.<br><span class="frase-cita">- Colossians 3:14 -</span>',
   };

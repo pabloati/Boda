@@ -223,7 +223,7 @@
   function initCountdown() {
     if (!countdownClock) return;
 
-    const targetDateStr = countdownClock.getAttribute('data-target-date') || '2027-03-13T12:30:00';
+    const targetDateStr = countdownClock.getAttribute('data-target-date') || '2027-03-13T12:00:00';
     const targetDate = new Date(targetDateStr).getTime();
 
     function updateTimer() {
@@ -267,7 +267,7 @@
         'BEGIN:VEVENT',
         'UID:boda-mariangeles-pablo-20270313@wedding.es',
         'DTSTAMP:20261006T120000Z',
-        'DTSTART:20270313T113000Z', // 12:30 Madrid CET (UTC+1, winter time)
+        'DTSTART:20270313T110000Z', // 12:00 Madrid CET (UTC+1, winter time)
         'DTEND:20270313T220000Z',   // 23:00 Madrid
         'SUMMARY:💍 ' + t('ics.summary'),
         'DESCRIPTION:' + t('ics.description'),
