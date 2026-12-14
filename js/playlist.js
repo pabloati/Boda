@@ -396,12 +396,11 @@
     });
   }
 
-  function searchCatalog(term) {
-    const url = 'https://itunes.apple.com/search?media=music&entity=song&limit=12' +
+  function fetchCatalog(term, limit, timeoutMs) {
+    const url = 'https://itunes.apple.com/search?media=music&entity=song&limit=' + limit +
       '&country=' + encodeURIComponent(cfg.itunesCountry) +
       '&term=' + encodeURIComponent(term);
-    return jsonp(url, 8000).then(function (data) {
-      const seen = new Set();
+    return jsonp(url, timeoutMs).then(function (data) {
       return ((data && data.results) || [])
         .filter(function (r) { return r.trackName && r.artistName; })
         .map(function (r) {
@@ -413,7 +412,14 @@
             externalUrl: httpsOrNull(r.trackViewUrl),
             source: 'itunes'
           };
-        })
+        });
+    });
+  }
+
+  function searchCatalog(term) {
+    return fetchCatalog(term, 12, 8000).then(function (results) {
+      const seen = new Set();
+      return results
         // Album, single and remaster versions of the same song collapse into one result
         .filter(function (s) {
           const key = songKey(s.title, s.artist);
@@ -423,6 +429,22 @@
         })
         .slice(0, 6);
     });
+  }
+
+  // A song typed by hand gets the cover and the 30-second preview of the same song in the
+  // catalogue, when there is one. The guest's title and artist are kept as typed.
+  // If the catalogue fails or has nothing that matches, the song is added without them.
+  function withCatalogMedia(song) {
+    return fetchCatalog(song.title + ' ' + song.artist, 25, 5000).then(function (results) {
+      const typed = song.title.trim().toLowerCase();
+      const matches = results.filter(function (r) { return r.previewUrl && isLikelySame(song, r); });
+      // "Los Tontos (Live…)" and "Los Tontos" both match: prefer the exact title
+      const hit = matches.find(function (r) { return r.title.trim().toLowerCase() === typed; }) || matches[0];
+      if (!hit) return song;
+      return Object.assign({}, song, {
+        artworkUrl: hit.artworkUrl, previewUrl: hit.previewUrl, externalUrl: hit.externalUrl
+      });
+    }).catch(function () { return song; });
   }
 
   // --- 5. UI ---
@@ -893,10 +915,18 @@
       e.preventDefault();
       const title = manualTitle.value.trim().slice(0, 120);
       const artist = manualArtist.value.trim().slice(0, 120);
-      if (!title || !artist) return;
-      manualTitle.value = '';
-      manualArtist.value = '';
-      confirmAndAdd({ title: title, artist: artist, artworkUrl: null, previewUrl: null, externalUrl: null, source: 'manual' });
+      if (!title || !artist || manualForm.classList.contains('is-busy')) return;
+      const submitBtn = manualForm.querySelector('[type="submit"]');
+      manualForm.classList.add('is-busy');
+      if (submitBtn) submitBtn.disabled = true;
+      withCatalogMedia({ title: title, artist: artist, artworkUrl: null, previewUrl: null, externalUrl: null, source: 'manual' })
+        .then(function (song) {
+          manualForm.classList.remove('is-busy');
+          if (submitBtn) submitBtn.disabled = false;
+          manualTitle.value = '';
+          manualArtist.value = '';
+          confirmAndAdd(song);
+        });
     });
   }
 
